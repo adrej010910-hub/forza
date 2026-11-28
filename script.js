@@ -82,7 +82,7 @@
   }
   $('#suggestions').addEventListener('click',e=>{const b=e.target.closest('[data-suggest]');if(!b)return;const p=data.find(x=>x.id===b.dataset.suggest);$('#search').value=p.name;$('#suggestions').hidden=true;render();openQuick(p);});
   document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))$('#suggestions').hidden=true;});
-  $$('.cat').forEach(b=>b.addEventListener('click',()=>{$$('.cat').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',String(x===b));});activeCategory=b.dataset.filter;$('#forzaPanel').hidden=activeCategory!=='food';$('#search').value='';render();}));
+  $$('.cat').forEach(b=>b.addEventListener('click',()=>{$$('.cat').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',String(x===b));});activeCategory=b.dataset.filter;$('#forzaPanel').hidden=false;$('#search').value='';render();}));
   ids.forEach(id=>$('#'+id).addEventListener('change',render));
   $('#sort').addEventListener('change',render);
   $('#forzaReset').addEventListener('click',()=>{ids.forEach(id=>$('#'+id).value='');$('#search').value='';$('#sort').value='default';render();});
