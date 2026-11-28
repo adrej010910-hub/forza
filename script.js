@@ -5,6 +5,8 @@
   const cart = new Map();
   let activeCategory = 'all';
   let quickProduct = null;
+  let showAllProducts = false;
+  const productPhotos = {'Mono Diet':'https://crm.keturkojis.lt/v1api/uploads/products/photos/origin/4843.jpg','Active Vet Diet':'https://egress.storeden.net/gallery/664db677be7ea0929c3e6e07','Maintenance':'https://farmae.eu/media/catalog/product/8/0/8020245713581.jpg?canvas=700%3A700&fit=bounds&height=700&optimize=medium&width=700','Breeders':'https://farmae.eu/media/catalog/product/8/0/8020245713581.jpg?canvas=700%3A700&fit=bounds&height=700&optimize=medium&width=700'};
   let toastTimer;
   const ids = ['forzaAnimal','forzaLine','forzaKind','forzaAge','forzaSize','forzaProtein','forzaPurpose'];
   const labels = {forzaAnimal:'Животное',forzaLine:'Линейка',forzaKind:'Тип',forzaAge:'Возраст',forzaSize:'Размер',forzaProtein:'Белок',forzaPurpose:'Назначение'};
@@ -46,19 +48,24 @@
     if(sort==='line')result.sort((a,b)=>a.line.localeCompare(b.line,'ru')||a.name.localeCompare(b.name,'ru'));
     return result;
   }
+  function visibleLimit(){return window.matchMedia('(max-width: 620px)').matches?3:window.matchMedia('(max-width: 900px)').matches?6:9;}
   function render(){
     const result=filtered();
+    const limit=visibleLimit();
+    const shown=showAllProducts?result:result.slice(0,limit);
     $('#forzaCount').textContent=result.length+' из '+data.length+' позиций';
     updateFilterCounts();
     const active=ids.filter(id=>val(id)).map(id=>'<button type="button" data-clear="'+id+'">'+labels[id]+': '+val(id)+' ×</button>').join('');
     $('#activeFilters').innerHTML=active;
-    $('#forzaResults').innerHTML=result.length?result.map(p=>`<article class="forza-card">
+    $('#forzaResults').innerHTML=result.length?shown.map((p,index)=>`<article class="forza-card" style="--card-index:${index}">
       <div class="forza-card-top"><span class="forza-line">${p.line}</span><span class="forza-page">стр. ${p.page}</span></div>
-      <div class="forza-product-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M15 19h34l-3 37H18l-3-37Z" fill="#e8efdf" stroke="#607c55" stroke-width="2"/><path d="M13 19h38v9H13z" fill="#78956c"/><path d="M23 13h18v6H23z" fill="#d3dfc5"/><path d="M25 38q7-11 14 0-7 10-14 0Z" fill="none" stroke="#607c55" stroke-width="2"/><circle cx="32" cy="38" r="2" fill="#607c55"/></svg></div>
+      <div class="forza-product-art"><img src="${productPhotos[p.line]}" alt="Пример упаковки FORZA10, линейка ${p.line}; вариант товара может отличаться" loading="lazy" decoding="async"></div>
       <h4>${p.name}</h4><div class="forza-tags"><span class="forza-tag">${p.animal}</span><span class="forza-tag">${p.kind}</span><span class="forza-tag">${p.age==='Не указано'?'Возраст не указан':p.age}</span><span class="forza-tag">${p.protein}</span>${p.kind==='Ветеринарная диета'?'<span class="forza-tag vet">Ветеринарная диета</span>':''}</div>
       <p class="forza-desc">${p.indication}</p><div class="forza-card-foot"><span>${p.size}</span><span>FORZA10 · стр. ${p.page}</span></div>
       <div class="forza-actions"><button type="button" class="quick-btn" data-quick="${p.id}">Подробнее</button><button type="button" class="add-btn" data-add="${p.id}">В список <span>＋</span></button></div>
     </article>`).join(''):'<div class="forza-empty">По выбранным параметрам ничего не найдено. Измените запрос или сбросьте фильтры.</div>';
+    $('#showMoreWrap')?.remove();
+    if(result.length>limit){const wrap=document.createElement('div');wrap.id='showMoreWrap';wrap.className='show-more-wrap';wrap.innerHTML=showAllProducts?'<button type="button" id="showMoreBtn" class="show-more-btn">Свернуть каталог <span>↑</span></button>':'<button type="button" id="showMoreBtn" class="show-more-btn">Показать ещё <span>＋</span><small>Ещё '+(result.length-limit)+' товаров</small></button>';$('#forzaResults').after(wrap);$('#showMoreBtn').addEventListener('click',()=>{showAllProducts=!showAllProducts;render();if(!showAllProducts)$('#forzaResults').scrollIntoView({behavior:'smooth',block:'start'});});}
     $('#empty').hidden=result.length>0;
     $('#breadcrumbs').innerHTML='<span>Главная</span><i>/</i><span>Каталог</span><i>/</i><b>'+(activeCategory==='food'?'Корма FORZA10':'Все товары')+'</b>';
   }
@@ -72,7 +79,7 @@
   function closeCart(){ $('#cartPanel').classList.remove('open');$('#cartBackdrop').classList.remove('show');$('#cartPanel').setAttribute('aria-hidden','true');}
   function openQuick(p){quickProduct=p;$('#quickLine').textContent=p.line+' · '+p.animal;$('#quickTitle').textContent=p.name;$('#quickTags').innerHTML=[p.kind,p.age,p.size,p.protein].map(x=>'<span class="forza-tag">'+x+'</span>').join('');$('#quickDescription').textContent=p.indication;$('#quickBackdrop').classList.add('show');}
   function closeQuick(){$('#quickBackdrop').classList.remove('show');quickProduct=null;}
-  $('#search').addEventListener('input',()=>{renderSuggestions();render();});
+  $('#search').addEventListener('input',()=>{showAllProducts=false;renderSuggestions();render();});
   function renderSuggestions(){
     const q=norm($('#search').value),box=$('#suggestions');
     if(q.length<2){box.hidden=true;return;}
@@ -83,11 +90,11 @@
   $('#suggestions').addEventListener('click',e=>{const b=e.target.closest('[data-suggest]');if(!b)return;const p=data.find(x=>x.id===b.dataset.suggest);$('#search').value=p.name;$('#suggestions').hidden=true;render();openQuick(p);});
   document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))$('#suggestions').hidden=true;});
   $$('.cat').forEach(b=>b.addEventListener('click',()=>{$$('.cat').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',String(x===b));});activeCategory=b.dataset.filter;$('#forzaPanel').hidden=false;$('#search').value='';render();}));
-  ids.forEach(id=>$('#'+id).addEventListener('change',render));
-  $('#sort').addEventListener('change',render);
-  $('#forzaReset').addEventListener('click',()=>{ids.forEach(id=>$('#'+id).value='');$('#search').value='';$('#sort').value='default';render();});
-  $('#clearSearch').addEventListener('click',()=>{$('#search').value='';render();});
-  $('#activeFilters').addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(!b)return;$('#'+b.dataset.clear).value='';render();});
+  ids.forEach(id=>$('#'+id).addEventListener('change',()=>{showAllProducts=false;render();}));
+  $('#sort').addEventListener('change',()=>{showAllProducts=false;render();});
+  $('#forzaReset').addEventListener('click',()=>{ids.forEach(id=>$('#'+id).value='');$('#search').value='';$('#sort').value='default';showAllProducts=false;render();});
+  $('#clearSearch').addEventListener('click',()=>{$('#search').value='';showAllProducts=false;render();});
+  $('#activeFilters').addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(!b)return;$('#'+b.dataset.clear).value='';showAllProducts=false;render();});
   $('#forzaResults').addEventListener('click',e=>{
     const add=e.target.closest('[data-add]');if(add){addToCart(add.dataset.add);return;}
     const quick=e.target.closest('[data-quick]');if(quick){const p=data.find(x=>x.id===quick.dataset.quick);if(p)openQuick(p);}
@@ -102,6 +109,7 @@
   $('#quickClose').addEventListener('click',closeQuick);$('#quickBackdrop').addEventListener('click',e=>{if(e.target===$('#quickBackdrop'))closeQuick();});
   $('#quickAdd').addEventListener('click',()=>{if(quickProduct)addToCart(quickProduct.id);closeQuick();});
   $('#filterToggle').addEventListener('click',()=>{const panel=$('#filterPanel'),open=panel.classList.toggle('filters-open');$('#filterToggle').setAttribute('aria-expanded',String(open));$('#filterToggle span').textContent=open?'−':'＋';});
+  window.addEventListener('resize',()=>{if(!showAllProducts)render();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();closeQuick();$('#suggestions').hidden=true;}});
   if(activeCategory==='all')$('#forzaPanel').hidden=false;
   render();renderCart();
