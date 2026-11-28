@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 140" role="img" aria-labelledby="title desc">
+<title id="title">Багира — зоомагазин</title><desc id="desc">Знак с мордочкой кошки и лапой, надпись Багира.</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8ef9b"/><stop offset="1" stop-color="#b9d88b"/></linearGradient></defs>
+<rect x="4" y="4" width="128" height="128" rx="38" fill="url(#g)"/>
+<path d="M32 57 27 25q-1-8 7-4l27 21 27-21q8-4 7 4l-5 32q8 12 8 26 0 31-37 31T24 83q0-14 8-26Z" fill="#315c45"/>
+<path d="M48 75q7-6 14 0m12 0q7-6 14 0" fill="none" stroke="#f6f7f2" stroke-width="5" stroke-linecap="round"/>
+<path d="M66 84q6 6 12 0" fill="none" stroke="#f6f7f2" stroke-width="4" stroke-linecap="round"/>
+<path d="M106 100c-5-7-10-10-16-10-6 0-10 5-10 10 0 7 7 13 16 19 9-6 16-12 16-19 0-5-4-10-10-10" fill="#315c45" opacity=".92"/>
+<text x="155" y="76" font-family="Arial,sans-serif" font-size="59" font-weight="800" letter-spacing="-2" fill="#202a25">БАГИРА<tspan fill="#315c45">.</tspan></text>
+<text x="158" y="109" font-family="Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="3.2" fill="#758078">ЗООМАГАЗИН · ФЕОДОСИЯ</text>
+</svg>
