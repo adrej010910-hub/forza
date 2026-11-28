@@ -28,7 +28,7 @@
       if (/hypoallergenic/i.test(n)) indication = 'Пищевая чувствительность и непереносимость';
       if (/dermo/i.test(n)) indication = 'Поддержка кожи и кожного барьера';
       if (/intestinal colon fase 1/i.test(n)) indication = 'Поддержка кишечника — фаза 1';
-      if (/intestinal colon fase 2/i.test(n)) indication = 'Поддержка кишечника — фаза 2';
+      else if (/intestinal colon fase 2/i.test(n)) indication = 'Поддержка кишечника — фаза 2';
       else if (/intestinal|gastroenteric/i.test(n)) indication = 'Пищеварение и усвоение питательных веществ';
       if (/renal/i.test(n)) indication = 'Поддержка функции почек';
       if (/urinary/i.test(n)) indication = 'Поддержка мочевыводящей системы';
