@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f7f2">
+<link rel="stylesheet" href="styles.css">
+<title>Лапки — зоомагазин</title>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><span class="brand-mark">🐾</span> лапки<span style="color:#7a9a58">.</span></div>
+  <nav class="navlinks"><a href="#catalog">Каталог</a><a href="#popular">Хиты продаж</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav>
+  <div class="navright"><button class="cart" id="cartBtn">Корзина <span id="cartCount">0</span></button></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+  <div><div class="eyebrow">Магазин счастливых хвостиков</div><h1>Всё для тех,<br>кто <em>любит</em> вас<br>просто так.</h1>
+  <p>Корм, игрушки и полезные мелочи для питомцев. Собрали только то, что выбрали бы для своих любимцев.</p>
+  <button class="primary" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Выбрать для питомца&nbsp; →</button>
+  <div class="hero-note"><div class="avatars"><i>🐶</i><i>🐱</i><i>🐰</i></div><span>Уже 1 200+ хвостиков довольны покупками</span></div></div>
+  <div class="hero-art"><div class="floating float-one"><b>−15%</b>на избранные товары</div><div class="pet-emoji">🐕</div><div class="floating float-two"><b>★ 4.9 / 5</b>любовь покупателей</div></div>
+</div></section>
+<div class="wrap"><section class="perks">
+  <div class="perk"><div class="perk-icon">🌿</div><div><strong>Проверенный состав</strong><small>Подборка от команды</small></div></div>
+  <div class="perk"><div class="perk-icon">💬</div><div><strong>Поможем выбрать</strong><small>На связи каждый день</small></div></div>
+</section>
+<section id="catalog"><div class="section-head"><div><div class="eyebrow">Найди любимое</div><h2>Покупки с хвостиком</h2></div><p>Всё необходимое — в одном месте</p></div>
+<div class="categories">
+<button class="cat active" data-filter="all"><span class="cat-icon">🐾</span><span><b>Всё сразу</b><small>Весь каталог</small></span></button>
+<button class="cat" data-filter="food"><span class="cat-icon">🥣</span><span><b>Корма</b><small>Вкусно и полезно</small></span></button>
+<button class="cat" data-filter="toys"><span class="cat-icon">🎾</span><span><b>Игрушки</b><small>Больше веселья</small></span></button>
+<button class="cat" data-filter="care"><span class="cat-icon">🧴</span><span><b>Уход</b><small>Здоровье и уют</small></span></button>
+</div></section>
+<section class="products" id="popular"><div class="section-head"><div><div class="eyebrow">Выбор покупателей</div><h2>Любимчики недели</h2></div><div class="tools"><input class="search" id="search" placeholder="Поиск по товарам…"></div></div>
+<div class="product-grid" id="productGrid">
+<article class="product" data-category="food" data-name="Корм для собак мясной рацион"><div class="product-img" style="background:#f2e5d5"><span>🥩</span><label class="tag">ХИТ</label></div><div class="product-info"><div class="product-type">Питание · Для собак</div><h3>Мясной рацион «Хвост счастья»</h3><div class="rating">★★★★★ <span>4.9 · 86 отзывов</span></div><div class="product-bottom"><div class="price">890 ₽ <small>/ 1.5 кг</small></div><button class="add" data-name="Мясной рацион «Хвост счастья»" data-price="890">+</button></div></div></article>
+<article class="product" data-category="toys" data-name="Мячик прыгун для активных игр"><div class="product-img" style="background:#e2edda"><span>🎾</span><label class="tag">−15%</label></div><div class="product-info"><div class="product-type">Игрушки · Для собак</div><h3>Мячик-прыгун «Весёлый нос»</h3><div class="rating">★★★★★ <span>4.8 · 42 отзыва</span></div><div class="product-bottom"><div class="price">340 ₽</div><button class="add" data-name="Мячик-прыгун «Весёлый нос»" data-price="340">+</button></div></div></article>
+<article class="product" data-category="food" data-name="Корм для кошек нежный паштет"><div class="product-img" style="background:#eee3ef"><span>🐟</span></div><div class="product-info"><div class="product-type">Питание · Для кошек</div><h3>Нежный паштет «Котофей»</h3><div class="rating">★★★★★ <span>5.0 · 64 отзыва</span></div><div class="product-bottom"><div class="price">125 ₽ <small>/ 100 г</small></div><button class="add" data-name="Нежный паштет «Котофей»" data-price="125">+</button></div></div></article>
+<article class="product" data-category="care" data-name="Шампунь мягкая шерсть"><div class="product-img" style="background:#dcebf0"><span>🧴</span><label class="tag">НОВИНКА</label></div><div class="product-info"><div class="product-type">Уход · Универсальный</div><h3>Шампунь «Мягкая шерсть»</h3><div class="rating">★★★★☆ <span>4.7 · 31 отзыв</span></div><div class="product-bottom"><div class="price">520 ₽</div><button class="add" data-name="Шампунь «Мягкая шерсть»" data-price="520">+</button></div></div></article>
+<article class="product" data-category="toys" data-name="Мышка с шуршанием для кошек"><div class="product-img" style="background:#f5e8d8"><span>🐭</span></div><div class="product-info"><div class="product-type">Игрушки · Для кошек</div><h3>Шуршащая мышка «Охотник»</h3><div class="rating">★★★★★ <span>4.9 · 57 отзывов</span></div><div class="product-bottom"><div class="price">190 ₽</div><button class="add" data-name="Шуршащая мышка «Охотник»" data-price="190">+</button></div></div></article>
+<article class="product" data-category="care" data-name="Лежанка облачко уютная"><div class="product-img" style="background:#e8e8df"><span>🛏️</span></div><div class="product-info"><div class="product-type">Комфорт · Для питомцев</div><h3>Лежанка «Облачко»</h3><div class="rating">★★★★★ <span>4.9 · 28 отзывов</span></div><div class="product-bottom"><div class="price">1 490 ₽</div><button class="add" data-name="Лежанка «Облачко»" data-price="1490">+</button></div></div></article>
+<article class="product" data-category="food" data-name="Лакомство хрустящие кусочки"><div class="product-img" style="background:#f1e4d7"><span>🍪</span></div><div class="product-info"><div class="product-type">Лакомства · Для собак</div><h3>Хрустящие кусочки «Ням»</h3><div class="rating">★★★★★ <span>4.8 · 73 отзыва</span></div><div class="product-bottom"><div class="price">260 ₽</div><button class="add" data-name="Хрустящие кусочки «Ням»" data-price="260">+</button></div></div></article>
+<article class="product" data-category="care" data-name="Миска керамическая лапка"><div class="product-img" style="background:#e3eadd"><span>🥣</span></div><div class="product-info"><div class="product-type">Аксессуары · Универсальные</div><h3>Керамическая миска «Лапка»</h3><div class="rating">★★★★☆ <span>4.6 · 19 отзывов</span></div><div class="product-bottom"><div class="price">430 ₽</div><button class="add" data-name="Керамическая миска «Лапка»" data-price="430">+</button></div></div></article>
+</div><p id="empty" style="display:none;color:#758078;font-size:15px;text-align:center;padding:30px">Ничего не найдено. Попробуйте изменить запрос.</p>
+</section>
+<section class="banner"><div><h2>Больше радости<br>для любимых хвостиков</h2><p>Выбирайте полезные товары, игрушки и уютные аксессуары для своих питомцев</p></div><div class="banner-art">🎁🐾</div></section>
+<section class="about" id="about"><div class="about-visual">🐈‍⬛🧡</div><div><div class="eyebrow">Немного о нас</div><h2>Мы тоже покупаем<br>для своих хвостиков</h2><p>«Лапки» — вымышленный зоомагазин, созданный с любовью к животным. Мы верим, что забота складывается из маленьких ежедневных вещей: вкусного корма, интересной игрушки и уютного места для сна.</p><div class="about-points"><div><b>1 200+</b><small>довольных хвостиков</small></div><div><b>150+</b><small>товаров в каталоге</small></div><div><b>4.9/5</b><small>оценка магазина</small></div></div></div></section>
+</div></main>
+<footer id="contacts"><div class="wrap"><div class="footer-grid"><div><div class="footer-brand">🐾 лапки.</div><p>Место, где забота начинается с маленьких радостей.<br>Все данные на этой странице вымышлены.</p></div><div><h4>Покупателям</h4><a href="#catalog">Каталог товаров</a><br><a href="#popular">Популярное</a><br><a href="#about">О магазине</a></div><div><h4>Контакты (демо)</h4><p>г. Лапкинск, ул. Добрая, 12<br>+7 (900) 000-00-00<br>hello@lapki-demo.ru<br>Ежедневно: 10:00–20:00</p></div></div><div class="footer-bottom"><span>© 2026 Лапки — демонстрационный проект</span><span>Сделано с 🧡 для хвостиков</span></div></div></footer>
+<div class="cart-panel" id="cartPanel"><button class="cart-close" id="closeCart">×</button><h3>Ваша корзина</h3><div id="cartItems"><p class="cart-empty">Пока здесь пусто — добавьте что-нибудь для любимца 🐾</p></div><div class="cart-total" id="cartTotal"></div><button class="primary" style="width:100%" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">Продолжить покупки</button></div>
+<div class="toast" id="toast">Добавлено в корзину 🐾</div>
+<script src="script.js" defer></script>
+</body></html>
