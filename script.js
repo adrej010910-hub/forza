@@ -48,6 +48,14 @@
     if(sort==='line')result.sort((a,b)=>a.line.localeCompare(b.line,'ru')||a.name.localeCompare(b.name,'ru'));
     return result;
   }
+  function productPhoto(p){
+    if(p.animal==='Кошки'){
+      if(p.line==='Mono Diet')return 'https://egress.storeden.net/gallery/659eb6775fb8e0f9cf342cbd';
+      if(p.line==='Active Vet Diet')return 'https://item-shopping.c.yimg.jp/i/n/onlineshop_f10cactv-int1500g';
+      return 'https://cdn.kotmatros.ru/wa-data/public/shop/products/73/33/93373/images/180492/180492.750x0.jpg';
+    }
+    return productPhotos[p.line];
+  }
   function visibleLimit(){return window.matchMedia('(max-width: 620px)').matches?3:window.matchMedia('(max-width: 900px)').matches?6:9;}
   function render(){
     const result=filtered();
@@ -59,7 +67,7 @@
     $('#activeFilters').innerHTML=active;
     $('#forzaResults').innerHTML=result.length?shown.map((p,index)=>`<article class="forza-card" style="--card-index:${index}">
       <div class="forza-card-top"><span class="forza-line">${p.line}</span><span class="forza-page">стр. ${p.page}</span></div>
-      <div class="forza-product-art"><img src="${productPhotos[p.line]}" alt="Пример упаковки FORZA10, линейка ${p.line}; вариант товара может отличаться" loading="lazy" decoding="async"></div>
+      <div class="forza-product-art"><img src="${productPhoto(p)}" alt="Пример упаковки FORZA10, линейка ${p.line}; вариант товара может отличаться" loading="lazy" decoding="async"></div>
       <h4>${p.name}</h4><div class="forza-tags"><span class="forza-tag">${p.animal}</span><span class="forza-tag">${p.kind}</span><span class="forza-tag">${p.age==='Не указано'?'Возраст не указан':p.age}</span><span class="forza-tag">${p.protein}</span>${p.kind==='Ветеринарная диета'?'<span class="forza-tag vet">Ветеринарная диета</span>':''}</div>
       <p class="forza-desc">${p.indication}</p><div class="forza-card-foot"><span>${p.size}</span><span>FORZA10 · стр. ${p.page}</span></div>
       <div class="forza-actions"><button type="button" class="quick-btn" data-quick="${p.id}">Подробнее</button><button type="button" class="add-btn" data-add="${p.id}">В список <span>＋</span></button></div>
