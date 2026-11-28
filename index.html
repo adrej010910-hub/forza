@@ -28,11 +28,27 @@
 <section id="catalog"><div class="section-head"><div><div class="eyebrow">Найди любимое</div><h2>Покупки с хвостиком</h2></div><p>Всё необходимое — в одном месте</p></div>
 <div class="categories">
 <button class="cat active" data-filter="all"><span class="cat-icon">🐾</span><span><b>Всё сразу</b><small>Весь каталог</small></span></button>
-<button class="cat" data-filter="food"><span class="cat-icon">🥣</span><span><b>Корма</b><small>Вкусно и полезно</small></span></button>
+<button class="cat" data-filter="food"><span class="cat-icon">🥣</span><span><b>Корма FORZA10</b><small>96 позиций каталога</small></span></button>
 <button class="cat" data-filter="toys"><span class="cat-icon">🎾</span><span><b>Игрушки</b><small>Больше веселья</small></span></button>
 <button class="cat" data-filter="care"><span class="cat-icon">🧴</span><span><b>Уход</b><small>Здоровье и уют</small></span></button>
 </div></section>
 <section class="products" id="popular"><div class="section-head"><div><div class="eyebrow">Выбор покупателей</div><h2>Любимчики недели</h2></div><div class="tools"><input class="search" id="search" placeholder="Поиск по товарам…"></div></div>
+
+<div class="forza-panel" id="forzaPanel" hidden>
+  <div class="forza-intro"><div><div class="eyebrow">Каталог FORZA10 · 2026</div><h3>Подберите рацион по параметрам</h3><p>96 позиций из презентации. Фильтры помогают найти подходящую линейку и назначение, но не заменяют рекомендацию ветеринарного врача.</p></div><div class="forza-count" id="forzaCount">96 кормов</div></div>
+  <div class="forza-filters">
+    <label>Для кого<select id="forzaAnimal"><option value="">Собаки и кошки</option><option>Собаки</option><option>Кошки</option></select></label>
+    <label>Линейка<select id="forzaLine"><option value="">Все линейки</option><option>Mono Diet</option><option>Active Vet Diet</option><option>Maintenance</option><option>Breeders</option></select></label>
+    <label>Тип питания<select id="forzaKind"><option value="">Любой тип</option><option>Монопротеиновый рацион</option><option>Ветеринарная диета</option><option>Повседневный корм</option></select></label>
+    <label>Возраст<select id="forzaAge"><option value="">Любой возраст</option><option>Щенки</option><option>Взрослые</option></select></label>
+    <label>Размер породы<select id="forzaSize"><option value="">Любой размер</option><option>Мини-породы</option><option>Средние породы</option><option>Крупные породы</option><option>Средние и крупные породы</option><option>Все породы</option></select></label>
+    <label>Белок / вкус<select id="forzaProtein"><option value="">Любой белок</option><option>Рыба</option><option>Анчоусы</option><option>Оленина</option><option>Конина</option><option>Ягнятина</option><option>Свинина</option><option>Курица</option><option>Тунец</option></select></label>
+    <label class="wide">Назначение / особенность<select id="forzaPurpose"><option value="">Все назначения</option><option>Повседневное питание</option><option>Монопротеиновый рацион</option><option>Пищевая чувствительность и непереносимость</option><option>Поддержка кожи и кожного барьера</option><option>Пищеварение и усвоение питательных веществ</option><option>Поддержка кишечника — фаза 1</option><option>Поддержка кишечника — фаза 2</option><option>Поддержка функции почек</option><option>Поддержка мочевыводящей системы</option><option>Контроль потребления глюкозы при сахарном диабете</option><option>Поддержка опорно-двигательного аппарата</option><option>Параанальные железы / воспалительные состояния (сверяйте назначение с ветеринаром)</option><option>Поддержка защитных функций организма</option><option>Ветеринарная диета ECHO; конкретное показание уточняйте у ветеринарного врача</option><option>Специальный уход Shiny White Care</option><option>Поддержка регулярности пищеварения</option><option>Рацион для собак с чувствительным пищеварением</option><option>Рацион для собак с чувствительной кожей</option></select></label>
+    <button class="forza-reset" id="forzaReset" type="button">Сбросить фильтры</button>
+  </div>
+  <div class="forza-results" id="forzaResults"></div>
+  <p class="forza-disclaimer">Важно: лечебные диеты подбираются по диагнозу и назначению ветеринарного врача. Сведения и формулировки в карточках перенесены из каталога FORZA10 2026; перед покупкой сверяйте актуальную упаковку и инструкцию.</p>
+</div>
 <div class="product-grid" id="productGrid">
 <article class="product" data-category="food" data-name="Корм для собак мясной рацион"><div class="product-img" style="background:#f2e5d5"><span>🥩</span><label class="tag">ХИТ</label></div><div class="product-info"><div class="product-type">Питание · Для собак</div><h3>Мясной рацион «Хвост счастья»</h3><div class="rating">★★★★★ <span>4.9 · 86 отзывов</span></div><div class="product-bottom"><div class="price">890 ₽ <small>/ 1.5 кг</small></div><button class="add" data-name="Мясной рацион «Хвост счастья»" data-price="890">+</button></div></div></article>
 <article class="product" data-category="toys" data-name="Мячик прыгун для активных игр"><div class="product-img" style="background:#e2edda"><span>🎾</span><label class="tag">−15%</label></div><div class="product-info"><div class="product-type">Игрушки · Для собак</div><h3>Мячик-прыгун «Весёлый нос»</h3><div class="rating">★★★★★ <span>4.8 · 42 отзыва</span></div><div class="product-bottom"><div class="price">340 ₽</div><button class="add" data-name="Мячик-прыгун «Весёлый нос»" data-price="340">+</button></div></div></article>
