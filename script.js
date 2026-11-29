@@ -82,9 +82,120 @@
     if(sort==='line')result.sort((a,b)=>a.line.localeCompare(b.line,'ru')||a.name.localeCompare(b.name,'ru'));
     return result;
   }
+  const FORZA_PRODUCT_PAGES = {
+    "Mono Diet": {
+      "Собаки": {
+        "MINI ADULT с рыбой": "monodiet-mini-adult-s-ryboy",
+        "MINI ADULT с олениной и картофелем": "monodiet-mini-adult-s-oleninoy-i-kartofelem",
+        "MINI ADULT с кониной и картофелем": "monodiet-mini-adult-s-koninoy-i-kartofelem",
+        "MINI ADULT с ягнятиной": "monodiet-mini-adult-s-yagnyatinoy-i-risom",
+        "MINI ADULT со свининой и картофелем": "monodiet-mini-adult-so-svininoy-i-kartofelem",
+        "SENSITIVE SKIN MINI ADULT с рыбой и анчоусами": "monodiet-sensitive-skin-mini-adult-s-ryboy-i-anchousami",
+        "SENSITIVE DIGESTION MINI ADULT с анчоусами": "monodiet-sensitive-digestion-mini-adult-s-anchousami",
+        "ALL SIZE Puppy с рыбой": "monodiet-all-size-puppy-s-ryboy",
+        "MEDIUM ADULT с рыбой": "monodiet-medium-adult-s-ryboy",
+        "MEDIUM ADULT с олениной с картофелем": "monodiet-medium-adult-s-oleninoy-s-kartofelem",
+        "MEDIUM ADULT со свининой и картофелем": "monodiet-medium-adult-so-svininoy-i-kartofelem",
+        "SENSITIVE SKIN Medium/Maxi Adult с анчоусами": "monodiet-sensitive-skin-medium-maxi-adult-s-anchousami",
+        "SENSITIVE DIGESTION Medium/Maxi Adult с анчоусами": "monodiet-sensitive-digestion-medium-maxi-adult-s-anchousami",
+        "MEDIUM ADULT с ягнятиной": "monodiet-medium-adult-s-yagnyatinoy",
+        "MAXI ADULT с рыбой": "monodiet-maxi-adult-s-ryboy",
+        "MEDIUM ADULT с кониной и горохом": "monodiet-medium-adult-s-koninoy-i-gorokhom",
+        "MINI/TOY DIET SPECIAL CARE SHINY WHITE CARE с рыбой и рисом": "monodiet-mini-toy-diet-special-care-shiny-white-care",
+        "MINI/TOY REGULARITY CARE с рыбой и рисом": "monodiet-mini-toy-regularity-care",
+        "MINI/TOY ADULT JOINT CARE с рыбой": "monodiet-mini-toy-adult-joint-care"
+      },
+      "Кошки": {
+        "ADULT CAT с рыбой": "monodiet-adult-cat-s-ryboy"
+      }
+    },
+    "Active Vet Diet": {
+      "Собаки": {
+        "DERMO MINI/TOY с рыбой": "active-vet-diet-dermo-mini-toy",
+        "INTESTINAL MINI/TOY с рыбой": "active-vet-diet-intestinal-mini-toy",
+        "PERIACTION MINI/TOY с рыбой": "active-vet-diet-periaction-mini-toy",
+        "INTESTINAL COLON FASE 1 MINI/TOY с рыбой": "active-vet-diet-intestinal-colon-fase-1-mini-toy",
+        "INTESTINAL COLON FASE 2 MINI/TOY с рыбой": "active-vet-diet-intestinal-colon-fase-2-mini-toy",
+        "RENAL MINI/TOY с рыбой": "active-vet-diet-renal-mini-toy",
+        "URINARY MINI/TOY с рыбой": "active-vet-diet-urinary-mini-toy",
+        "ECHO MINI/TOY с рыбой": "active-vet-diet-echo-mini-toy",
+        "URINARY с рыбой": "active-vet-diet-urinary",
+        "ULTRA DERMO с рыбой": "active-vet-diet-ultra-dermo",
+        "INTESTINAL COLON FASE 1 с ягнятиной и сорго": "active-vet-diet-intestinal-colon-fase-1-s-yagnyenkom-i-belym-sorgo",
+        "DIABETIC с рыбой": "active-vet-diet-diabetic",
+        "GASTROENTERIC с рыбой": "active-vet-diet-gastroenteric",
+        "DERMO с рыбой": "active-vet-diet-dermo",
+        "ECHO с рыбой": "active-vet-diet-echo",
+        "INTESTINAL с рыбой": "active-vet-diet-intestinal",
+        "RENAL с рыбой": "active-vet-diet-renal",
+        "PERIACTION с рыбой": "active-vet-diet-periaction",
+        "VET DIET ECHO с рыбой": "active-vet-diet-echo",
+        "INTESTINAL COLON FASE 2 с рыбой": "active-vet-diet-intestinal-colon-fase-2",
+        "PUPPY CONDRO с рыбой": "active-vet-diet-puppy-condro",
+        "CONDRO с рыбой": "active-vet-diet-adult-condro",
+        "DEFENSE с рыбой": "active-vet-diet-defense",
+        "DEPURA с рыбой": "active-vet-diet-depura"
+      },
+      "Кошки": {
+        "HYPOALLERGENIC с рыбой": "active-vet-diet-hypoallergenic",
+        "INTESTINAL с рыбой": "active-vet-diet-intestinal-cat",
+        "INTESTINAL COLON с рыбой": "active-vet-diet-intestinal-colon",
+        "RENAL с рыбой": "active-vet-diet-renal-cat",
+        "URINARY с рыбой": "active-vet-diet-urinary-cat"
+      }
+    },
+    "Maintenance": {
+      "Собаки": {
+        "Puppy MINI с рыбой": "maintenance-puppy-mini-s-ryboy",
+        "MINI Puppy с курицей и картофелем": "maintenance-mini-puppy-s-kuritsey-i-kartofelem",
+        "MINI ADULT с курицей и картофелем": "maintenance-mini-adult-s-kuritsey-i-kartofelem",
+        "MINI ADULT с рыбой": "maintenance-mini-adult-s-ryboy",
+        "MINI ADULT с олениной и картофелем": "maintenance-mini-adult-s-oleninoy-i-kartofelem",
+        "MINI ADULT с ягнятиной": "maintenance-mini-adult-s-yagnyatinoy",
+        "MEDIUM ADULT с рыбой": "maintenance-medium-adult-s-ryboy",
+        "ALL SIZE ADULT с рыбой и рисом": "maintenance-all-size-adult-s-ryboy-i-risom",
+        "MEDIUM ADULT с олениной и картофелем": "maintenance-medium-adult-s-oleninoy-i-kartofelem",
+        "ALL SIZE ADULT со свининой": "maintenance-all-size-adult-so-svininoy",
+        "MAXI ADULT с олениной и картофелем": "maintenance-maxi-adult-s-oleninoy-i-kartofelem",
+        "MEDIUM ADULT с ягнятиной": "maintenance-medium-adult-s-yagnyatinoy",
+        "MEDIUM/MAXI Puppy с рыбой": "maintenance-medium-maxi-puppy-s-ryboy",
+        "ALL SIZE ADULT с рыбой": "maintenance-all-size-adult-s-ryboy",
+        "MAXI с рыбой": "maintenance-maxi-s-ryboy",
+        "ALL SIZE ADULT LIGHT с тунцом и рисом": "maintenance-all-size-adult-light-s-tuntsom-i-risom",
+        "MEDIUM ADULT с курицей и картофелем": "maintenance-medium-adult-s-kuritsey-i-kartofelem"
+      }
+    },
+    "Breeders": {
+      "Собаки": {
+        "MINI Puppy с рыбой": "best-breeders-mini-puppy-s-ryboy",
+        "MEDIUM/MAXI Puppy с курицей и картофелем": "best-breeders-medium-maxi-puppy-s-kuritsey-i-kartofelem",
+        "MEDIUM/MAXI Puppy с рыбой": "best-breeders-medium-maxi-puppy-s-ryboy",
+        "MINI Adult с рыбой": "best-breeders-mini-adult-s-ryboy",
+        "ALL BREED Adult с рыбой и рисом": "best-breeders-all-breed-adult-s-ryboy-i-risom",
+        "ALL BREED Adult с ягнятиной": "best-breeders-all-breed-adult-s-yagnyatinoy",
+        "MEDIUM Adult с рыбой": "best-breeders-medium-adult-s-ryboy",
+        "MAXI Adult с рыбой": "best-breeders-maxi-adult-s-ryboy",
+        "Adult с олениной и картофелем": "best-breeders-all-breed-adult-s-oleninoy-i-kartofelem",
+        "MEDIUM Adult с курицей и картофелем": "best-breeders-medium-adult-s-kuritsey-i-kartofelem",
+        "MINI Adult с курицей и картофелем": "best-breeders-mini-adult-s-kuritsey-i-kartofelem",
+        "MAXI Adult SENSITIVE DIGESTION с анчоусами": "best-breeders-medium-maxi-adult-sensitive-digestion-s-anchousami",
+        "Adult со свининой": "best-breeders-all-breed-adult-so-svininoy",
+        "Adult с рыбой": "all-breed-adult-s-ryboy",
+        "Adult с курицей": "all-breed-adult-s-kuritsey",
+        "ACTIVE PUPPY CONDRO с рыбой": "breed-active-puppy-condro",
+        "ACTIVE REPRODUCTION MALE с рыбой": "breed-active-reproduction-male",
+        "ACTIVE REPRODUCTION FEMALE с рыбой": "breed-active-reproduction-female"
+      }
+    }
+  };
+
   function forzaProductUrl(p){
-    const query = [p.name, p.animal, p.line].filter(Boolean).join(' ');
-    return 'https://форза10.рф/?s=' + encodeURIComponent(query) + '&post_type=product';
+    const slug = FORZA_PRODUCT_PAGES[p.line]?.[p.animal]?.[p.name];
+    if(!slug){
+      console.warn('Не найдена прямая карточка FORZA10 для товара:', p.line, p.animal, p.name);
+      return 'https://xn--10-6kc1a8am0a.xn--p1ai/';
+    }
+    return 'https://xn--10-6kc1a8am0a.xn--p1ai/product/' + slug + '/';
   }
   function productPhoto(p){
     if(p.animal==='Кошки'){
