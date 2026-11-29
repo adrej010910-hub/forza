@@ -210,3 +210,83 @@ button,a,input,select{touch-action:manipulation}
  .filter-option{min-height:44px;font-size:14px}
  .forza-reset{width:100%;min-height:48px}
 }
+
+
+/* Brand refresh: warm, confident, editorial pet-care identity */
+:root{--ink:#26332d;--muted:#6e786f;--green:#244638;--lime:#d6a052;--cream:#f5f0e6;--line:#e6e5dc}
+body{background:#fbfaf6;color:#26332d}
+.site-header{background:#fbfaf6f2;border-bottom-color:#e8e5dc}
+.brand{min-width:190px}
+.brand-logo{width:218px;max-width:100%;height:auto;display:block}
+.brand-hero{padding:42px 0 48px;background:linear-gradient(112deg,#f5f0e6 0%,#f0f0e7 52%,#e4e9dc 100%)}
+.brand-hero-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:46px;align-items:center}
+.brand-hero-copy{padding:8px 0}
+.brand-kicker,.brand-promo-kicker{display:inline-flex;align-items:center;gap:10px;color:#59745f;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.brand-kicker:before,.brand-promo-kicker:before{content:"";width:22px;height:2px;background:#d6a052}
+.brand-hero h1{max-width:600px;margin:17px 0 18px;font-size:clamp(46px,5.2vw,70px);line-height:1.04;letter-spacing:-.055em;color:#26332d}
+.brand-hero h1 em{font-style:normal;color:#55785d}
+.brand-hero-copy>p{max-width:500px;margin:0;color:#6b756d;font-size:17px;line-height:1.75}
+.brand-hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.brand-cta,.brand-call{min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:0 21px;border-radius:12px;text-decoration:none;font-size:15px;font-weight:800;transition:transform .18s,background .18s,border-color .18s}
+.brand-cta{background:#244638;color:#fff;box-shadow:0 9px 22px #24463822}
+.brand-cta:hover{background:#1b382c;transform:translateY(-2px)}
+.brand-call{background:#fffdf8;color:#315342;border:1px solid #dfe3d7}
+.brand-call:hover{border-color:#9db49a;transform:translateY(-2px)}
+.brand-hero-trust{display:flex;align-items:center;gap:10px;max-width:420px;margin-top:21px;color:#68756b;font-size:12px;line-height:1.5}
+.trust-icon{width:31px;height:31px;flex:none;display:grid;place-items:center;border-radius:10px;background:#e4eadc;color:#42654a}
+.trust-icon svg{width:19px;height:19px}
+.brand-hero-photo{position:relative;overflow:hidden;aspect-ratio:1.72/1;min-height:300px;border:7px solid #fffdf8;border-radius:27px;background:#dce4d5;box-shadow:0 22px 55px #253c2d18}
+.brand-hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:67% center;transform:scale(1.015)}
+.photo-caption{position:absolute;left:17px;bottom:16px;padding:9px 13px;border-radius:9px;background:#fffdf0ed;color:#365640;font-size:11px;font-weight:800;letter-spacing:.02em;box-shadow:0 5px 16px #1e302019}
+.brand-promo{padding:10px 0 54px;background:#fbfaf6}
+.brand-promo-card{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:28px;overflow:hidden;padding:28px 30px 28px 36px;border-radius:24px;background:#244638;color:#fff;box-shadow:0 18px 44px #1e392b18}
+.brand-promo-copy{max-width:470px}
+.brand-promo-kicker{color:#e4c58e}
+.brand-promo-copy h2{margin:13px 0 12px;color:#fff;font-size:clamp(26px,3vw,38px);line-height:1.12;letter-spacing:-.035em}
+.brand-promo-copy p{margin:0;color:#d4dfd4;font-size:14px;line-height:1.7}
+.brand-promo-link{display:inline-flex;align-items:center;gap:10px;margin-top:19px;color:#edcc8c;text-decoration:none;font-weight:800;font-size:14px;border-bottom:1px solid #bd9d67;padding-bottom:5px}
+.brand-promo-link:hover{gap:15px}
+.brand-promo-photo{position:relative;overflow:hidden;aspect-ratio:1.55/1;border:1px solid #ffffff35;border-radius:17px;background:#e8eadc}
+.brand-promo-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% center}
+.brand-hero-photo img,.brand-promo-photo img{transition:transform .55s ease}
+.brand-hero-photo:hover img,.brand-promo-photo:hover img{transform:scale(1.045)}
+.benefits{padding-top:24px;padding-bottom:62px}
+.benefits article{border-color:#e7e6dd;box-shadow:0 5px 18px #283b2507}
+.benefit-icon{background:#e8ede2;color:#42654a}
+.cat.active,.add-btn{background:#244638;border-color:#244638}
+.primary{background:#244638}
+.forza-intro{background:#edf0e7;border-color:#e1e5d9}
+.forza-count{background:#244638}
+.about-section{background:#f2f1e9}
+.about-art{background:linear-gradient(145deg,#e9eee4,#f6f0e5)}
+.about-circle{background:#244638}
+footer{background:#1c3027}
+.footer-brand img{width:218px}
+@media(max-width:900px){
+ .brand-hero-grid{grid-template-columns:1fr;gap:25px}
+ .brand-hero{padding:32px 0 34px}
+ .brand-hero-copy{max-width:670px}
+ .brand-hero-photo{aspect-ratio:16/9;min-height:0}
+ .brand-promo-card{grid-template-columns:1fr;gap:20px;padding:27px}
+ .brand-promo-copy{max-width:650px}
+}
+@media(max-width:620px){
+ .brand-logo{width:174px}
+ .brand-hero{padding:23px 0 28px}
+ .brand-hero-grid{gap:20px}
+ .brand-hero h1{font-size:clamp(38px,10.5vw,49px);line-height:1.06;margin:13px 0}
+ .brand-hero-copy>p{font-size:14px;line-height:1.65}
+ .brand-hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+ .brand-cta,.brand-call{min-height:47px;padding:0 10px;font-size:12px;gap:6px}
+ .brand-hero-trust{font-size:11px;margin-top:14px}
+ .brand-hero-photo{aspect-ratio:1.24/1;border-width:5px;border-radius:19px}
+ .brand-hero-photo img{object-position:67% center}
+ .photo-caption{left:10px;bottom:10px;font-size:10px;padding:7px 9px}
+ .brand-promo{padding:5px 0 35px}
+ .brand-promo-card{padding:21px 17px;border-radius:18px;gap:16px}
+ .brand-promo-copy h2{font-size:27px}
+ .brand-promo-copy p{font-size:12px}
+ .brand-promo-link{font-size:13px;margin-top:14px}
+ .brand-promo-photo{aspect-ratio:1.35/1;border-radius:13px}
+}
+@media(prefers-reduced-motion:reduce){.brand-hero-photo img,.brand-promo-photo img{transition:none}}
