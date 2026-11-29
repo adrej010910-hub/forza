@@ -82,6 +82,10 @@
     if(sort==='line')result.sort((a,b)=>a.line.localeCompare(b.line,'ru')||a.name.localeCompare(b.name,'ru'));
     return result;
   }
+  function forzaProductUrl(p){
+    const query = [p.name, p.animal, p.line].filter(Boolean).join(' ');
+    return 'https://форза10.рф/?s=' + encodeURIComponent(query) + '&post_type=product';
+  }
   function productPhoto(p){
     if(p.animal==='Кошки'){
       if(p.line==='Mono Diet')return 'https://egress.storeden.net/gallery/659eb6775fb8e0f9cf342cbd';
@@ -99,11 +103,11 @@
     const active=ids.filter(id=>val(id)).map(id=>'<button type="button" data-clear="'+id+'">'+labels[id]+': '+val(id)+' ×</button>').join('');
     $('#activeFilters').innerHTML=active;
     $('#forzaResults').innerHTML=result.length?shown.map((p,index)=>`<article class="forza-card" style="--card-index:${index}">
-      <div class="forza-card-top"><span class="forza-line">${p.line}</span><span class="forza-page">стр. ${p.page}</span></div>
+      <div class="forza-card-top"><span class="forza-line">${p.line}</span></div>
       <div class="forza-product-art"><img src="${productPhoto(p)}" alt="Пример упаковки FORZA10, линейка ${p.line}; вариант товара может отличаться" loading="lazy" decoding="async"></div>
       <h4>${p.name}</h4><div class="forza-tags"><span class="forza-tag">${p.animal}</span><span class="forza-tag">${p.kind}</span><span class="forza-tag">${p.age==='Не указано'?'Возраст не указан':p.age}</span><span class="forza-tag">${p.protein}</span>${p.kind==='Ветеринарная диета'?'<span class="forza-tag vet">Ветеринарная диета</span>':''}</div>
-      <p class="forza-desc">${p.indication}</p><div class="forza-card-foot"><span>${p.size}</span><span>FORZA10 · стр. ${p.page}</span></div>
-      <div class="forza-actions"><button type="button" class="quick-btn" data-quick="${p.id}">Подробнее</button><button type="button" class="add-btn" data-add="${p.id}">В список <span>＋</span></button></div>
+      <p class="forza-desc">${p.indication}</p><div class="forza-card-foot"><span>${p.size}</span><span>FORZA10</span></div>
+      <div class="forza-actions"><a class="quick-btn" href="${forzaProductUrl(p)}" target="_blank" rel="noopener noreferrer">Подробнее <span aria-hidden="true">↗</span></a><button type="button" class="add-btn" data-add="${p.id}">В список <span>＋</span></button></div>
     </article>`).join(''):'<div class="forza-empty">По выбранным параметрам ничего не найдено. Измените запрос или сбросьте фильтры.</div>';
     $('#showMoreWrap')?.remove();
     if(result.length>limit){const wrap=document.createElement('div');wrap.id='showMoreWrap';wrap.className='show-more-wrap';wrap.innerHTML=showAllProducts?'<button type="button" id="showMoreBtn" class="show-more-btn">Свернуть каталог <span>↑</span></button>':'<button type="button" id="showMoreBtn" class="show-more-btn">Показать ещё <span>＋</span><small>Ещё '+(result.length-limit)+' товаров</small></button>';$('#forzaResults').after(wrap);$('#showMoreBtn').addEventListener('click',()=>{showAllProducts=!showAllProducts;render();if(!showAllProducts)$('#forzaResults').scrollIntoView({behavior:'smooth',block:'start'});});}
