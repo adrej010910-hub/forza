@@ -190,6 +190,11 @@
   };
 
   function forzaProductUrl(p){
+    // В официальном каталоге есть две почти одинаково названные карточки ALL SIZE ADULT с рыбой и рисом.
+    // Разводим их по номеру страницы исходного каталога, чтобы вести на соответствующую карточку.
+    if(p.line === "Maintenance" && p.name === "ALL SIZE ADULT с рыбой и рисом" && p.page === 76){
+      return "https://xn--10-6kc1a8am0a.xn--p1ai/product/maintenance-all-size-adult-s-ryboy-c-risom/";
+    }
     const slug = FORZA_PRODUCT_PAGES[p.line]?.[p.animal]?.[p.name];
     if(!slug){
       console.warn('Не найдена прямая карточка FORZA10 для товара:', p.line, p.animal, p.name);
