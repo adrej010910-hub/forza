@@ -4,21 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f7f2">
-  <link rel="icon" type="image/svg+xml" href="assets/logo-bagira.svg">
+  <link rel="icon" type="image/jpeg" href="assets/bagira-logo-final.jpg">
   <meta name="description" content="Зоомагазин «Багира» в Феодосии. Корма, лакомства, аксессуары и товары для заботы о питомцах.">
   <meta property="og:title" content="Багира — зоомагазин в Феодосии">
   <meta property="og:description" content="Всё необходимое для ваших питомцев. Работаем с 2015 года.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/banner-bagira.svg">
+  <meta property="og:image" content="assets/bagira-main-banner-final.jpg">
   <title>Багира — зоомагазин в Феодосии</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="styles.css">
+<style>
+.hero-image-section{padding:28px 0 42px!important}
+.hero-image-link,.promo-image-link{display:block;width:100%;overflow:hidden;border-radius:22px}
+.hero-image-link img,.promo-image-link img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+.promo-image-section{padding:8px 0 48px!important;background:transparent!important}
+@media(max-width:620px){
+ .hero-image-section{padding:14px 0 22px!important}
+ .hero-image-link,.promo-image-link{border-radius:13px}
+ .promo-image-section{padding:5px 0 28px!important}
+}
+</style>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="#" aria-label="Багира — на главную"><img class="brand-logo" src="assets/logo-bagira.svg" alt="Багира — зоомагазин"></a>
+    <a class="brand" href="#" aria-label="Багира — на главную"><img class="brand-logo" src="assets/bagira-logo-final.jpg" alt="Багира — зоомагазин"></a>
     <nav class="navlinks" aria-label="Главная навигация">
       <a href="#catalog">Каталог</a><a href="#about">О магазине</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
     </nav>
@@ -29,16 +40,11 @@
   </div>
 </header>
 <main>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <div class="eyebrow">Забота о питомцах с 2015 года</div>
-        <h1>Всё для тех,<br>кто <em>дорог</em> сердцу.</h1>
-        <p>Корма, лакомства, аксессуары и товары для здоровья питомцев. Поможем подобрать то, что нужно именно вашему любимцу.</p>
-        <div class="hero-actions"><a class="primary" href="#catalog">Перейти в каталог <span aria-hidden="true">→</span></a><a class="secondary" href="tel:+79789896417">Позвонить в магазин</a></div>
-        <div class="hero-note"><span class="rating-stars" aria-label="Рейтинг 4,2 из 5">★★★★★</span><span><b>4,2 из 5</b> · оценка на Яндекс Картах</span></div>
-      </div>
-      <div class="hero-art"><img src="assets/banner-bagira.svg" alt="Иллюстрация собаки и кошки — питомцев зоомагазина Багира" width="900" height="720"><div class="art-label label-top">Любовь в каждой детали</div><div class="art-label label-bottom">Для кошек и собак</div></div>
+  <section class="hero hero-image-section" aria-label="Главный баннер зоомагазина Багира">
+    <div class="wrap">
+      <a class="hero-image-link" href="#catalog" aria-label="Перейти в каталог товаров">
+        <img src="assets/bagira-main-banner-final.jpg" alt="Багира — всё для ваших любимых питомцев. Кошки, собаки и товары для заботы о них." width="1663" height="341" fetchpriority="high">
+      </a>
     </div>
   </section>
   <section class="wrap benefits" aria-label="Преимущества магазина">
@@ -46,10 +52,11 @@
     <article><span class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5Zm4 4h8m-8 3h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Поможем с выбором</b><small>Подскажем по ассортименту</small></span></article>
     <article><span class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><b>Забота о каждом</b><small>Для питомцев любого возраста</small></span></article>
   </section>
-  <section class="brand-strip" aria-label="Фирменный баннер магазина">
-    <div class="wrap brand-strip-inner">
-      <div class="brand-strip-copy"><span class="eyebrow">«Багира» — рядом</span><h2>Забота начинается<br>с правильного выбора.</h2><p>Корма, аксессуары и полезные товары для кошек и собак.</p><a class="brand-strip-link" href="#catalog">Выбрать для питомца <span aria-hidden="true">→</span></a></div>
-      <img src="assets/banner-bagira.svg" alt="Кошка и собака — друзья магазина Багира" loading="lazy" width="900" height="720">
+  <section class="brand-strip promo-image-section" aria-label="Рекламный баннер кормов FORZA10">
+    <div class="wrap">
+      <a class="promo-image-link" href="#catalog" aria-label="Посмотреть каталог кормов FORZA10">
+        <img src="assets/bagira-forza10-banner-final.jpg" alt="FORZA10 — премиальные корма для здоровья и долголетия кошек и собак." width="1663" height="311" loading="lazy">
+      </a>
     </div>
   </section>
   <section class="catalog-section" id="catalog">
