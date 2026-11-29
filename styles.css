@@ -298,3 +298,101 @@ footer{background:#1c3027}
 .about-art:hover .about-mark{transform:rotate(0) translateY(-4px)}
 .about-art>span{font-size:11px;letter-spacing:.18em;color:#55715c}
 @media(max-width:620px){.about-mark{width:125px;height:125px}.about-art>span{font-size:10px}}
+
+
+/* Readability pass: larger supporting text, stronger contrast and clearer hierarchy */
+body{font-size:16px;color:#26332d}
+.brand-kicker,.brand-promo-kicker{font-size:13px}
+.brand-hero-copy>p{font-size:17px;line-height:1.75;color:#56645a;font-weight:500}
+.brand-hero-trust{font-size:14px;line-height:1.6;color:#4f5f54;font-weight:600}
+.photo-caption{font-size:13px;font-weight:800}
+.brand-promo-copy p{font-size:15px;line-height:1.75;color:#e5ebe3;font-weight:500}
+.brand-promo-link{font-size:15px}
+.navlinks a{font-size:15px;color:#46574c}
+.phone-link{font-size:15px}
+.benefits b{font-size:15px;font-weight:800}
+.benefits small{font-size:14px;color:#58675d;line-height:1.45;font-weight:500}
+.section-head p{font-size:16px;line-height:1.7;color:#59675d}
+.breadcrumbs{font-size:13px;color:#69766c}
+.forza-intro p{font-size:15px;line-height:1.7;color:#56645a}
+.forza-count{font-size:14px}
+.forza-filters>label{font-size:14px;color:#3e5044;font-weight:800}
+.filter-select-trigger{font-size:15px;color:#293a30;font-weight:700}
+.filter-option{font-size:14px;color:#344238;font-weight:600}
+.filter-option-search{font-size:14px;color:#26352a}
+.forza-reset{font-size:14px;font-weight:800}
+.active-filters button{font-size:13px}
+.forza-card h4{font-size:17px;line-height:1.4;color:#26332d}
+.forza-desc{font-size:14px;line-height:1.65;color:#56645a}
+.forza-tag{font-size:12px;font-weight:700}
+.forza-card-foot{font-size:13px;color:#59675d}
+.forza-actions button{font-size:13px;font-weight:800}
+.forza-disclaimer{font-size:14px;line-height:1.65;color:#554b3c}
+.about-grid p{font-size:16px;line-height:1.8;color:#56645a}
+.about-facts small{font-size:13px;color:#59675d}
+.review p{font-size:15px;line-height:1.75;color:#39483e}
+.review small{font-size:13px;color:#59675d;font-weight:600}
+.reviews-score small{font-size:13px;color:#59675d}
+.contact-cta p{font-size:15px;line-height:1.7;color:#536257}
+.footer-grid p,.footer-grid a{font-size:14px;line-height:1.8;color:#d0dbd1}
+.footer-grid h3{font-size:16px;color:#f5f0e6}
+.footer-bottom{font-size:13px;line-height:1.6;color:#c0cec1}
+.sort-label{font-size:14px;color:#536257}
+.sort-label select{font-size:14px}
+.search{font-size:16px}
+.cart-help{font-size:14px;line-height:1.7;color:#59675d}
+.cart-row{font-size:14px;line-height:1.5}
+.cart-row small{font-size:13px;color:#59675d}
+.cart-empty{font-size:14px}
+.quickview>p{font-size:15px;line-height:1.75}
+.quick-note{font-size:14px;line-height:1.6}
+.empty-state p{font-size:15px;line-height:1.65;color:#59675d}
+@media(max-width:900px){
+ .brand-promo-copy p{font-size:15px}
+ .forza-desc{font-size:14px}
+}
+@media(max-width:620px){
+ .brand-kicker,.brand-promo-kicker{font-size:12px}
+ .brand-hero-copy>p{font-size:15px;line-height:1.7}
+ .brand-hero-trust{font-size:13px;line-height:1.55}
+ .photo-caption{font-size:12px}
+ .brand-promo-copy p{font-size:14px;line-height:1.7}
+ .brand-promo-link{font-size:14px}
+ .navlinks a{font-size:13px}
+ .phone-link{font-size:12px}
+ .benefits b{font-size:14px}
+ .benefits small{font-size:13px;line-height:1.5}
+ .section-head p{font-size:14px;line-height:1.7}
+ .breadcrumbs{font-size:12px}
+ .forza-intro p{font-size:14px;line-height:1.65}
+ .forza-count{font-size:13px}
+ .forza-filters>label{font-size:13px}
+ .filter-select-trigger{font-size:15px;min-height:50px}
+ .filter-option{font-size:14px;min-height:46px}
+ .filter-option-search{font-size:15px;height:44px}
+ .forza-reset{font-size:14px}
+ .active-filters button{font-size:13px}
+ .forza-card h4{font-size:17px;line-height:1.4}
+ .forza-desc{font-size:14px;line-height:1.65}
+ .forza-tag{font-size:12px}
+ .forza-card-foot{font-size:13px}
+ .forza-actions button{font-size:13px}
+ .forza-disclaimer{font-size:13px;line-height:1.65}
+ .about-grid p{font-size:15px;line-height:1.75}
+ .about-facts small{font-size:13px}
+ .review p{font-size:14px;line-height:1.7}
+ .review small{font-size:13px}
+ .reviews-score small{font-size:13px}
+ .contact-cta p{font-size:14px;line-height:1.65}
+ .footer-grid p,.footer-grid a{font-size:14px;line-height:1.8;color:#d5dfd5}
+ .footer-grid h3{font-size:16px}
+ .footer-bottom{font-size:12px;line-height:1.6;color:#c5d1c6}
+ .sort-label{font-size:13px}
+ .sort-label select{font-size:14px}
+ .cart-help{font-size:14px}
+ .cart-row{font-size:14px}
+ .cart-row small{font-size:13px}
+ .quickview>p{font-size:14px;line-height:1.7}
+ .quick-note{font-size:13px}
+ .empty-state p{font-size:14px}
+}
