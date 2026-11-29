@@ -13,6 +13,59 @@
   const val = id => $('#'+id)?.value || '';
   const norm = s => String(s || '').toLocaleLowerCase('ru').trim();
   function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2100)}
+
+  function setupCustomFilters(){
+    ids.forEach(id=>{
+      const select=$('#'+id), label=select.closest('label');
+      if(!select || !label || label.querySelector('.filter-select')) return;
+      const wrap=document.createElement('div'); wrap.className='filter-select';
+      const trigger=document.createElement('button'); trigger.type='button'; trigger.className='filter-select-trigger';
+      trigger.setAttribute('aria-haspopup','listbox'); trigger.setAttribute('aria-expanded','false');
+      const value=document.createElement('span'); value.className='filter-select-value';
+      const chevron=document.createElement('span'); chevron.className='filter-chevron'; chevron.setAttribute('aria-hidden','true'); chevron.textContent='⌄';
+      trigger.append(value,chevron);
+      const menu=document.createElement('div'); menu.className='filter-select-menu'; menu.hidden=true;
+      const search=document.createElement('input'); search.type='search'; search.className='filter-option-search'; search.placeholder='Найти вариант…'; search.setAttribute('aria-label','Поиск вариантов');
+      const list=document.createElement('div'); list.className='filter-option-list'; list.setAttribute('role','listbox');
+      [...select.options].forEach((opt,index)=>{
+        const item=document.createElement('button'); item.type='button'; item.className='filter-option'; item.dataset.value=opt.value;
+        item.textContent=opt.textContent.trim(); item.setAttribute('role','option');
+        item.addEventListener('click',()=>{
+          select.value=opt.value;
+          select.dispatchEvent(new Event('change',{bubbles:true}));
+          closeAll();
+        });
+        list.append(item);
+      });
+      search.addEventListener('input',()=>{
+        const query=norm(search.value);
+        [...list.children].forEach(item=>{item.hidden=!norm(item.textContent).includes(query);});
+      });
+      menu.append(search,list); wrap.append(trigger,menu);
+      select.classList.add('filter-native-hidden');
+      select.insertAdjacentElement('afterend',wrap);
+      function sync(){
+        const current=select.options[select.selectedIndex];
+        value.textContent=current?current.textContent.trim():'Выберите вариант';
+        [...list.children].forEach(item=>{
+          const active=item.dataset.value===select.value;
+          item.classList.toggle('selected',active);
+          item.setAttribute('aria-selected',String(active));
+        });
+      }
+      trigger.addEventListener('click',()=>{
+        const opening=menu.hidden;
+        closeAll();
+        if(opening){menu.hidden=false;trigger.setAttribute('aria-expanded','true');wrap.classList.add('open');search.value='';[...list.children].forEach(item=>item.hidden=false);search.focus();}
+      });
+      select.addEventListener('change',sync);
+      wrap._close=()=>{menu.hidden=true;trigger.setAttribute('aria-expanded','false');wrap.classList.remove('open');};
+      sync();
+    });
+    function closeAll(){document.querySelectorAll('.filter-select').forEach(w=>w._close?.());}
+    document.addEventListener('click',e=>{if(!e.target.closest('.filter-select'))closeAll();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();});
+  }
   function matchesFilters(p, ignore=''){
     const q=norm($('#search').value);
     const hay=[p.name,p.animal,p.line,p.kind,p.protein,p.purpose,p.indication,p.age,p.size].join(' ');
@@ -20,25 +73,6 @@
     return ids.every(id=>id===ignore || !val(id) || ({
       forzaAnimal:p.animal,forzaLine:p.line,forzaKind:p.kind,forzaAge:p.age,forzaSize:p.size,forzaProtein:p.protein,forzaPurpose:p.purpose===val(id)||p.indication===val(id)?val(id):''
     })[id]===val(id));
-  }
-  function updateFilterCounts(){
-    ids.forEach(id=>{
-      const select=$('#'+id); if(!select)return;
-      [...select.options].forEach((opt,i)=>{
-        if(i===0)return;
-        const count=data.filter(p=>{
-          if(!matchesFilters(p,id))return false;
-          if(id==='forzaAnimal')return p.animal===opt.value;
-          if(id==='forzaLine')return p.line===opt.value;
-          if(id==='forzaKind')return p.kind===opt.value;
-          if(id==='forzaAge')return p.age===opt.value;
-          if(id==='forzaSize')return p.size===opt.value;
-          if(id==='forzaProtein')return p.protein===opt.value;
-          return p.purpose===opt.value||p.indication===opt.value;
-        }).length;
-        opt.textContent=opt.value+' ('+count+')';
-      });
-    });
   }
   function filtered(){
     let result=data.filter(p=>matchesFilters(p));
@@ -62,7 +96,6 @@
     const limit=visibleLimit();
     const shown=showAllProducts?result:result.slice(0,limit);
     $('#forzaCount').textContent=result.length+' из '+data.length+' позиций';
-    updateFilterCounts();
     const active=ids.filter(id=>val(id)).map(id=>'<button type="button" data-clear="'+id+'">'+labels[id]+': '+val(id)+' ×</button>').join('');
     $('#activeFilters').innerHTML=active;
     $('#forzaResults').innerHTML=result.length?shown.map((p,index)=>`<article class="forza-card" style="--card-index:${index}">
@@ -120,5 +153,6 @@
   window.addEventListener('resize',()=>{if(!showAllProducts)render();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();closeQuick();$('#suggestions').hidden=true;}});
   if(activeCategory==='all')$('#forzaPanel').hidden=false;
+  setupCustomFilters();
   render();renderCart();
 })();
