@@ -84,11 +84,16 @@
   <section class="catalog-section" id="catalog">
     <div class="wrap">
       <div class="section-head"><div><div class="eyebrow">Выбирайте нужное</div><h2>Каталог товаров</h2><p>Найдите подходящий корм по параметрам или добавьте позиции в список, чтобы уточнить наличие.</p></div></div>
-      <div class="catalog-tabs" role="tablist" aria-label="Категории каталога">
-        <button class="cat active" data-filter="all" role="tab" aria-selected="true">Все товары</button>
-        <button class="cat" data-filter="food" role="tab" aria-selected="false">Корма FORZA10</button>
+      <div class="catalog-audience-switch" role="group" aria-label="Выбрать питомца">
+        <button type="button" class="audience-chip active" data-audience="all" aria-pressed="true">Все питомцы</button>
+        <button type="button" class="audience-chip" data-audience="cats" aria-pressed="false">Кошки</button>
+        <button type="button" class="audience-chip" data-audience="dogs" aria-pressed="false">Собаки</button>
+        <button type="button" class="audience-chip" data-audience="other" aria-pressed="false">Другие питомцы</button>
       </div>
-      <div class="catalog-toolbar">
+      <div class="shop-category-heading"><div><h3>Категории товаров</h3><p>Выберите нужный раздел. Ассортимент будем постепенно дополнять.</p></div><span class="shop-category-note">Каталог расширяемый</span></div>
+      <div class="shop-category-grid" id="shopCategoryGrid" aria-live="polite"></div>
+      <section class="shop-category-detail" id="shopCategoryDetail" hidden aria-live="polite"></section>
+      <div class="catalog-toolbar" id="forzaToolbar">
         <div class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="search" class="search" type="search" autocomplete="off" placeholder="Найти корм, вкус или назначение" aria-label="Поиск по каталогу"><div class="suggestions" id="suggestions" hidden></div></div>
         <label class="sort-label">Сортировка <select id="sort"><option value="default">По каталогу</option><option value="az">По названию: А—Я</option><option value="za">По названию: Я—А</option><option value="line">По линейке</option></select></label>
       </div>
@@ -136,5 +141,5 @@
 <div class="cart-backdrop" id="cartBackdrop"></div><aside class="cart-panel" id="cartPanel" aria-label="Список товаров для уточнения" aria-hidden="true"><button class="cart-close" id="closeCart" aria-label="Закрыть список">×</button><div class="eyebrow">Ваш выбор</div><h2>Список товаров</h2><p class="cart-help">Соберите интересующие позиции и позвоните нам, чтобы уточнить наличие и стоимость.</p><div id="cartItems"><p class="cart-empty">Список пока пуст.</p></div><a class="primary cart-call" href="tel:+79789896417">Позвонить в «Багиру»</a></aside>
 <div class="quickview-backdrop" id="quickBackdrop"><section class="quickview" role="dialog" aria-modal="true" aria-labelledby="quickTitle"><button class="cart-close" id="quickClose" aria-label="Закрыть">×</button><div class="eyebrow" id="quickLine"></div><h2 id="quickTitle"></h2><div class="quick-tags" id="quickTags"></div><p id="quickDescription"></p><p class="quick-note">Наличие и стоимость уточняйте по телефону магазина.</p><button class="primary" id="quickAdd" type="button">Добавить в список</button></section></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="forza-products.js" defer></script><script src="script.js?v=product-links-direct-20261129-v2" defer></script>
+<script src="forza-products.js" defer></script><script src="shop-catalog.js" defer></script><script src="script.js?v=product-links-direct-20261129-v2" defer></script>
 </body></html>
