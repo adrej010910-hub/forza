@@ -585,3 +585,9 @@ body{font-size:16px;color:#26332d}
  .shop-empty-state p{font-size:13px;line-height:1.55}
  .shop-future-products{grid-template-columns:1fr}
 }
+
+
+.shop-product-info>div{flex-wrap:wrap}
+.shop-product-info .add-btn{width:100%;min-height:42px;margin-top:8px;font-size:13px}
+.shop-added-title{margin:24px 0 12px;color:#26332d;font-size:22px}
+.shop-added-products[hidden]{display:none}
