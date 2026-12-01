@@ -229,6 +229,10 @@
       <p class="forza-desc">${p.indication}</p><div class="forza-card-foot"><span>${p.size}</span><span>FORZA10</span></div>
       <div class="forza-actions"><a class="quick-btn" href="${forzaProductUrl(p)}" target="_blank" rel="noopener noreferrer">Подробнее <span aria-hidden="true">↗</span></a><button type="button" class="add-btn" data-add="${p.id}">В список <span>＋</span></button></div>
     </article>`).join(''):'<div class="forza-empty">По выбранным параметрам ничего не найдено. Измените запрос или сбросьте фильтры.</div>';
+    const extraFood=shopProducts.filter(product=>product.category==='food'&&matchesAudience(product));
+    const foodCategory=shopCategories.find(category=>category.id==='food');
+    $('#shopFoodProducts').hidden=extraFood.length===0;
+    $('#shopFoodProducts').innerHTML=extraFood.length?'<h3 class="shop-added-title">Другие корма</h3><div class="shop-future-products">'+renderFutureProductCards(extraFood,foodCategory)+'</div>':'';
     $('#showMoreWrap')?.remove();
     if(result.length>limit){const wrap=document.createElement('div');wrap.id='showMoreWrap';wrap.className='show-more-wrap';wrap.innerHTML=showAllProducts?'<button type="button" id="showMoreBtn" class="show-more-btn">Свернуть каталог <span>↑</span></button>':'<button type="button" id="showMoreBtn" class="show-more-btn">Показать ещё <span>＋</span><small>Ещё '+(result.length-limit)+' товаров</small></button>';$('#forzaResults').after(wrap);$('#showMoreBtn').addEventListener('click',()=>{showAllProducts=!showAllProducts;render();if(!showAllProducts)$('#forzaResults').scrollIntoView({behavior:'smooth',block:'start'});});}
     $('#empty').hidden=result.length>0;
@@ -258,7 +262,7 @@
   function renderCategoryGrid(){
     const visible=shopCategories.filter(category=>activeAudience==='all'||category.animals.includes(activeAudience));
     $('#shopCategoryGrid').innerHTML=visible.map(category=>{
-      const count=category.id==='food'?data.length:shopProducts.filter(product=>product.category===category.id).length;
+      const count=category.id==='food'?data.length+shopProducts.filter(product=>product.category===category.id&&matchesAudience(product)).length:shopProducts.filter(product=>product.category===category.id&&matchesAudience(product)).length;
       const status=count?count+' товаров':(category.id==='food'?'Каталог кормов':'Раздел пополняется');
       return '<button type="button" class="shop-category-card '+(activeShopCategory===category.id?'active':'')+'" data-shop-category="'+category.id+'">'+
         '<span class="shop-category-icon">'+(categoryIcons[category.id]||categoryIcons.other)+'</span>'+
@@ -266,16 +270,25 @@
         '<span class="shop-category-meta">'+escapeHtml(status)+'</span><span class="shop-category-arrow" aria-hidden="true">→</span></button>';
     }).join('');
   }
-  function renderCategoryDetail(category){
-    const products=shopProducts.filter(product=>product.category===category.id&&
-      (activeAudience==='all'||(activeAudience==='cats'&&product.animal==='Кошки')||(activeAudience==='dogs'&&product.animal==='Собаки')||(activeAudience==='other'&&product.animal!=='Кошки'&&product.animal!=='Собаки')));
-    const subcategories=category.subcategories.map(item=>'<span class="shop-subcategory">'+escapeHtml(item)+'</span>').join('');
-    const cards=products.map(product=>{
+
+  function renderFutureProductCards(products, category){
+    return products.map(product=>{
       const photo=product.image?'<img src="'+escapeHtml(product.image)+'" alt="'+escapeHtml(product.name)+'" loading="lazy">':'<div class="shop-product-placeholder">'+(categoryIcons[category.id]||categoryIcons.other)+'</div>';
       const price=product.price!==undefined&&product.price!==null&&product.price!==''?'<b class="shop-product-price">'+escapeHtml(product.price)+' ₽</b>':'';
       const link=product.url?'<a class="shop-product-link" href="'+escapeHtml(product.url)+'" target="_blank" rel="noopener noreferrer">Подробнее ↗</a>':'';
       return '<article class="shop-product-card">'+photo+'<div class="shop-product-info"><span>'+escapeHtml(product.brand||category.title)+'</span><h4>'+escapeHtml(product.name)+'</h4><p>'+escapeHtml(product.description||'')+'</p><div>'+price+link+'</div></div></article>';
     }).join('');
+  }
+  function matchesAudience(product){
+    return activeAudience==='all' || (activeAudience==='cats'&&product.animal==='Кошки') ||
+      (activeAudience==='dogs'&&product.animal==='Собаки') ||
+      (activeAudience==='other'&&product.animal!=='Кошки'&&product.animal!=='Собаки');
+  }
+  function renderCategoryDetail(category){
+    const products=shopProducts.filter(product=>product.category===category.id&&
+      (activeAudience==='all'||(activeAudience==='cats'&&product.animal==='Кошки')||(activeAudience==='dogs'&&product.animal==='Собаки')||(activeAudience==='other'&&product.animal!=='Кошки'&&product.animal!=='Собаки')));
+    const subcategories=category.subcategories.map(item=>'<span class="shop-subcategory">'+escapeHtml(item)+'</span>').join('');
+    const cards=renderFutureProductCards(products,category);
     $('#shopCategoryDetail').innerHTML='<div class="shop-detail-head"><div><span class="eyebrow">'+escapeHtml(audienceNames[activeAudience]||'Каталог')+'</span><h3>'+escapeHtml(category.title)+'</h3><p>'+escapeHtml(category.description)+'</p></div><span class="shop-detail-count">'+products.length+' товаров</span></div>'+
       '<div class="shop-subcategories">'+subcategories+'</div>'+
       (products.length?'<div class="shop-future-products">'+cards+'</div>':'<div class="shop-empty-state"><span class="shop-empty-icon">'+(categoryIcons[category.id]||categoryIcons.other)+'</span><div><b>Этот раздел готов к наполнению</b><p>Здесь появятся товары с фотографиями, описаниями и актуальными ценами. Пока карточек в этом разделе нет.</p></div></div>');
@@ -310,6 +323,7 @@
     if(id==='other'){
       const category=shopCategories.find(item=>item.id==='other-pets');
       $('#forzaPanel').hidden=true;$('#forzaToolbar').hidden=true;$('#shopCategoryDetail').hidden=false;
+      $('#breadcrumbs').innerHTML='<span>Главная</span><i>/</i><span>Каталог</span><i>/</i><b>'+escapeHtml(category.title)+'</b>';
       renderCategoryDetail(category);
     }else{
       $('#shopCategoryDetail').hidden=true;$('#forzaPanel').hidden=false;$('#forzaToolbar').hidden=false;
