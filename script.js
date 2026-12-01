@@ -276,7 +276,8 @@
       const photo=product.image?'<img src="'+escapeHtml(product.image)+'" alt="'+escapeHtml(product.name)+'" loading="lazy">':'<div class="shop-product-placeholder">'+(categoryIcons[category.id]||categoryIcons.other)+'</div>';
       const price=product.price!==undefined&&product.price!==null&&product.price!==''?'<b class="shop-product-price">'+escapeHtml(product.price)+' ₽</b>':'';
       const link=product.url?'<a class="shop-product-link" href="'+escapeHtml(product.url)+'" target="_blank" rel="noopener noreferrer">Подробнее ↗</a>':'';
-      return '<article class="shop-product-card">'+photo+'<div class="shop-product-info"><span>'+escapeHtml(product.brand||category.title)+'</span><h4>'+escapeHtml(product.name)+'</h4><p>'+escapeHtml(product.description||'')+'</p><div>'+price+link+'</div></div></article>';
+      const add=product.id?'<button type="button" class="add-btn" data-add-shop="'+escapeHtml(product.id)+'">В список <span>＋</span></button>':'';
+      return '<article class="shop-product-card">'+photo+'<div class="shop-product-info"><span>'+escapeHtml(product.brand||category.title)+'</span><h4>'+escapeHtml(product.name)+'</h4><p>'+escapeHtml(product.description||'')+'</p><div>'+price+link+'</div>'+add+'</div></article>';
     }).join('');
   }
   function matchesAudience(product){
@@ -333,9 +334,16 @@
   function renderCart(){
     const items=[...cart.values()];
     $('#cartCount').textContent=items.reduce((sum,p)=>sum+p.qty,0);
-    $('#cartItems').innerHTML=items.length?items.map(p=>`<div class="cart-row"><div><b>${p.name}</b><small>${p.line} · ${p.animal}</small></div><div class="cart-controls"><button type="button" data-minus="${p.id}" aria-label="Убрать одну позицию">−</button><b>${p.qty}</b><button type="button" data-plus="${p.id}" aria-label="Добавить ещё одну позицию">＋</button><button type="button" data-remove="${p.id}" aria-label="Удалить из списка">×</button></div></div>`).join(''):'<p class="cart-empty">Список пока пуст — добавьте интересующие корма.</p>';
+    $('#cartItems').innerHTML=items.length?items.map(p=>`<div class="cart-row"><div><b>${p.name}</b><small>${p.line||p.brand||'Каталог'} · ${p.animal||'Питомцы'}</small></div><div class="cart-controls"><button type="button" data-minus="${p.id}" aria-label="Убрать одну позицию">−</button><b>${p.qty}</b><button type="button" data-plus="${p.id}" aria-label="Добавить ещё одну позицию">＋</button><button type="button" data-remove="${p.id}" aria-label="Удалить из списка">×</button></div></div>`).join(''):'<p class="cart-empty">Список пока пуст — добавьте интересующие товары.</p>';
   }
-  function addToCart(id){const p=data.find(x=>x.id===id);if(!p)return;const old=cart.get(id);cart.set(id,{...p,qty:(old?.qty||0)+1});renderCart();toast('Добавлено в список товаров');}
+  function addToCart(id){
+    const p=data.find(x=>x.id===id)||shopProducts.find(x=>x.id===id);
+    if(!p)return;
+    const normalized={...p,line:p.line||p.brand||p.category||'Каталог',animal:p.animal||'Питомцы'};
+    const old=cart.get(id);
+    cart.set(id,{...normalized,qty:(old?.qty||0)+1});
+    renderCart();toast('Добавлено в список товаров');
+  }
   function openCart(){ $('#cartPanel').classList.add('open');$('#cartBackdrop').classList.add('show');$('#cartPanel').setAttribute('aria-hidden','false');}
   function closeCart(){ $('#cartPanel').classList.remove('open');$('#cartBackdrop').classList.remove('show');$('#cartPanel').setAttribute('aria-hidden','true');}
   function openQuick(p){quickProduct=p;$('#quickLine').textContent=p.line+' · '+p.animal;$('#quickTitle').textContent=p.name;$('#quickTags').innerHTML=[p.kind,p.age,p.size,p.protein].map(x=>'<span class="forza-tag">'+x+'</span>').join('');$('#quickDescription').textContent=p.indication;$('#quickBackdrop').classList.add('show');}
@@ -360,6 +368,10 @@
   $('#forzaResults').addEventListener('click',e=>{
     const add=e.target.closest('[data-add]');if(add){addToCart(add.dataset.add);return;}
     const quick=e.target.closest('[data-quick]');if(quick){const p=data.find(x=>x.id===quick.dataset.quick);if(p)openQuick(p);}
+  });
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('[data-add-shop]');
+    if(button)addToCart(button.dataset.addShop);
   });
   $('#cartBtn').addEventListener('click',openCart);$('#closeCart').addEventListener('click',closeCart);$('#cartBackdrop').addEventListener('click',closeCart);
   $('#cartItems').addEventListener('click',e=>{
