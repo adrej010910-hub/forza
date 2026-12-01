@@ -3,144 +3,156 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7f2">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon-bagira.svg">
-  <meta name="description" content="Зоомагазин «Багира» в Феодосии. Корма, лакомства, аксессуары и товары для заботы о питомцах.">
-  <meta property="og:title" content="Багира — зоомагазин в Феодосии">
-  <meta property="og:description" content="Всё необходимое для ваших питомцев. Работаем с 2015 года.">
+  <meta name="theme-color" content="#183a42">
+  <meta name="description" content="Зоомагазин «Снежный Барс» в Феодосии. Средства от экто- и эндопаразитов, лекарственные препараты и специализированные корма.">
+  <meta property="og:title" content="Снежный Барс — зоомагазин в Феодосии">
+  <meta property="og:description" content="Средства от паразитов, лекарственные препараты и специализированные корма для питомцев.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/bagira-main-banner-final.jpg">
-  <title>Багира — зоомагазин в Феодосии</title>
+  <title>Снежный Барс — зоомагазин в Феодосии</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-snezhny-bars.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=pet-catalog-20261201">
-<style>
-.hero-image-section{padding:28px 0 42px!important}
-.hero-image-link,.promo-image-link{display:block;width:100%;overflow:hidden;border-radius:22px}
-.hero-image-link img,.promo-image-link img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
-.promo-image-section{padding:8px 0 48px!important;background:transparent!important}
-@media(max-width:620px){
- .hero-image-section{padding:14px 0 22px!important}
- .hero-image-link,.promo-image-link{border-radius:13px}
- .promo-image-section{padding:5px 0 28px!important}
-}
-</style>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=snezhny-bars-20261201">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"PetStore",
+    "name":"Снежный Барс",
+    "address":{
+      "@type":"PostalAddress",
+      "streetAddress":"улица Чкалова, 115",
+      "addressLocality":"Феодосия",
+      "addressRegion":"Республика Крым",
+      "addressCountry":"RU"
+    },
+    "openingHours":"09:00-19:00"
+  }
+  </script>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="#" aria-label="Багира — на главную"><img class="brand-logo" src="assets/logo-bagira.svg" alt="Багира — зоомагазин"></a>
+    <a class="brand" href="#" aria-label="Снежный Барс — на главную">
+      <img class="brand-logo" src="assets/logo-snezhny-bars.svg" alt="Снежный Барс — зоомагазин">
+    </a>
     <nav class="navlinks" aria-label="Главная навигация">
-      <a href="#catalog">Каталог</a><a href="#about">О магазине</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a>
+      <a href="#assortment">Ассортимент</a>
+      <a href="#about">О магазине</a>
+      <a href="#contacts">Как нас найти</a>
     </nav>
-    <div class="nav-actions">
-      <a class="phone-link" href="tel:+79789896417">+7 978 989-64-17</a>
-      <button class="cart" id="cartBtn" type="button" aria-label="Открыть список товаров"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6M10 21h.01M18 21h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Список</span><b id="cartCount">0</b></button>
-    </div>
+    <a class="nav-map" href="https://yandex.ru/maps/org/snezhny_bars/185125111023/?ll=35.379555%2C45.048395&z=19.47" target="_blank" rel="noopener noreferrer">На карте <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 <main>
-  <section class="brand-hero" aria-label="Главный экран зоомагазина Багира">
-    <div class="wrap brand-hero-grid">
-      <div class="brand-hero-copy">
-        <span class="brand-kicker">Для тех, кто стал семьёй</span>
-        <h1>Всё для тех,<br>кто любит вас <em>просто так.</em></h1>
-        <p>Корма, игрушки и полезные товары для ежедневной заботы о кошках и собаках.</p>
-        <div class="brand-hero-actions">
-          <a class="brand-cta" href="#catalog">В каталог <span aria-hidden="true">→</span></a>
-          <a class="brand-call" href="tel:+79789896417">Позвонить в магазин</a>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Зоомагазин · Феодосия</span>
+        <h1>Забота о питомцах начинается с <em>правильного выбора</em></h1>
+        <p>Средства от внешних и внутренних паразитов, лекарственные препараты и специализированные корма для домашних животных.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#assortment">Посмотреть ассортимент <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="#contacts">Адрес и график</a>
         </div>
-        <div class="brand-hero-trust">
-          <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 12 2.3 2.3 4.8-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span>Поможем разобраться в ассортименте и выбрать подходящее</span>
+        <div class="hero-note">
+          <span class="note-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.2c0 4.5 3 7.8 7.5 9.8 4.5-2 7.5-5.3 7.5-9.8V6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.5 12 2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>Товары для ежедневной заботы и здоровья питомцев</span>
         </div>
       </div>
-      <div class="brand-hero-photo">
-        <img src="assets/bagira-main-banner-final.jpg" alt="Собака и кошка отдыхают рядом — герои магазина Багира" width="1663" height="341" fetchpriority="high">
-        <span class="photo-caption">Рядом с вами — каждый день</span>
+      <div class="hero-photo">
+        <img src="assets/bagira-main-banner-final.jpg" alt="Собака и кошка — домашние питомцы, для которых выбирают заботу и подходящие товары" fetchpriority="high">
+        <div class="photo-tag"><span></span> Для кошек и собак</div>
       </div>
     </div>
   </section>
-  <section class="wrap benefits" aria-label="Преимущества магазина">
-    <article><span class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-3Zm-3 9 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Работаем с 2015 года</b><small>Опыт и забота о питомцах</small></span></article>
-    <article><span class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5Zm4 4h8m-8 3h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Поможем с выбором</b><small>Подскажем по ассортименту</small></span></article>
-    <article><span class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><b>Забота о каждом</b><small>Для питомцев любого возраста</small></span></article>
-  </section>
-  <section class="brand-promo" aria-label="Подбор корма FORZA10">
+  <section class="assortment-section" id="assortment">
     <div class="wrap">
-      <div class="brand-promo-card">
-        <div class="brand-promo-copy">
-          <span class="brand-promo-kicker">Осознанный выбор</span>
-          <h2>Рацион начинается с понимания потребностей</h2>
-          <p>Поможем сориентироваться в линейках FORZA10, назначении кормов и вариантах для кошек и собак.</p>
-          <a href="#catalog" class="brand-promo-link">Подобрать корм <span aria-hidden="true">→</span></a>
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">Что можно найти в магазине</span>
+          <h2>Основные направления ассортимента</h2>
+          <p>В магазине на улице Чкалова представлены три основных направления товаров для питомцев.</p>
         </div>
-        <div class="brand-promo-photo">
-          <img src="assets/bagira-forza10-banner-final.jpg" alt="Упаковки кормов FORZA10 для кошек и собак" width="1663" height="311" loading="lazy">
-        </div>
+      </div>
+      <div class="assortment-grid">
+        <article class="assortment-card">
+          <div class="assortment-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M24 7c7 9 13 15 13 23a13 13 0 0 1-26 0C11 22 17 16 24 7Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M18 29c1 4 4 6 8 6" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+          </div>
+          <div class="card-number">01</div>
+          <h3>Средства от паразитов</h3>
+          <p>Средства от эктопаразитов и эндопаразитов — внешних и внутренних паразитов.</p>
+          <div class="card-tags"><span>Эктопаразиты</span><span>Эндопаразиты</span></div>
+        </article>
+        <article class="assortment-card">
+          <div class="assortment-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M24 6 41 13v11c0 10-7 16-17 19C14 40 7 34 7 24V13l17-7Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M24 16v16m-8-8h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </div>
+          <div class="card-number">02</div>
+          <h3>Лекарственные препараты</h3>
+          <p>Лекарственные препараты для домашних животных.</p>
+          <div class="card-tags"><span>Для питомцев</span><span>Ветеринарные товары</span></div>
+        </article>
+        <article class="assortment-card">
+          <div class="assortment-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M12 17h24l-2 23H14l-2-23Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M17 17c0-6 3-10 7-10s7 4 7 10M19 26h10M19 32h10" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+          </div>
+          <div class="card-number">03</div>
+          <h3>Специализированные корма</h3>
+          <p>Специализированные корма для домашних животных.</p>
+          <div class="card-tags"><span>Питание</span><span>Специальные рационы</span></div>
+        </article>
+      </div>
+      <p class="assortment-note">Наличие конкретных товаров и вариантов уточняйте непосредственно в магазине.</p>
+    </div>
+  </section>
+  <section class="about-section" id="about">
+    <div class="wrap about-grid">
+      <div class="about-mark">
+        <img src="assets/favicon-snezhny-bars.svg" alt="" aria-hidden="true">
+        <span>СНЕЖНЫЙ БАРС</span>
+      </div>
+      <div class="about-copy">
+        <span class="section-kicker">О магазине</span>
+        <h2>Всё необходимое для заботы о питомцах — в одном месте</h2>
+        <p>«Снежный Барс» — зоомагазин в Феодосии. В ассортименте указаны средства от экто- и эндопаразитов, лекарственные препараты и специализированные корма.</p>
+        <a class="text-link" href="https://yandex.ru/maps/org/snezhny_bars/185125111023/?ll=35.379555%2C45.048395&z=19.47" target="_blank" rel="noopener noreferrer">Открыть карточку магазина в Яндекс Картах <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
-  <section class="catalog-section" id="catalog">
-    <div class="wrap">
-      <div class="section-head"><div><div class="eyebrow">Выбирайте нужное</div><h2>Каталог товаров</h2><p>Выберите питомца и нужную категорию — каталог будет пополняться новыми товарами.</p></div></div>
-      <div class="catalog-audience-switch" role="group" aria-label="Выбрать питомца">
-        <button type="button" class="audience-chip active" data-audience="all" aria-pressed="true">Все питомцы</button>
-        <button type="button" class="audience-chip" data-audience="cats" aria-pressed="false">Кошки</button>
-        <button type="button" class="audience-chip" data-audience="dogs" aria-pressed="false">Собаки</button>
-        <button type="button" class="audience-chip" data-audience="other" aria-pressed="false">Другие питомцы</button>
+  <section class="contact-section" id="contacts">
+    <div class="wrap contact-panel">
+      <div class="contact-copy">
+        <span class="section-kicker">Мы находимся в Феодосии</span>
+        <h2>Заходите в «Снежный Барс»</h2>
+        <p>Магазин находится на улице Чкалова, 115.</p>
+        <a class="button button-light" href="https://yandex.ru/maps/org/snezhny_bars/185125111023/?ll=35.379555%2C45.048395&z=19.47" target="_blank" rel="noopener noreferrer">Построить маршрут <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="shop-category-heading"><div><h3>Категории товаров</h3><p>Выберите нужный раздел. Ассортимент будем постепенно дополнять.</p></div><span class="shop-category-note">Каталог расширяемый</span></div>
-      <div class="shop-category-grid" id="shopCategoryGrid" aria-live="polite"></div>
-      <section class="shop-category-detail" id="shopCategoryDetail" hidden aria-live="polite"></section>
-      <div class="catalog-toolbar" id="forzaToolbar">
-        <div class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="search" class="search" type="search" autocomplete="off" placeholder="Найти корм, вкус или назначение" aria-label="Поиск по каталогу"><div class="suggestions" id="suggestions" hidden></div></div>
-        <label class="sort-label">Сортировка <select id="sort"><option value="default">По каталогу</option><option value="az">По названию: А—Я</option><option value="za">По названию: Я—А</option><option value="line">По линейке</option></select></label>
-      </div>
-      <div class="breadcrumbs" id="breadcrumbs"><span>Главная</span><i>/</i><b>Каталог</b></div>
-      <section class="forza-panel" id="forzaPanel">
-        <div class="forza-intro"><div><span class="eyebrow">Каталог FORZA10 · 2026</span><h3>Подберите корм по параметрам</h3><p>В каталоге собраны позиции из предоставленной презентации FORZA10. Наличие и стоимость конкретных товаров уточняйте в магазине.</p></div><strong class="forza-count" id="forzaCount">96 позиций</strong></div>
-        <div class="filter-toggle-row"><button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false">Фильтры и подбор <span>＋</span></button></div>
-        <div class="forza-filters" id="filterPanel">
-          <label>Для кого<select id="forzaAnimal"><option value="">Собаки и кошки</option><option>Собаки</option><option>Кошки</option></select></label>
-          <label>Линейка<select id="forzaLine"><option value="">Все линейки</option><option>Mono Diet</option><option>Active Vet Diet</option><option>Maintenance</option><option>Breeders</option></select></label>
-          <label>Тип питания<select id="forzaKind"><option value="">Любой тип</option><option>Монопротеиновый рацион</option><option>Ветеринарная диета</option><option>Повседневный корм</option></select></label>
-          <label>Возраст<select id="forzaAge"><option value="">Любой возраст</option><option>Щенки</option><option>Взрослые</option></select></label>
-          <label>Размер породы<select id="forzaSize"><option value="">Любой размер</option><option>Мини-породы</option><option>Средние породы</option><option>Крупные породы</option><option>Средние и крупные породы</option><option>Все породы</option></select></label>
-          <label>Белок / вкус<select id="forzaProtein"><option value="">Любой белок</option><option>Рыба</option><option>Анчоусы</option><option>Оленина</option><option>Конина</option><option>Ягнятина</option><option>Свинина</option><option>Курица</option><option>Тунец</option></select></label>
-          <label class="wide">Назначение<select id="forzaPurpose"><option value="">Все назначения</option><option>Повседневное питание</option><option>Монопротеиновый рацион</option><option>Пищевая чувствительность и непереносимость</option><option>Поддержка кожи и кожного барьера</option><option>Пищеварение и усвоение питательных веществ</option><option>Поддержка кишечника — фаза 1</option><option>Поддержка кишечника — фаза 2</option><option>Поддержка функции почек</option><option>Поддержка мочевыводящей системы</option><option>Контроль потребления глюкозы при сахарном диабете</option><option>Поддержка опорно-двигательного аппарата</option><option>Поддержка защитных функций организма</option><option>Поддержка регулярности пищеварения</option></select></label>
-          <button class="forza-reset" id="forzaReset" type="button">Сбросить фильтры</button>
+      <div class="contact-details">
+        <div class="detail-row">
+          <span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <div><small>Адрес</small><b>Республика Крым, Феодосия,<br>ул. Чкалова, 115</b></div>
         </div>
-        <div class="active-filters" id="activeFilters" aria-live="polite"></div>
-        <div class="forza-results" id="forzaResults" aria-live="polite"></div>
-        <section class="shop-added-products" id="shopFoodProducts" hidden aria-label="Другие корма"></section>
-        <p class="forza-disclaimer"><b>Важно:</b> ветеринарные диеты подбираются по диагнозу и рекомендации ветеринарного врача. Каталог помогает найти позицию, но не заменяет консультацию специалиста.</p>
-      </section>
-      <div class="empty-state" id="empty" hidden><span>⌕</span><b>Ничего не найдено</b><p>Попробуйте изменить поисковый запрос или сбросить фильтры.</p><button class="secondary" id="clearSearch" type="button">Очистить поиск</button></div>
+        <div class="detail-row">
+          <span class="detail-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <div><small>Время работы</small><b>09:00–19:00</b></div>
+        </div>
+        <p class="contact-note">Дни работы в доступном источнике не уточнены.</p>
+      </div>
     </div>
   </section>
-  <section class="about-section" id="about"><div class="wrap about-grid"><div class="about-art">
-  <div class="about-mark" aria-hidden="true">
-    <svg viewBox="0 0 128 128">
-      <rect x="0" y="0" width="128" height="128" rx="34" fill="#244638"/>
-      <path d="M33 105V48c0-15 12-27 27-27h8c15 0 27 12 27 27v57" fill="none" stroke="#F5F0E6" stroke-width="8" stroke-linecap="round"/>
-      <path d="M72 105c-2-17-21-19-24-34-2-11 5-19 15-19 9 0 14 7 11 15-2 6-7 8-11 7" fill="none" stroke="#D6A052" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M29 105h72" stroke="#DDE4D5" stroke-width="7" stroke-linecap="round"/>
-    </svg>
-  </div>
-  <span>ЗАБОТА В КАЖДОЙ ДЕТАЛИ</span>
-</div><div><div class="eyebrow">Знакомьтесь, мы «Багира»</div><h2>Заботимся о ваших питомцах</h2><p>«Багира» — зоомагазин и ветеринарная аптека в Феодосии. Мы предлагаем корма и лакомства, аксессуары, товары для ухода и средства для здоровья животных.</p><p>Работаем с 2015 года и стараемся помочь каждому покупателю подобрать нужное для его любимца.</p><div class="about-facts"><div><b>2015</b><small>год начала работы</small></div><div><b>4,2/5</b><small>оценка на Яндекс Картах</small></div></div></div></div></section>
-  <section class="reviews-section" id="reviews"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Мнение покупателей</div><h2>Отзывы о «Багире»</h2><p>Отзывы перенесены со страницы магазина в Яндекс Бизнесе.</p></div><div class="reviews-score"><b>4,2</b><span>★★★★★</span><small>4 отзыва</small></div></div><div class="reviews-grid">
-    <article class="review"><div class="review-stars">★★★★★</div><p>«Отличный магазин, большой ассортимент. Вежливый персонал и приятные цены»</p><small>Дарья К. · 17 июля</small></article>
-    <article class="review"><div class="review-stars">★★★★★</div><p>«Хороший магазинчик. Зашёл мимоходом. Очень хороший продавец. Всё разъяснила, показала, обслужила. Спасибо. Рекомендую!»</p><small>Сулейман Асанов · 18 июня</small></article>
-    <article class="review"><div class="review-stars">★★★★★</div><p>«Приветливый персонал, даже помогли с кормом. Спасибо!»</p><small>Оксана Дудка · 19 июня</small></article>
-    <article class="review"><div class="review-stars">★★★★★</div><p>«Чуткая, внимательная и доброжелательная. Всё подсказала, рассказала. Ещё и скидку сделала»</p><small>Владимир Шацких · 5 марта 2026</small></article>
-  </div></div></section>
-  <section class="contact-cta"><div class="wrap contact-cta-inner"><div><div class="eyebrow">Мы рядом</div><h2>Нужна помощь с выбором?</h2><p>Позвоните нам — подскажем по товарам и уточним наличие.</p></div><a class="primary" href="tel:+79789896417">+7 978 989-64-17 <span>↗</span></a></div></section>
 </main>
-<footer id="contacts"><div class="wrap footer-grid"><div><a class="footer-brand" href="#" aria-label="Багира — на главную"><img src="assets/logo-bagira.svg" alt="Багира — зоомагазин" loading="lazy"></a><p>Зоомагазин и ветеринарная аптека<br>Забота о питомцах с 2015 года.</p></div><div><h3>Контакты</h3><a href="tel:+79789896417">+7 978 989-64-17</a><p>Республика Крым, Феодосия,<br>ул. Генерала Горбачёва, 34/56</p></div><div><h3>Режим работы</h3><p>Уточняйте по телефону</p><a href="https://yandex.ru/maps/?text=Феодосия%20улица%20Генерала%20Горбачёва%2034%2F56" target="_blank" rel="noopener">Построить маршрут ↗</a></div></div><div class="wrap footer-bottom"><span>© 2026 Зоомагазин «Багира»</span><span>Информация о товарах и наличии уточняется в магазине</span></div></footer>
-<div class="cart-backdrop" id="cartBackdrop"></div><aside class="cart-panel" id="cartPanel" aria-label="Список товаров для уточнения" aria-hidden="true"><button class="cart-close" id="closeCart" aria-label="Закрыть список">×</button><div class="eyebrow">Ваш выбор</div><h2>Список товаров</h2><p class="cart-help">Соберите интересующие позиции и позвоните нам, чтобы уточнить наличие и стоимость.</p><div id="cartItems"><p class="cart-empty">Список пока пуст.</p></div><a class="primary cart-call" href="tel:+79789896417">Позвонить в «Багиру»</a></aside>
-<div class="quickview-backdrop" id="quickBackdrop"><section class="quickview" role="dialog" aria-modal="true" aria-labelledby="quickTitle"><button class="cart-close" id="quickClose" aria-label="Закрыть">×</button><div class="eyebrow" id="quickLine"></div><h2 id="quickTitle"></h2><div class="quick-tags" id="quickTags"></div><p id="quickDescription"></p><p class="quick-note">Наличие и стоимость уточняйте по телефону магазина.</p><button class="primary" id="quickAdd" type="button">Добавить в список</button></section></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="forza-products.js" defer></script><script src="shop-catalog.js" defer></script><script src="script.js?v=pet-catalog-20261201-v2" defer></script>
-</body></html>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a href="#" class="footer-logo"><img src="assets/logo-snezhny-bars.svg" alt="Снежный Барс"></a>
+    <p>Зоомагазин в Феодосии · ул. Чкалова, 115</p>
+    <a href="https://yandex.ru/maps/org/snezhny_bars/185125111023/?ll=35.379555%2C45.048395&z=19.47" target="_blank" rel="noopener noreferrer">Яндекс Карты ↗</a>
+  </div>
+  <div class="wrap footer-bottom"><span>© 2026 «Снежный Барс»</span><span>Информация об ассортименте по доступной карточке магазина</span></div>
+</footer>
+</body>
+</html>
