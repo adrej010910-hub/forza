@@ -262,7 +262,8 @@
   function renderCategoryGrid(){
     const visible=shopCategories.filter(category=>activeAudience==='all'||category.animals.includes(activeAudience));
     $('#shopCategoryGrid').innerHTML=visible.map(category=>{
-      const count=category.id==='food'?data.length+shopProducts.filter(product=>product.category===category.id&&matchesAudience(product)).length:shopProducts.filter(product=>product.category===category.id&&matchesAudience(product)).length;
+      const feedCount=category.id==='food'?data.filter(product=>matchesAudience(product)).length:0;
+      const count=category.id==='food'?feedCount+shopProducts.filter(product=>product.category===category.id&&matchesAudience(product)).length:shopProducts.filter(product=>product.category===category.id&&matchesAudience(product)).length;
       const status=count?count+' товаров':(category.id==='food'?'Каталог кормов':'Раздел пополняется');
       return '<button type="button" class="shop-category-card '+(activeShopCategory===category.id?'active':'')+'" data-shop-category="'+category.id+'">'+
         '<span class="shop-category-icon">'+(categoryIcons[category.id]||categoryIcons.other)+'</span>'+
@@ -313,6 +314,11 @@
   }
   function selectAudience(id){
     activeAudience=id;
+    const animalFilter=$('#forzaAnimal');
+    if(animalFilter && animalFilter.value){
+      animalFilter.value='';
+      animalFilter.dispatchEvent(new Event('change',{bubbles:true}));
+    }
     activeShopCategory=id==='other'?'other-pets':'food';
     activeCategory=id==='other'?'other':'food';
     $$('.audience-chip').forEach(button=>{
