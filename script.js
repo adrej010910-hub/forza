@@ -364,7 +364,7 @@
   }
   $('#suggestions').addEventListener('click',e=>{const b=e.target.closest('[data-suggest]');if(!b)return;const p=data.find(x=>x.id===b.dataset.suggest);$('#search').value=p.name;$('#suggestions').hidden=true;render();openQuick(p);});
   document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))$('#suggestions').hidden=true;});
-  $('.audience-chip').forEach(button=>button.addEventListener('click',()=>selectAudience(button.dataset.audience)));
+  $$('.audience-chip').forEach(button=>button.addEventListener('click',()=>selectAudience(button.dataset.audience)));
   $('#shopCategoryGrid').addEventListener('click',event=>{const button=event.target.closest('[data-shop-category]');if(button)selectShopCategory(button.dataset.shopCategory);});
   ids.forEach(id=>$('#'+id).addEventListener('change',()=>{showAllProducts=false;render();}));
   $('#sort').addEventListener('change',()=>{showAllProducts=false;render();});
@@ -398,4 +398,5 @@
   $('#forzaToolbar').hidden=false;
   $('#forzaPanel').hidden=false;
   render();renderCart();
+  // Audience category selector is bound to every audience button.
 })();
