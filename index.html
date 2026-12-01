@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=snezhny-bars-20261201">
+  <link rel="stylesheet" href="styles.css?v=snow-bars-catalog-20261201">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -37,7 +37,7 @@
       <img class="brand-logo" src="assets/logo-snezhny-bars.svg" alt="Снежный Барс — зоомагазин">
     </a>
     <nav class="navlinks" aria-label="Главная навигация">
-      <a href="#assortment">Ассортимент</a>
+      <a href="#catalog">Каталог</a>
       <a href="#about">О магазине</a>
       <a href="#contacts">Как нас найти</a>
     </nav>
@@ -52,7 +52,7 @@
         <h1>Забота о питомцах начинается с <em>правильного выбора</em></h1>
         <p>Средства от внешних и внутренних паразитов, лекарственные препараты и специализированные корма для домашних животных.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#assortment">Посмотреть ассортимент <span aria-hidden="true">→</span></a>
+          <a class="button button-primary" href="#catalog">Открыть каталог <span aria-hidden="true">→</span></a>
           <a class="button button-secondary" href="#contacts">Адрес и график</a>
         </div>
         <div class="hero-note">
@@ -109,6 +109,34 @@
       <p class="assortment-note">Наличие конкретных товаров и вариантов уточняйте непосредственно в магазине.</p>
     </div>
   </section>
+
+  <section class="catalog-section" id="catalog">
+    <div class="wrap">
+      <div class="catalog-heading">
+        <div>
+          <span class="section-kicker">Каталог «Снежный Барс»</span>
+          <h2>Выберите, что нужно питомцу</h2>
+          <p>Основные направления магазина и разделы, которые можно будет постепенно наполнить новыми товарами.</p>
+        </div>
+        <span class="catalog-count"><b>3</b> подтверждённых направления</span>
+      </div>
+      <div class="catalog-controls">
+        <label class="catalog-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <input id="catalogSearch" type="search" placeholder="Найти категорию или товар" autocomplete="off">
+        </label>
+        <div class="catalog-pet-filter" role="group" aria-label="Фильтр по питомцу">
+          <button type="button" class="catalog-pet active" data-pet="all" aria-pressed="true">Все питомцы</button>
+          <button type="button" class="catalog-pet" data-pet="cats" aria-pressed="false">Кошки</button>
+          <button type="button" class="catalog-pet" data-pet="dogs" aria-pressed="false">Собаки</button>
+          <button type="button" class="catalog-pet" data-pet="other" aria-pressed="false">Другие</button>
+        </div>
+      </div>
+      <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+      <div class="catalog-detail" id="catalogDetail" hidden aria-live="polite"></div>
+      <p class="catalog-footnote">Важно: карточки конкретных товаров, цены и наличие будут добавляться после подтверждения ассортимента магазина.</p>
+    </div>
+  </section>
   <section class="about-section" id="about">
     <div class="wrap about-grid">
       <div class="about-mark">
@@ -152,5 +180,6 @@
   </div>
   <div class="wrap footer-bottom"><span>© 2026 «Снежный Барс»</span><span>Ассортимент может меняться. Наличие уточняйте в магазине.</span></div>
 </footer>
+<script src="catalog-ui.js?v=1" defer></script>
 </body>
 </html>
