@@ -2,8 +2,12 @@
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const data = window.FORZA_PRODUCTS || [];
+  const shopCategories = window.SHOP_CATEGORIES || [];
+  const shopProducts = window.SHOP_PRODUCTS || [];
   const cart = new Map();
   let activeCategory = 'all';
+  let activeAudience = 'all';
+  let activeShopCategory = 'food';
   let quickProduct = null;
   let showAllProducts = false;
   const productPhotos = {'Mono Diet':'https://crm.keturkojis.lt/v1api/uploads/products/photos/origin/4843.jpg','Active Vet Diet':'https://egress.storeden.net/gallery/664db677be7ea0929c3e6e07','Maintenance':'https://farmae.eu/media/catalog/product/8/0/8020245713581.jpg?canvas=700%3A700&fit=bounds&height=700&optimize=medium&width=700','Breeders':'https://farmae.eu/media/catalog/product/8/0/8020245713581.jpg?canvas=700%3A700&fit=bounds&height=700&optimize=medium&width=700'};
@@ -75,7 +79,7 @@
     })[id]===val(id));
   }
   function filtered(){
-    let result=data.filter(p=>matchesFilters(p));
+    let result=data.filter(p=>matchesFilters(p) && (activeAudience==='all' || (activeAudience==='cats' && p.animal==='Кошки') || (activeAudience==='dogs' && p.animal==='Собаки')));
     const sort=$('#sort').value;
     if(sort==='az')result.sort((a,b)=>a.name.localeCompare(b.name,'ru'));
     if(sort==='za')result.sort((a,b)=>b.name.localeCompare(a.name,'ru'));
@@ -228,7 +232,89 @@
     $('#showMoreWrap')?.remove();
     if(result.length>limit){const wrap=document.createElement('div');wrap.id='showMoreWrap';wrap.className='show-more-wrap';wrap.innerHTML=showAllProducts?'<button type="button" id="showMoreBtn" class="show-more-btn">Свернуть каталог <span>↑</span></button>':'<button type="button" id="showMoreBtn" class="show-more-btn">Показать ещё <span>＋</span><small>Ещё '+(result.length-limit)+' товаров</small></button>';$('#forzaResults').after(wrap);$('#showMoreBtn').addEventListener('click',()=>{showAllProducts=!showAllProducts;render();if(!showAllProducts)$('#forzaResults').scrollIntoView({behavior:'smooth',block:'start'});});}
     $('#empty').hidden=result.length>0;
-    $('#breadcrumbs').innerHTML='<span>Главная</span><i>/</i><span>Каталог</span><i>/</i><b>'+(activeCategory==='food'?'Корма FORZA10':'Все товары')+'</b>';
+    const currentCategory=shopCategories.find(c=>c.id===activeShopCategory);
+    $('#breadcrumbs').innerHTML='<span>Главная</span><i>/</i><span>Каталог</span><i>/</i><b>'+(currentCategory?currentCategory.title:'Все категории')+'</b>';
+  }
+
+  const categoryIcons = {
+    food:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 17h24l-2 23H14l-2-23Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M17 17c0-6 3-10 7-10s7 4 7 10M19 26h10M19 32h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    treats:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 12a6 6 0 1 0-8 8l16 16a6 6 0 1 0 8-8L16 12Zm16 0a6 6 0 1 1 8 8L24 36a6 6 0 1 1-8-8l16-16Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
+    toys:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="13" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M24 11v26M11 24h26M15 15l18 18m0-18L15 33" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    walking:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 8c0 12 22 7 22 19 0 8-7 13-15 13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="8" y="5" width="10" height="8" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 35h9v7h-9z" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    litter:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20h32l-4 19H12L8 20Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M13 16c2-3 5-3 7 0 2-3 5-3 7 0m3-8 2 3-2 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    scratchers:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38h32M15 38V12h18v26M19 12V7h10v5M19 19h10m-10 6h10m-10 6h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m33 9 6-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    bowls:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 21h34l-4 17H11L7 21Zm7-7c2-4 5-4 7 0m6 0c2-4 5-4 7 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    beds:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18c0-4 3-7 7-7h20c4 0 7 3 7 7v17c0 3-2 5-5 5H12c-3 0-5-2-5-5V18Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M13 28c6-8 16-8 22 0M14 35h20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    carriers:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="14" width="34" height="27" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M17 14V9h14v5M16 22v11m8-11v11m8-11v11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    care:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7c7 9 13 15 13 23a13 13 0 0 1-26 0c0-8 6-14 13-23Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M18 30c1 4 4 6 8 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    health:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 41 13v11c0 10-7 16-17 19C14 40 7 34 7 24V13l17-7Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 16v16m-8-8h16" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
+    clothes:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="m16 9 8 5 8-5 10 7-6 9-5-3v17H17V22l-5 3-6-9 10-7Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
+    other:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 30c8-13 26-13 34 0M12 30v10h24V30M19 15c-3-7 7-12 10-4m3 9c7-4 13 5 7 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  const audienceNames={dogs:'Для собак',cats:'Для кошек',other:'Для других питомцев'};
+  function escapeHtml(value){
+    return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+  function renderCategoryGrid(){
+    const visible=shopCategories.filter(category=>activeAudience==='all'||category.animals.includes(activeAudience));
+    $('#shopCategoryGrid').innerHTML=visible.map(category=>{
+      const count=category.id==='food'?data.length:shopProducts.filter(product=>product.category===category.id).length;
+      const status=count?count+' товаров':(category.id==='food'?'Каталог кормов':'Раздел пополняется');
+      return '<button type="button" class="shop-category-card '+(activeShopCategory===category.id?'active':'')+'" data-shop-category="'+category.id+'">'+
+        '<span class="shop-category-icon">'+(categoryIcons[category.id]||categoryIcons.other)+'</span>'+
+        '<span class="shop-category-text"><b>'+escapeHtml(category.title)+'</b><small>'+escapeHtml(category.description)+'</small></span>'+
+        '<span class="shop-category-meta">'+escapeHtml(status)+'</span><span class="shop-category-arrow" aria-hidden="true">→</span></button>';
+    }).join('');
+  }
+  function renderCategoryDetail(category){
+    const products=shopProducts.filter(product=>product.category===category.id&&
+      (activeAudience==='all'||(activeAudience==='cats'&&product.animal==='Кошки')||(activeAudience==='dogs'&&product.animal==='Собаки')||(activeAudience==='other'&&product.animal!=='Кошки'&&product.animal!=='Собаки')));
+    const subcategories=category.subcategories.map(item=>'<span class="shop-subcategory">'+escapeHtml(item)+'</span>').join('');
+    const cards=products.map(product=>{
+      const photo=product.image?'<img src="'+escapeHtml(product.image)+'" alt="'+escapeHtml(product.name)+'" loading="lazy">':'<div class="shop-product-placeholder">'+(categoryIcons[category.id]||categoryIcons.other)+'</div>';
+      const price=product.price!==undefined&&product.price!==null&&product.price!==''?'<b class="shop-product-price">'+escapeHtml(product.price)+' ₽</b>':'';
+      const link=product.url?'<a class="shop-product-link" href="'+escapeHtml(product.url)+'" target="_blank" rel="noopener noreferrer">Подробнее ↗</a>':'';
+      return '<article class="shop-product-card">'+photo+'<div class="shop-product-info"><span>'+escapeHtml(product.brand||category.title)+'</span><h4>'+escapeHtml(product.name)+'</h4><p>'+escapeHtml(product.description||'')+'</p><div>'+price+link+'</div></div></article>';
+    }).join('');
+    $('#shopCategoryDetail').innerHTML='<div class="shop-detail-head"><div><span class="eyebrow">'+escapeHtml(audienceNames[activeAudience]||'Каталог')+'</span><h3>'+escapeHtml(category.title)+'</h3><p>'+escapeHtml(category.description)+'</p></div><span class="shop-detail-count">'+products.length+' товаров</span></div>'+
+      '<div class="shop-subcategories">'+subcategories+'</div>'+
+      (products.length?'<div class="shop-future-products">'+cards+'</div>':'<div class="shop-empty-state"><span class="shop-empty-icon">'+(categoryIcons[category.id]||categoryIcons.other)+'</span><div><b>Этот раздел готов к наполнению</b><p>Здесь появятся товары с фотографиями, описаниями и актуальными ценами. Пока карточек в этом разделе нет.</p></div></div>');
+  }
+  function selectShopCategory(id){
+    const category=shopCategories.find(item=>item.id===id);
+    if(!category)return;
+    activeShopCategory=id;
+    activeCategory=id==='food'?'food':'other';
+    renderCategoryGrid();
+    $('#shopCategoryDetail').hidden=id==='food';
+    $('#forzaPanel').hidden=id!=='food';
+    $('#forzaToolbar').hidden=id!=='food';
+    $('#empty').hidden=true;
+    if(id==='food'){render();$('#forzaPanel').scrollIntoView({behavior:'smooth',block:'start'});}
+    else{
+      renderCategoryDetail(category);
+      $('#breadcrumbs').innerHTML='<span>Главная</span><i>/</i><span>Каталог</span><i>/</i><b>'+escapeHtml(category.title)+'</b>';
+      $('#shopCategoryDetail').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  }
+  function selectAudience(id){
+    activeAudience=id;
+    activeShopCategory=id==='other'?'other-pets':'food';
+    activeCategory=id==='other'?'other':'food';
+    $$('.audience-chip').forEach(button=>{
+      const active=button.dataset.audience===id;
+      button.classList.toggle('active',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
+    renderCategoryGrid();
+    if(id==='other'){
+      const category=shopCategories.find(item=>item.id==='other-pets');
+      $('#forzaPanel').hidden=true;$('#forzaToolbar').hidden=true;$('#shopCategoryDetail').hidden=false;
+      renderCategoryDetail(category);
+    }else{
+      $('#shopCategoryDetail').hidden=true;$('#forzaPanel').hidden=false;$('#forzaToolbar').hidden=false;
+      showAllProducts=false;render();
+    }
   }
   function renderCart(){
     const items=[...cart.values()];
@@ -250,7 +336,8 @@
   }
   $('#suggestions').addEventListener('click',e=>{const b=e.target.closest('[data-suggest]');if(!b)return;const p=data.find(x=>x.id===b.dataset.suggest);$('#search').value=p.name;$('#suggestions').hidden=true;render();openQuick(p);});
   document.addEventListener('click',e=>{if(!e.target.closest('.search-wrap'))$('#suggestions').hidden=true;});
-  $$('.cat').forEach(b=>b.addEventListener('click',()=>{$$('.cat').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',String(x===b));});activeCategory=b.dataset.filter;$('#forzaPanel').hidden=false;$('#search').value='';render();}));
+  $('.audience-chip').forEach(button=>button.addEventListener('click',()=>selectAudience(button.dataset.audience)));
+  $('#shopCategoryGrid').addEventListener('click',event=>{const button=event.target.closest('[data-shop-category]');if(button)selectShopCategory(button.dataset.shopCategory);});
   ids.forEach(id=>$('#'+id).addEventListener('change',()=>{showAllProducts=false;render();}));
   $('#sort').addEventListener('change',()=>{showAllProducts=false;render();});
   $('#forzaReset').addEventListener('click',()=>{ids.forEach(id=>$('#'+id).value='');$('#search').value='';$('#sort').value='default';showAllProducts=false;render();});
@@ -274,5 +361,9 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();closeQuick();$('#suggestions').hidden=true;}});
   if(activeCategory==='all')$('#forzaPanel').hidden=false;
   setupCustomFilters();
+  renderCategoryGrid();
+  $('#shopCategoryDetail').hidden=true;
+  $('#forzaToolbar').hidden=false;
+  $('#forzaPanel').hidden=false;
   render();renderCart();
 })();
