@@ -83,7 +83,7 @@
   </section>
   <section class="catalog-section" id="catalog">
     <div class="wrap">
-      <div class="section-head"><div><div class="eyebrow">Выбирайте нужное</div><h2>Каталог товаров</h2><p>Найдите подходящий корм по параметрам или добавьте позиции в список, чтобы уточнить наличие.</p></div></div>
+      <div class="section-head"><div><div class="eyebrow">Выбирайте нужное</div><h2>Каталог товаров</h2><p>Выберите питомца и нужную категорию — каталог будет пополняться новыми товарами.</p></div></div>
       <div class="catalog-audience-switch" role="group" aria-label="Выбрать питомца">
         <button type="button" class="audience-chip active" data-audience="all" aria-pressed="true">Все питомцы</button>
         <button type="button" class="audience-chip" data-audience="cats" aria-pressed="false">Кошки</button>
@@ -113,6 +113,7 @@
         </div>
         <div class="active-filters" id="activeFilters" aria-live="polite"></div>
         <div class="forza-results" id="forzaResults" aria-live="polite"></div>
+        <section class="shop-added-products" id="shopFoodProducts" hidden aria-label="Другие корма"></section>
         <p class="forza-disclaimer"><b>Важно:</b> ветеринарные диеты подбираются по диагнозу и рекомендации ветеринарного врача. Каталог помогает найти позицию, но не заменяет консультацию специалиста.</p>
       </section>
       <div class="empty-state" id="empty" hidden><span>⌕</span><b>Ничего не найдено</b><p>Попробуйте изменить поисковый запрос или сбросить фильтры.</p><button class="secondary" id="clearSearch" type="button">Очистить поиск</button></div>
@@ -141,5 +142,5 @@
 <div class="cart-backdrop" id="cartBackdrop"></div><aside class="cart-panel" id="cartPanel" aria-label="Список товаров для уточнения" aria-hidden="true"><button class="cart-close" id="closeCart" aria-label="Закрыть список">×</button><div class="eyebrow">Ваш выбор</div><h2>Список товаров</h2><p class="cart-help">Соберите интересующие позиции и позвоните нам, чтобы уточнить наличие и стоимость.</p><div id="cartItems"><p class="cart-empty">Список пока пуст.</p></div><a class="primary cart-call" href="tel:+79789896417">Позвонить в «Багиру»</a></aside>
 <div class="quickview-backdrop" id="quickBackdrop"><section class="quickview" role="dialog" aria-modal="true" aria-labelledby="quickTitle"><button class="cart-close" id="quickClose" aria-label="Закрыть">×</button><div class="eyebrow" id="quickLine"></div><h2 id="quickTitle"></h2><div class="quick-tags" id="quickTags"></div><p id="quickDescription"></p><p class="quick-note">Наличие и стоимость уточняйте по телефону магазина.</p><button class="primary" id="quickAdd" type="button">Добавить в список</button></section></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="forza-products.js" defer></script><script src="shop-catalog.js" defer></script><script src="script.js?v=product-links-direct-20261129-v2" defer></script>
+<script src="forza-products.js" defer></script><script src="shop-catalog.js" defer></script><script src="script.js?v=pet-catalog-20261201" defer></script>
 </body></html>
