@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 136" role="img" aria-labelledby="title desc">
+<title id="title">Снежный Барс — зоомагазин</title>
+<desc id="desc">Геометричный знак снежного барса и название магазина. Светлая версия для тёмной темы.</desc>
+<g transform="translate(4 4)">
+ <rect width="128" height="128" rx="33" fill="#183A42" stroke="#2E5A62" stroke-width="1.5"/>
+ <path d="M27 42 21 19l23 10c8-4 32-4 40 0l23-10-6 23c6 9 8 18 6 31-4 23-22 38-41 38S29 96 25 73c-2-13 0-22 2-31Z" fill="#EEF4F2"/>
+ <path d="M31 39 27 26l15 7m55 6 4-13-15 7" fill="none" stroke="#6F9BA0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <g fill="#C49C63">
+  <circle cx="42" cy="47" r="3.6"/><circle cx="53" cy="37" r="2.6"/><circle cx="76" cy="37" r="2.6"/><circle cx="88" cy="48" r="3.6"/>
+  <circle cx="35" cy="65" r="2.8"/><circle cx="93" cy="65" r="2.8"/><circle cx="43" cy="83" r="2.4"/><circle cx="85" cy="83" r="2.4"/>
+ </g>
+ <path d="M40 61q8-7 16 0m16 0q8-7 16 0" fill="none" stroke="#183A42" stroke-width="4" stroke-linecap="round"/>
+ <path d="M59 72q5-5 10 0l-5 5Z" fill="#C49C63"/>
+ <path d="M64 77v6m0 0q-7 8-13 1m13-1q7 8 13 1" fill="none" stroke="#183A42" stroke-width="2.7" stroke-linecap="round"/>
+</g>
+<text x="158" y="77" font-family="Arial,sans-serif" font-size="54" font-weight="800" letter-spacing="-2.5" fill="#EEF4F2">СНЕЖНЫЙ БАРС</text>
+<text x="161" y="108" font-family="Arial,sans-serif" font-size="16" font-weight="800" letter-spacing="3.1" fill="#A9C4BE">ЗООМАГАЗИН · ФЕОДОСИЯ</text>
+</svg>
