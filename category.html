@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Раздел каталога зоомагазина «Снежный Барс» в Феодосии: средства от паразитов, лекарственные препараты и специализированные корма для питомцев.">
+  <meta name="theme-color" content="#183A42">
+  <title>Раздел каталога — Снежный Барс</title>
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Снежный Барс">
+  <meta property="og:title" content="Раздел каталога — Снежный Барс">
+  <meta property="og:description" content="Товары для питомцев. Феодосия, ул. Чкалова, 115.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-snezhny-bars.svg">
+  <link rel="stylesheet" href="styles.css?v=2026-category-2">
+</head>
+<body data-page="category">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span class="topbar-address">Феодосия, ул. Чкалова, 115</span>
+        <span class="topbar-hours">Ежедневно, 09:00–19:00</span>
+        <span class="open-status" data-open-status>
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-status-text>Открыто до 19:00</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="container header-row">
+      <a class="logo" href="index.html" aria-label="Снежный Барс — на главную">
+        <img src="assets/logo-snezhny-bars.svg" alt="Снежный Барс — зоомагазин" width="668" height="136">
+      </a>
+
+      <nav class="header-nav" aria-label="Главная навигация">
+        <a href="index.html#catalog">Каталог</a>
+        <a href="index.html#podbor">Подбор</a>
+        <a href="index.html#about">О магазине</a>
+        <a href="index.html#faq">Вопросы</a>
+        <a href="index.html#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="list-button" id="openList" type="button" aria-haspopup="dialog" aria-controls="listDialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="list-button-text">Список</span>
+          <span class="badge" id="listBadge" hidden>0</span>
+        </button>
+
+        <button class="menu-button" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileNav" hidden>
+      <nav class="container" aria-label="Мобильная навигация">
+        <a href="index.html#catalog">Каталог</a>
+        <a href="index.html#podbor">Подбор по питомцу</a>
+        <a href="index.html#about">О магазине</a>
+        <a href="index.html#faq">Вопросы и ответы</a>
+        <a href="index.html#contacts">Контакты</a>
+        <a class="mobile-menu-route" href="https://yandex.ru/maps/org/snezhny_bars/185125111023/?ll=35.379555%2C45.048395&z=19.47" target="_blank" rel="noopener noreferrer">Построить маршрут ↗</a>
+      </nav>
+    </div>
+
+    <nav class="category-bar" aria-label="Популярные разделы каталога">
+      <div class="container category-bar-inner">
+        <a href="category.html?cat=parasites">Средства от паразитов</a>
+        <a href="category.html?cat=vet-medicine">Лекарственные препараты</a>
+        <a href="category.html?cat=special-food">Специализированные корма</a>
+        <a href="category.html?cat=parasite-care">Гигиена и уход</a>
+        <a href="category.html?cat=toys">Игрушки</a>
+        <a href="category.html?cat=walking">Прогулка</a>
+        <a class="category-all" href="index.html#catalog">Все разделы</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumbs container" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a>
+      <span aria-hidden="true">/</span>
+      <a href="index.html#catalog">Каталог</a>
+      <span aria-hidden="true">/</span>
+      <span id="breadcrumbCurrent">Раздел</span>
+    </nav>
+
+    <div id="categoryPage">
+      <section class="category-hero">
+        <div class="container category-hero-row">
+          <span class="category-hero-icon" id="categoryIcon" aria-hidden="true"></span>
+          <div class="category-hero-copy">
+            <p class="category-pets" id="categoryPets"></p>
+            <h1 id="categoryTitle">Раздел каталога</h1>
+            <p class="category-desc" id="categoryDescription"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container category-layout">
+          <div class="category-main">
+            <div class="category-head">
+              <h2>Товары раздела</h2>
+              <span class="catalog-total" id="productCount"></span>
+            </div>
+
+            <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+            <noscript><p class="catalog-note">Для отображения товаров включите JavaScript.</p></noscript>
+            <p class="catalog-note">Конкретные наименования, цены и наличие уточняйте в магазине. Сайт знакомит с направлениями ассортимента.</p>
+          </div>
+
+          <aside class="category-side" aria-label="Информация о разделе">
+            <div class="side-box">
+              <h3>О разделе</h3>
+              <dl class="fact-list">
+                <div><dt>Питомцы</dt><dd id="sidePets"></dd></div>
+                <div><dt>Позиций</dt><dd id="sideCount"></dd></div>
+                <div><dt>Статус</dt><dd id="sideStatus"></dd></div>
+              </dl>
+              <div class="side-actions">
+                <button class="button button-primary" id="addAllCategory" type="button">Добавить всё в список</button>
+                <button class="button button-outline" id="categoryFav" type="button">Добавить в избранное</button>
+              </div>
+            </div>
+
+            <div class="side-box">
+              <h3>Другие разделы</h3>
+              <ul class="related-list" id="relatedList"></ul>
+            </div>
+
+            <a class="side-link" href="index.html#podbor">Подобрать по питомцу →</a>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" id="categoryNotFound" hidden>
+      <div class="container empty-page">
+        <h1>Раздел не найден</h1>
+        <p>Возможно, ссылка устарела. Откройте каталог и выберите нужный раздел.</p>
+        <a class="button button-primary" href="index.html#catalog">Перейти в каталог</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo-snezhny-bars-dark.svg" alt="Снежный Барс — зоомагазин" width="668" height="136">
+        <p>Зоомагазин в Феодосии. Средства от паразитов, лекарственные препараты и специализированные корма для питомцев.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Каталог</h4>
+        <a href="index.html#catalog">Все разделы</a>
+        <a href="category.html?cat=parasites">Средства от паразитов</a>
+        <a href="category.html?cat=vet-medicine">Лекарственные препараты</a>
+        <a href="category.html?cat=special-food">Специализированные корма</a>
+      </div>
+      <div class="footer-col">
+        <h4>Магазин</h4>
+        <a href="index.html#about">О магазине</a>
+        <a href="index.html#podbor">Подбор по питомцу</a>
+        <a href="index.html#faq">Вопросы и ответы</a>
+        <a href="index.html#contacts">Контакты</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 «Снежный Барс» · Феодосия</span>
+      <span>Ассортимент может меняться. Наличие уточняйте в магазине.</span>
+    </div>
+  </footer>
+
+  <dialog class="sheet" id="listDialog" aria-labelledby="listDialogTitle">
+    <div class="sheet-head">
+      <div>
+        <span class="sheet-kicker">Перед походом в магазин</span>
+        <h2 id="listDialogTitle">Список покупок</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close-list aria-label="Закрыть список">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="listBody"></div>
+    <div class="sheet-foot">
+      <button class="button button-outline" id="clearList" type="button">Очистить</button>
+      <button class="button button-primary" id="copyList" type="button">Скопировать список</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="catalog-data.js?v=2026-category-2" defer></script>
+  <script src="app.js?v=2026-category-2" defer></script>
+</body>
+</html>

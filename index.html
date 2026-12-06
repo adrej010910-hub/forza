@@ -18,7 +18,7 @@
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon-snezhny-bars.svg">
   <link rel="preload" as="image" href="assets/hero-pets.jpg">
-  <link rel="stylesheet" href="styles.css?v=2026-simple-1">
+  <link rel="stylesheet" href="styles.css?v=2026-category-2">
 
   <script type="application/ld+json">
   {
@@ -59,7 +59,7 @@
   }
   </script>
 </head>
-<body>
+<body data-page="home">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
 
   <header class="site-header">
@@ -113,12 +113,12 @@
 
     <nav class="category-bar" aria-label="Популярные разделы каталога">
       <div class="container category-bar-inner">
-        <a href="#catalog" data-jump-cat="parasites">Средства от паразитов</a>
-        <a href="#catalog" data-jump-cat="vet-medicine">Лекарственные препараты</a>
-        <a href="#catalog" data-jump-cat="special-food">Специализированные корма</a>
-        <a href="#catalog" data-jump-cat="parasite-care">Гигиена и уход</a>
-        <a href="#catalog" data-jump-cat="toys">Игрушки</a>
-        <a href="#catalog" data-jump-cat="walking">Прогулка</a>
+        <a href="category.html?cat=parasites">Средства от паразитов</a>
+        <a href="category.html?cat=vet-medicine">Лекарственные препараты</a>
+        <a href="category.html?cat=special-food">Специализированные корма</a>
+        <a href="category.html?cat=parasite-care">Гигиена и уход</a>
+        <a href="category.html?cat=toys">Игрушки</a>
+        <a href="category.html?cat=walking">Прогулка</a>
         <a class="category-all" href="#catalog">Все разделы</a>
       </div>
     </nav>
@@ -337,9 +337,9 @@
       <div class="footer-col">
         <h4>Каталог</h4>
         <a href="#catalog">Все разделы</a>
-        <a href="#catalog" data-jump-cat="parasites">Средства от паразитов</a>
-        <a href="#catalog" data-jump-cat="vet-medicine">Лекарственные препараты</a>
-        <a href="#catalog" data-jump-cat="special-food">Специализированные корма</a>
+        <a href="category.html?cat=parasites">Средства от паразитов</a>
+        <a href="category.html?cat=vet-medicine">Лекарственные препараты</a>
+        <a href="category.html?cat=special-food">Специализированные корма</a>
       </div>
       <div class="footer-col">
         <h4>Магазин</h4>
@@ -354,8 +354,6 @@
       <span>Ассортимент может меняться. Наличие уточняйте в магазине.</span>
     </div>
   </footer>
-
-  <dialog class="modal" id="categoryDialog" aria-labelledby="categoryDialogTitle"></dialog>
 
   <dialog class="sheet" id="listDialog" aria-labelledby="listDialogTitle">
     <div class="sheet-head">
@@ -376,6 +374,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2026-simple-1" defer></script>
+  <script src="catalog-data.js?v=2026-category-2" defer></script>
+  <script src="app.js?v=2026-category-2" defer></script>
 </body>
 </html>
