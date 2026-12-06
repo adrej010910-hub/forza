@@ -1,13 +1,12 @@
-/* Снежный Барс — интерактив сайта */
+/* Снежный Барс — каталог, список покупок и подбор */
+
 (() => {
   "use strict";
 
-  /* ---------------- Утилиты ---------------- */
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
   const KEYS = {
-    theme: "forza:theme",
     favorites: "forza:favorites",
     list: "forza:list",
   };
@@ -47,10 +46,9 @@
     }
   };
 
-  const svg = (paths, attrs = "") =>
-    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${attrs ? ` ${attrs}` : ""}>${paths}</svg>`;
+  const svg = (paths) =>
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 
-  /* ---------------- Иконки ---------------- */
   const ICONS = {
     parasites: '<path d="M12 3c4 4 7 8 7 12a7 7 0 0 1-14 0c0-4 3-8 7-12Z"/><path d="M9 16c1 2 2 3 4 3"/>',
     "vet-medicine": '<path d="M9 3h6v5l5 8a4 4 0 0 1-3 6H7a4 4 0 0 1-3-6l5-8V3Z"/><path d="M9 3h6M8 15h8m-4-4v8m-4-4h8"/>',
@@ -67,16 +65,10 @@
     carriers: '<rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V4h8v3M8 11v6m4-6v6m4-6v6"/>',
     clothes: '<path d="m8 4 4 3 4-3 5 4-3 5-3-2v10H9V11l-3 2-3-5 5-4Z"/>',
     "other-pets": '<path d="M4 17c3-7 13-7 16 0M6 17v4h12v-4M9 8c-2-3 2-6 4-3m3 3c3-2 6 2 3 4"/>',
-    cat: '<path d="M4 9 3 4l5 2.5a9 9 0 0 1 8 0L21 4l-1 5"/><path d="M4 9c0 4 1 5 1 7a8 8 0 0 0 14 0c0-2 1-3 1-7"/><path d="M9 13h.01M15 13h.01M12 16.5c-1 0-1.6.5-1.6 1.2M12 16.5c1 0 1.6.5 1.6 1.2"/>',
-    dog: '<path d="M4 7c0-2 1-3 3-3 1 0 2 .6 2.5 1.5h5C15 4.6 16 4 17 4c2 0 3 1 3 3v4c0 4-3 7-8 7s-8-3-8-7V7Z"/><path d="M9 11h.01M15 11h.01M12 14v1.5m-1.5 1.5h3"/>',
-    shield: '<path d="M12 3 4.5 6v5.2c0 4.5 3 7.8 7.5 9.8 4.5-2 7.5-5.3 7.5-9.8V6L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/>',
-    ball: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c2 1.5 3.4 3.8 4 6.4M18.4 5.6c-2 1.5-3.4 3.8-4 6.4M12 12c.6 2.6 2 4.9 4 6.4M12 12c-.6 2.6-2 4.9-4 6.4"/>',
-    baby: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M10 8h.01M14 8h.01M10.5 10.5c1 .7 2 .7 3 0"/>',
-    adult: '<circle cx="12" cy="7" r="4"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/>',
-    senior: '<circle cx="12" cy="7" r="4"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/><path d="M19 3v3m-1.5-1.5h3"/>',
   };
 
   /* ---------------- Каталог ---------------- */
+
   const categories = [
     {
       id: "parasites",
@@ -216,7 +208,18 @@
   ];
 
   const PET_NAMES = { all: "Все питомцы", cats: "Кошки", dogs: "Собаки", other: "Другие питомцы" };
-  const PET_CHIP_LABELS = { all: "Все", cats: "Кошки", dogs: "Собаки", other: "Другие" };
+  const PET_LABELS = { cats: "Кошка", dogs: "Собака", other: "Другой питомец" };
+  const GOAL_LABELS = {
+    parasites: "Защита от паразитов",
+    health: "Лекарства и здоровье",
+    food: "Питание",
+    care: "Гигиена и уход",
+    play: "Игры и досуг",
+    walk: "Прогулка",
+    toilet: "Туалет",
+  };
+  const AGE_LABELS = { baby: "Котёнок или щенок", adult: "Взрослый", senior: "Пожилой" };
+
   const byId = new Map(categories.map((category) => [category.id, category]));
   const order = new Map(categories.map((category, index) => [category.id, index]));
 
@@ -230,7 +233,44 @@
     list: readJSON(KEYS.list, []),
   };
 
+  const RECOMMEND = {
+    cats: {
+      parasites: ["parasites", "vet-medicine"],
+      health: ["vet-medicine", "special-food"],
+      food: ["special-food", "food"],
+      care: ["parasite-care", "scratchers"],
+      play: ["toys", "scratchers"],
+      walk: ["carriers", "beds"],
+      toilet: ["litter", "parasite-care"],
+    },
+    dogs: {
+      parasites: ["parasites", "vet-medicine"],
+      health: ["vet-medicine", "special-food"],
+      food: ["special-food", "food"],
+      care: ["parasite-care", "walking"],
+      play: ["toys", "walking"],
+      walk: ["walking", "clothes", "carriers"],
+      toilet: ["parasite-care", "litter"],
+    },
+    other: {
+      parasites: ["vet-medicine", "parasite-care"],
+      health: ["vet-medicine"],
+      food: ["special-food", "food"],
+      care: ["parasite-care", "bowls"],
+      play: ["toys", "other-pets"],
+      walk: ["carriers", "beds"],
+      toilet: ["litter", "other-pets"],
+    },
+  };
+
+  const AGE_NOTES = {
+    baby: "Для котят и щенков выбирайте средства с пометкой о возрасте и весе.",
+    adult: "Проверьте вес питомца — дозировка и размер часто зависят от него.",
+    senior: "Пожилым питомцам препараты лучше подбирать вместе с ветеринаром.",
+  };
+
   /* ---------------- DOM ---------------- */
+
   const grid = $("#catalogGrid");
   const search = $("#catalogSearch");
   const searchClear = $("#searchClear");
@@ -247,56 +287,13 @@
   const copyListBtn = $("#copyList");
   const clearListBtn = $("#clearList");
   const toastEl = $("#toast");
-  const themeToggle = $("#themeToggle");
-  const metaThemeColor = $("#metaThemeColor");
   const burger = $("#burger");
   const mobileNav = $("#mobileNav");
-  const toTop = $("#toTop");
-  const progress = $("#scrollProgress");
-  const wizardCard = $("#wizardCard");
-  const wizardSteps = $("#wizardSteps");
+  const pickerForm = $("#pickerForm");
+  const pickerResult = $("#pickerResult");
 
-  /* ---------------- Тема ---------------- */
-  const applyTheme = (theme, save = true) => {
-    document.documentElement.dataset.theme = theme;
-    if (save) {
-      try {
-        localStorage.setItem(KEYS.theme, theme);
-      } catch (error) {
-        /* ignore */
-      }
-    }
-    if (metaThemeColor) metaThemeColor.setAttribute("content", theme === "dark" ? "#0C1B1E" : "#FBFCFA");
-    if (themeToggle) {
-      const label = theme === "dark" ? "Включить светлую тему" : "Включить тёмную тему";
-      themeToggle.setAttribute("aria-label", label);
-      themeToggle.setAttribute("title", label);
-    }
-  };
+  /* ---------------- Уведомления и буфер обмена ---------------- */
 
-  const initTheme = () => {
-    const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-    applyTheme(current, false);
-    if (themeToggle) {
-      themeToggle.addEventListener("click", () => {
-        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-        applyTheme(next);
-      });
-    }
-    const system = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = (event) => {
-      let saved = null;
-      try {
-        saved = localStorage.getItem(KEYS.theme);
-      } catch (error) {
-        /* ignore */
-      }
-      if (!saved) applyTheme(event.matches ? "dark" : "light", false);
-    };
-    if (typeof system.addEventListener === "function") system.addEventListener("change", onChange);
-  };
-
-  /* ---------------- Тосты и буфер обмена ---------------- */
   let toastTimer = 0;
   const toast = (message) => {
     if (!toastEl) return;
@@ -311,7 +308,7 @@
       await navigator.clipboard.writeText(text);
       return true;
     } catch (error) {
-      /* fallback */
+      /* fallback ниже */
     }
     try {
       const area = document.createElement("textarea");
@@ -330,6 +327,7 @@
   };
 
   /* ---------------- Статус магазина ---------------- */
+
   const updateStatus = () => {
     let minutes = 0;
     try {
@@ -348,20 +346,20 @@
     }
     const isOpen = minutes >= 9 * 60 && minutes < 19 * 60;
     const text = isOpen ? "Открыто до 19:00" : "Закрыто · откроемся в 09:00";
-    ["#heroStatusText", "#contactStatusText"].forEach((selector) => {
-      const node = $(selector);
-      if (!node) return;
+    $$("[data-status-text]").forEach((node) => {
       node.textContent = text;
-      const pill = node.closest(".status-pill, .contact-status");
+      const pill = node.closest("[data-open-status]");
       if (pill) pill.classList.toggle("is-closed", !isOpen);
     });
   };
 
   /* ---------------- Избранное и список ---------------- */
+
   const isFav = (id) => state.favorites.has(id);
   const isInList = (catId, sub) => state.list.some((item) => item.cat === catId && item.sub === sub);
 
   const saveFavorites = () => writeJSON(KEYS.favorites, Array.from(state.favorites));
+
   const saveList = () => {
     writeJSON(KEYS.list, state.list);
     updateBadge();
@@ -403,13 +401,14 @@
     return true;
   };
 
-  /* ---------------- Каталог: фильтры ---------------- */
+  /* ---------------- Фильтры ---------------- */
+
   const normalize = (value) => String(value).toLocaleLowerCase("ru").replace(/ё/g, "е");
 
   const matchesQuery = (category, query) => {
     if (!query) return true;
     const haystack = normalize(
-      [category.title, category.description, ...category.sub, ...(category.keywords || []), PET_NAMES[category.pets[0]] || ""].join(" ")
+      [category.title, category.description, ...category.sub, ...(category.keywords || [])].join(" ")
     );
     return query.split(/\s+/).filter(Boolean).every((word) => haystack.includes(word));
   };
@@ -427,7 +426,7 @@
     items.sort((a, b) => {
       if (state.sort === "alpha") return a.title.localeCompare(b.title, "ru");
       if (state.sort === "subs") return b.sub.length - a.sub.length || order.get(a.id) - order.get(b.id);
-      return Number(b.confirmed) - Number(a.confirmed) || order.get(a.id) - order.get(b.id);
+      return order.get(a.id) - order.get(b.id);
     });
 
     return items;
@@ -447,32 +446,29 @@
 
   const cardHTML = (category) => {
     const favorite = isFav(category.id);
-    const tags = category.sub.slice(0, 1);
-    const extra = category.sub.length - tags.length;
-    return `<article class="catalog-card${category.confirmed ? " is-confirmed" : ""}">
-      <button class="card-hit" type="button" data-open="${category.id}" aria-label="Открыть раздел «${esc(category.title)}»"></button>
-      <span class="card-icon" aria-hidden="true">${svg(ICONS[category.id] || ICONS.food)}</span>
-      <button class="fav-btn${favorite ? " is-on" : ""}" type="button" data-fav="${category.id}" aria-pressed="${favorite}" aria-label="${favorite ? "Убрать из избранного" : "Добавить в избранное"}: ${esc(category.title)}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20Z"/></svg>
-      </button>
-      <div class="card-body">
-        <h3>${highlight(category.title)}</h3>
-        <p class="card-desc">${highlight(category.description)}</p>
-        <div class="card-tags">
-          ${tags.map((tag) => `<span>${esc(tag)}</span>`).join("")}
-          ${extra > 0 ? `<span class="more">+${extra}</span>` : ""}
-        </div>
+    const shown = category.sub.slice(0, 3);
+    return `<article class="category-card">
+      <button class="card-overlay" type="button" data-open="${category.id}" aria-label="Открыть раздел «${esc(category.title)}»"></button>
+      <div class="card-head">
+        <span class="card-icon" aria-hidden="true">${svg(ICONS[category.id] || ICONS.food)}</span>
+        <button class="fav-btn${favorite ? " is-on" : ""}" type="button" data-fav="${category.id}" aria-pressed="${favorite}" aria-label="${favorite ? "Убрать из избранного" : "Добавить в избранное"}: ${esc(category.title)}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20Z"/></svg>
+        </button>
       </div>
+      <h3>${highlight(category.title)}</h3>
+      <p class="card-desc">${highlight(category.description)}</p>
+      <ul class="card-subs">
+        ${shown.map((sub) => `<li>${esc(sub)}</li>`).join("")}
+      </ul>
       <div class="card-foot">
-        <span class="card-status ${category.confirmed ? "ok" : "soon"}">${category.confirmed ? "В ассортименте" : "Раздел пополняется"}</span>
-        <span class="card-arrow" aria-hidden="true">→</span>
+        <span>${category.sub.length} ${plural(category.sub.length, ["подраздел", "подраздела", "подразделов"])}</span>
+        <span class="card-action">Подробнее</span>
       </div>
     </article>`;
   };
 
   const renderCatalog = () => {
     const items = getFiltered();
-
     if (!grid) return;
 
     if (items.length) {
@@ -481,37 +477,39 @@
       grid.innerHTML = `<div class="catalog-empty">
         <b>Ничего не нашлось</b>
         <p>Попробуйте изменить запрос, выбрать другого питомца или сбросить фильтры.</p>
-        <button class="btn btn-secondary btn-sm" type="button" data-reset-all>Сбросить фильтры</button>
+        <button class="button button-outline" type="button" data-reset-all>Сбросить фильтры</button>
       </div>`;
     }
 
-    const filtered = state.favoritesOnly || state.pet !== "all" || state.query.trim() !== "" || Boolean(state.only && state.only.length);
+    const filtered =
+      state.favoritesOnly || state.pet !== "all" || state.query.trim() !== "" || Boolean(state.only && state.only.length);
     if (countEl) countEl.textContent = String(items.length);
-    if (countLabel) countLabel.textContent = filtered ? `из ${categories.length}` : plural(categories.length, ["раздел", "раздела", "разделов"]);
+    if (countLabel) {
+      countLabel.textContent = filtered
+        ? `из ${categories.length}`
+        : plural(categories.length, ["раздел", "раздела", "разделов"]);
+    }
 
-    syncControls();
+    syncFilters();
   };
 
-  const syncControls = () => {
-    $$(".pet-filter .chip").forEach((button) => {
-      const on = button.dataset.pet === state.pet;
-      button.classList.toggle("is-on", on);
-      button.setAttribute("aria-pressed", String(on));
+  const syncFilters = () => {
+    $$('input[name="pet"]').forEach((input) => {
+      input.checked = input.value === state.pet;
     });
 
-    if (favFilter) {
-      favFilter.classList.toggle("is-on", state.favoritesOnly);
-      favFilter.setAttribute("aria-pressed", String(state.favoritesOnly));
-    }
+    if (favFilter) favFilter.checked = state.favoritesOnly;
 
     if (activeFilter) {
       if (state.only && state.only.length) {
         activeFilter.hidden = false;
         if (activeFilterText) {
-          activeFilterText.textContent = "Подборка: " + state.only
-            .map((id) => byId.get(id)?.title)
-            .filter(Boolean)
-            .join(" · ");
+          activeFilterText.textContent =
+            "Подборка: " +
+            state.only
+              .map((id) => byId.get(id)?.title)
+              .filter(Boolean)
+              .join(" · ");
         }
       } else {
         activeFilter.hidden = true;
@@ -519,16 +517,17 @@
     }
   };
 
-  const initPetCounts = () => {
-    $$(".pet-filter .chip").forEach((button) => {
-      const pet = button.dataset.pet;
-      const count = pet === "all" ? categories.length : categories.filter((category) => category.pets.includes(pet)).length;
-      const label = PET_CHIP_LABELS[pet] || PET_NAMES[pet] || pet;
-      button.innerHTML = `${esc(label)}<span class="chip-count">${count}</span>`;
+  const initCounts = () => {
+    $$("[data-pet-count]").forEach((node) => {
+      const pet = node.dataset.petCount;
+      node.textContent = String(
+        pet === "all" ? categories.length : categories.filter((category) => category.pets.includes(pet)).length
+      );
     });
   };
 
-  /* ---------------- Каталог: диалог раздела ---------------- */
+  /* ---------------- Диалог раздела ---------------- */
+
   const subButtonHTML = (category, sub) => {
     const added = isInList(category.id, sub);
     return `<button class="sub-btn${added ? " is-added" : ""}" type="button" data-sub="${esc(sub)}" aria-pressed="${added}">
@@ -541,28 +540,28 @@
     const favorite = isFav(category.id);
     const pets = category.pets.map((pet) => PET_NAMES[pet]).join(" · ");
     categoryDialog.dataset.cat = category.id;
-    categoryDialog.innerHTML = `<div class="modal-inner">
+    categoryDialog.innerHTML = `<div class="modal-body">
       <div class="modal-head">
         <span class="modal-icon" aria-hidden="true">${svg(ICONS[category.id] || ICONS.food)}</span>
         <div>
           <span class="modal-kicker">${esc(pets)}</span>
           <h2 id="categoryDialogTitle">${esc(category.title)}</h2>
         </div>
-        <button class="icon-btn modal-close" type="button" data-close aria-label="Закрыть раздел">
+        <button class="icon-btn modal-close" type="button" data-close aria-label="Закрыть">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
       <p class="modal-desc">${esc(category.description)}</p>
-      <span class="modal-badge ${category.confirmed ? "ok" : "soon"}">${category.confirmed ? "Направление указано в описании магазина" : "Раздел готов к наполнению"}</span>
+      <span class="modal-badge ${category.confirmed ? "" : "soon"}">${category.confirmed ? "Направление из описания магазина" : "Раздел пополняется"}</span>
       <h3 class="modal-subtitle">Что входит в раздел</h3>
       <div class="sub-list">${category.sub.map((sub) => subButtonHTML(category, sub)).join("")}</div>
       <div class="modal-note">${category.confirmed
         ? "Категория отражает направление ассортимента. Конкретные наименования, цены и наличие уточняйте у продавца."
         : "Здесь появятся товары, когда ассортимент будет подтверждён. Пока уточните наличие в магазине."}</div>
       <div class="modal-actions">
-        <button class="btn btn-primary" type="button" data-add-all="${category.id}">Добавить всё в список</button>
-        <button class="btn ${favorite ? "btn-secondary" : "btn-ghost"}" type="button" data-fav-modal="${category.id}">
-          ${favorite ? "♥ В избранном" : "♡ В избранное"}
+        <button class="button button-primary" type="button" data-add-all="${category.id}">Добавить всё в список</button>
+        <button class="button button-outline" type="button" data-fav-modal="${category.id}">
+          ${favorite ? "Убрать из избранного" : "Добавить в избранное"}
         </button>
       </div>
     </div>`;
@@ -582,6 +581,7 @@
   };
 
   /* ---------------- Список покупок ---------------- */
+
   const renderListBody = () => {
     if (!listBody) return;
     updateBadge();
@@ -590,9 +590,9 @@
 
     if (!state.list.length) {
       listBody.innerHTML = `<div class="list-empty">
-        ${svg('<path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>', 'width="44" height="44"')}
+        ${svg('<path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>')}
         <b>Список пока пуст</b>
-        <p>Открывайте разделы каталога и добавляйте нужное — список сохранится в вашем браузере.</p>
+        <p>Открывайте разделы каталога и добавляйте нужное — список сохранится в браузере.</p>
       </div>`;
       return;
     }
@@ -640,165 +640,8 @@
     return lines.join("\n");
   };
 
-  /* ---------------- Подбор ---------------- */
-  const GOALS = [
-    { id: "parasites", label: "Защита от паразитов", desc: "Блохи, клещи, глисты", icon: "parasites" },
-    { id: "health", label: "Лекарства и здоровье", desc: "Препараты и витамины", icon: "vet-medicine" },
-    { id: "food", label: "Питание", desc: "Корма и рационы", icon: "special-food" },
-    { id: "care", label: "Гигиена и уход", desc: "Шампуни, лапы, шерсть", icon: "parasite-care" },
-    { id: "play", label: "Игры и досуг", desc: "Игрушки и когтеточки", icon: "toys" },
-    { id: "walk", label: "Прогулка", desc: "Поводки, шлейки, переноски", icon: "walking" },
-    { id: "toilet", label: "Туалет", desc: "Лотки и наполнители", icon: "litter" },
-  ];
-
-  const AGES = [
-    { id: "baby", label: "Малыш", desc: "Котёнок или щенок", icon: "baby" },
-    { id: "adult", label: "Взрослый", desc: "От одного года", icon: "adult" },
-    { id: "senior", label: "Пожилой", desc: "Нужен особый подход", icon: "senior" },
-  ];
-
-  const RECOMMEND = {
-    cats: {
-      parasites: ["parasites", "vet-medicine"],
-      health: ["vet-medicine", "special-food"],
-      food: ["special-food", "food"],
-      care: ["parasite-care", "scratchers"],
-      play: ["toys", "scratchers"],
-      walk: ["carriers", "beds"],
-      toilet: ["litter", "parasite-care"],
-    },
-    dogs: {
-      parasites: ["parasites", "vet-medicine"],
-      health: ["vet-medicine", "special-food"],
-      food: ["special-food", "food"],
-      care: ["parasite-care", "walking"],
-      play: ["toys", "walking"],
-      walk: ["walking", "clothes", "carriers"],
-      toilet: ["parasite-care", "litter"],
-    },
-    other: {
-      parasites: ["vet-medicine", "parasite-care"],
-      health: ["vet-medicine"],
-      food: ["special-food", "food"],
-      care: ["parasite-care", "bowls"],
-      play: ["toys", "other-pets"],
-      walk: ["carriers", "beds"],
-      toilet: ["litter", "other-pets"],
-    },
-  };
-
-  const AGE_NOTES = {
-    baby: "Для котят и щенков выбирайте средства с пометкой о возрасте и весе.",
-    adult: "Проверьте вес питомца — дозировка и размер часто зависят от него.",
-    senior: "Пожилым питомцам препараты лучше подбирать вместе с ветеринаром.",
-  };
-
-  const PET_OPTIONS = [
-    { id: "cats", label: "Кошка", desc: "Котёнок или взрослая", icon: "cat" },
-    { id: "dogs", label: "Собака", desc: "Щенок или взрослая", icon: "dog" },
-    { id: "other", label: "Другой питомец", desc: "Птицы, грызуны, рыбы", icon: "other-pets" },
-  ];
-
-  const wizard = { step: 0, pet: null, goal: null, age: null };
-
-  const wizardOption = (type, item) => `<button class="wizard-option" type="button" data-wizard-${type}="${item.id}">
-    <span class="option-icon" aria-hidden="true">${svg(ICONS[item.icon] || ICONS.food)}</span>
-    <span>${esc(item.label)}${item.desc ? `<small>${esc(item.desc)}</small>` : ""}</span>
-  </button>`;
-
-  const wizardStepHTML = () => {
-    if (wizard.step === 0) {
-      return `<div class="wizard-step">
-        <h3 class="wizard-question">Кто ваш питомец?</h3>
-        <p class="wizard-hint">Покажем разделы, которые подходят именно ему.</p>
-        <div class="wizard-options">${PET_OPTIONS.map((item) => wizardOption("pet", item)).join("")}</div>
-        <div class="wizard-foot"><span class="wizard-progress">Шаг 1 из 3</span></div>
-      </div>`;
-    }
-    if (wizard.step === 1) {
-      return `<div class="wizard-step">
-        <h3 class="wizard-question">Что важно сейчас?</h3>
-        <p class="wizard-hint">Можно выбрать одну задачу — с неё и начнём.</p>
-        <div class="wizard-options">${GOALS.map((item) => wizardOption("goal", item)).join("")}</div>
-        <div class="wizard-foot">
-          <button class="wizard-back" type="button" data-wizard-back>← Назад</button>
-          <span class="wizard-progress">Шаг 2 из 3</span>
-        </div>
-      </div>`;
-    }
-    if (wizard.step === 2) {
-      return `<div class="wizard-step">
-        <h3 class="wizard-question">Сколько питомцу лет?</h3>
-        <p class="wizard-hint">Возраст помогает не ошибиться с дозировкой и форматом.</p>
-        <div class="wizard-options">${AGES.map((item) => wizardOption("age", item)).join("")}</div>
-        <div class="wizard-foot">
-          <button class="wizard-back" type="button" data-wizard-back>← Назад</button>
-          <span class="wizard-progress">Шаг 3 из 3</span>
-        </div>
-      </div>`;
-    }
-
-    const ids = RECOMMEND[wizard.pet]?.[wizard.goal] || [];
-    const recommended = ids.map((id) => byId.get(id)).filter(Boolean);
-    const petLabel = PET_OPTIONS.find((item) => item.id === wizard.pet)?.label || "";
-    const goalLabel = GOALS.find((item) => item.id === wizard.goal)?.label || "";
-    const ageLabel = AGES.find((item) => item.id === wizard.age)?.label || "";
-
-    return `<div class="wizard-step">
-      <div class="wizard-result-head">
-        <div>
-          <h3>Вот с чего начать</h3>
-          <p>${esc(petLabel)} · ${esc(goalLabel)} · ${esc(ageLabel)}</p>
-        </div>
-      </div>
-      <div class="wizard-result-list">
-        ${recommended.map((category) => `<div class="wizard-result-item">
-          <span class="option-icon" aria-hidden="true">${svg(ICONS[category.id] || ICONS.food)}</span>
-          <div>
-            <b>${esc(category.title)}</b>
-            <small>${esc(category.sub.slice(0, 2).join(" · "))}</small>
-          </div>
-          <button class="wizard-show" type="button" data-wizard-show="${category.id}">Открыть</button>
-        </div>`).join("")}
-      </div>
-      <p class="wizard-result-note">${esc(AGE_NOTES[wizard.age] || "")} Это не медицинская рекомендация: при симптомах обратитесь к ветеринару.</p>
-      <div class="wizard-actions">
-        <button class="btn btn-light" type="button" data-wizard-show-all>Показать в каталоге</button>
-        <button class="btn btn-glass" type="button" data-wizard-reset>Пройти заново</button>
-      </div>
-    </div>`;
-  };
-
-  const updateWizardSteps = () => {
-    if (!wizardSteps) return;
-    $$("li", wizardSteps).forEach((item) => {
-      const index = Number(item.dataset.step);
-      item.classList.toggle("is-active", index === Math.min(wizard.step, 2));
-      item.classList.toggle("is-done", index < wizard.step);
-    });
-  };
-
-  const renderWizard = () => {
-    if (!wizardCard) return;
-    wizardCard.innerHTML = wizardStepHTML();
-    updateWizardSteps();
-  };
-
-  const showWizardResultInCatalog = () => {
-    const ids = RECOMMEND[wizard.pet]?.[wizard.goal] || [];
-    if (!ids.length) return;
-    state.only = ids.slice();
-    state.pet = wizard.pet || "all";
-    state.query = "";
-    state.favoritesOnly = false;
-    if (search) search.value = "";
-    if (searchClear) searchClear.hidden = true;
-    renderCatalog();
-    document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    toast("Показали подходящие разделы в каталоге");
-  };
-
   /* ---------------- Блокировка прокрутки ---------------- */
+
   let scrollLocks = 0;
   const lockScroll = () => {
     scrollLocks += 1;
@@ -813,7 +656,8 @@
     }
   };
 
-  /* ---------------- Мобильное меню ---------------- */
+  /* ---------------- Меню ---------------- */
+
   const closeMenu = () => {
     if (!mobileNav || !burger) return;
     mobileNav.hidden = true;
@@ -837,75 +681,81 @@
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") closeMenu();
     });
-    const wide = window.matchMedia("(min-width: 1021px)");
+    const wide = window.matchMedia("(min-width: 901px)");
     const onChange = (event) => {
       if (event.matches) closeMenu();
     };
     if (typeof wide.addEventListener === "function") wide.addEventListener("change", onChange);
   };
 
-  /* ---------------- Прокрутка, навигация, появление ---------------- */
-  const initScroll = () => {
-    const header = $("#siteHeader");
-    let queued = false;
+  /* ---------------- Сброс фильтров ---------------- */
 
-    const sections = ["catalog", "podbor", "about", "faq", "contacts"];
-    const navLinks = $$(".main-nav a[data-link]");
-
-    const paint = () => {
-      const scrollTop = window.scrollY || window.pageYOffset;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (progress) progress.style.width = (max > 0 ? (scrollTop / max) * 100 : 0) + "%";
-      if (header) header.classList.toggle("is-scrolled", scrollTop > 8);
-      if (toTop) toTop.classList.toggle("is-show", scrollTop > 700);
-
-      let current = "";
-      sections.forEach((id) => {
-        const section = document.getElementById(id);
-        if (section && section.getBoundingClientRect().top <= 170) current = id;
-      });
-      navLinks.forEach((link) => link.classList.toggle("is-active", link.dataset.link === current));
-      queued = false;
-    };
-
-    const onScroll = () => {
-      if (queued) return;
-      queued = true;
-      window.requestAnimationFrame(paint);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    paint();
-
-    if (toTop) {
-      toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  const resetAllFilters = (rerender = true) => {
+    state.pet = "all";
+    state.query = "";
+    state.favoritesOnly = false;
+    state.only = null;
+    if (search) search.value = "";
+    if (searchClear) searchClear.hidden = true;
+    if (rerender) {
+      renderCatalog();
+      toast("Фильтры сброшены");
     }
+  };
 
-    const reveal = $$("[data-reveal]");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!("IntersectionObserver" in window) || reduced) {
-      reveal.forEach((element) => element.classList.add("in"));
+  /* ---------------- Подбор ---------------- */
+
+  const renderPickerResult = () => {
+    if (!pickerForm || !pickerResult) return;
+    const pet = $("#pickPet").value;
+    const goal = $("#pickGoal").value;
+    const age = $("#pickAge").value;
+    const ids = RECOMMEND[pet]?.[goal] || [];
+    const recommended = ids.map((id) => byId.get(id)).filter(Boolean);
+
+    if (!recommended.length) {
+      pickerResult.hidden = false;
+      pickerResult.innerHTML = `<p class="result-note">Для такого сочетания пока нет разделов. Загляните в каталог или уточните в магазине.</p>`;
       return;
     }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    reveal.forEach((element) => observer.observe(element));
 
-    /* Страховка: контент не должен остаться скрытым, если наблюдатель
-       не сработал (например, страница открыта в фоновой вкладке). */
-    window.setTimeout(() => {
-      reveal.forEach((element) => element.classList.add("in"));
-    }, 1600);
+    pickerResult.hidden = false;
+    pickerResult.innerHTML = `<div class="result-head">
+        <h3>Подходящие разделы</h3>
+        <span>${esc(PET_LABELS[pet])} · ${esc(GOAL_LABELS[goal])} · ${esc(AGE_LABELS[age])}</span>
+      </div>
+      <ul class="result-list">
+        ${recommended.map((category) => `<li>
+          <button class="result-item" type="button" data-pick-open="${category.id}">
+            <span>
+              <b>${esc(category.title)}</b>
+              <small>${esc(category.sub.slice(0, 2).join(" · "))}</small>
+            </span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </li>`).join("")}
+      </ul>
+      <p class="result-note">${esc(AGE_NOTES[age] || "")} Это не медицинская рекомендация: при симптомах обратитесь к ветеринару.</p>
+      <div class="result-actions">
+        <button class="button button-outline" type="button" data-pick-show="${ids.join(",")}">Показать в каталоге</button>
+      </div>`;
+  };
+
+  const showPickerInCatalog = (ids) => {
+    if (!ids.length) return;
+    state.only = ids.slice();
+    state.pet = "all";
+    state.query = "";
+    state.favoritesOnly = false;
+    if (search) search.value = "";
+    if (searchClear) searchClear.hidden = true;
+    renderCatalog();
+    $("#catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    toast("Показали подходящие разделы в каталоге");
   };
 
   /* ---------------- События ---------------- */
+
   const initEvents = () => {
     if (grid) {
       grid.addEventListener("click", (event) => {
@@ -923,9 +773,10 @@
       });
     }
 
-    $$(".pet-filter .chip").forEach((button) => {
-      button.addEventListener("click", () => {
-        state.pet = button.dataset.pet;
+    $$('input[name="pet"]').forEach((input) => {
+      input.addEventListener("change", () => {
+        if (!input.checked) return;
+        state.pet = input.value;
         renderCatalog();
       });
     });
@@ -933,12 +784,12 @@
     if (search) {
       let timer = 0;
       search.addEventListener("input", () => {
-        searchClear.hidden = search.value.length === 0;
+        if (searchClear) searchClear.hidden = search.value.length === 0;
         window.clearTimeout(timer);
         timer = window.setTimeout(() => {
           state.query = search.value;
           renderCatalog();
-        }, 110);
+        }, 120);
       });
     }
 
@@ -955,8 +806,8 @@
     }
 
     if (favFilter) {
-      favFilter.addEventListener("click", () => {
-        state.favoritesOnly = !state.favoritesOnly;
+      favFilter.addEventListener("change", () => {
+        state.favoritesOnly = favFilter.checked;
         renderCatalog();
       });
     }
@@ -967,6 +818,9 @@
         renderCatalog();
       });
     }
+
+    const resetBtn = $("#resetFilters");
+    if (resetBtn) resetBtn.addEventListener("click", () => resetAllFilters());
 
     if (activeFilter) {
       activeFilter.addEventListener("click", (event) => {
@@ -1000,9 +854,8 @@
           if (!category) return;
           let changed = false;
           category.sub.forEach((sub) => {
-            const key = { cat: category.id, sub };
-            if (!state.list.some((item) => item.cat === key.cat && item.sub === key.sub)) {
-              state.list.push(key);
+            if (!isInList(category.id, sub)) {
+              state.list.push({ cat: category.id, sub });
               changed = true;
             }
           });
@@ -1063,48 +916,24 @@
       });
     }
 
-    if (wizardCard) {
-      wizardCard.addEventListener("click", (event) => {
-        const pet = event.target.closest("[data-wizard-pet]");
-        if (pet) {
-          wizard.pet = pet.dataset.wizardPet;
-          wizard.step = 1;
-          renderWizard();
+    if (pickerForm) {
+      pickerForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        renderPickerResult();
+      });
+    }
+
+    if (pickerResult) {
+      pickerResult.addEventListener("click", (event) => {
+        const open = event.target.closest("[data-pick-open]");
+        if (open) {
+          openCategory(open.dataset.pickOpen);
           return;
         }
-        const goal = event.target.closest("[data-wizard-goal]");
-        if (goal) {
-          wizard.goal = goal.dataset.wizardGoal;
-          wizard.step = 2;
-          renderWizard();
-          return;
+        const show = event.target.closest("[data-pick-show]");
+        if (show) {
+          showPickerInCatalog(show.dataset.pickShow.split(",").filter(Boolean));
         }
-        const age = event.target.closest("[data-wizard-age]");
-        if (age) {
-          wizard.age = age.dataset.wizardAge;
-          wizard.step = 3;
-          renderWizard();
-          return;
-        }
-        if (event.target.closest("[data-wizard-back]")) {
-          wizard.step = Math.max(0, wizard.step - 1);
-          renderWizard();
-          return;
-        }
-        if (event.target.closest("[data-wizard-reset]")) {
-          wizard.step = 0;
-          wizard.pet = null;
-          wizard.goal = null;
-          wizard.age = null;
-          renderWizard();
-          return;
-        }
-        if (event.target.closest("[data-wizard-show-all]")) {
-          showWizardResultInCatalog();
-          return;
-        }
-        const show = event.target.closest("[data-wizard-show]");
-        if (show) openCategory(show.dataset.wizardShow);
       });
     }
 
@@ -1125,50 +954,20 @@
         state.only = [id];
         renderCatalog();
         closeMenu();
-        document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        $("#catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
-
-    $$("#faqList details").forEach((details) => {
-      details.addEventListener("toggle", () => {
-        if (!details.open) return;
-        $$("#faqList details").forEach((other) => {
-          if (other !== details) other.open = false;
-        });
-      });
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape") return;
-      if (categoryDialog?.open) closeCategory();
-      if (listDialog?.open) listDialog.close();
-    });
-  };
-
-  const resetAllFilters = (rerender = true) => {
-    state.pet = "all";
-    state.query = "";
-    state.favoritesOnly = false;
-    state.only = null;
-    if (search) search.value = "";
-    if (searchClear) searchClear.hidden = true;
-    if (rerender) {
-      renderCatalog();
-      toast("Фильтры сброшены");
-    }
   };
 
   /* ---------------- Запуск ---------------- */
+
   const init = () => {
-    initTheme();
-    initPetCounts();
+    initCounts();
     renderCatalog();
-    renderWizard();
     renderListBody();
     updateStatus();
     window.setInterval(updateStatus, 60000);
     initMenu();
-    initScroll();
     initEvents();
     updateBadge();
   };
