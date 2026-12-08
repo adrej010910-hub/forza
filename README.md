@@ -45,7 +45,10 @@ app.js           — каталог, страницы разделов, филь
 assets/
   logo-mark.svg               — знак магазина для шапки и подвала
   ornament-sprig.svg          — растительный декор первого экрана
-  favicon-snezhny-bars.svg    — иконка сайта
+  favicon-snezhny-bars.svg    — иконка сайта в SVG
+  favicon-32.png              — растровая иконка для старых браузеров
+  apple-touch-icon.png        — иконка для добавления на главный экран
+  avatar-512.png              — квадратная аватарка для соцсетей и микроразметки
   hero-dog-cat.jpg            — фото первого экрана (CC0, Andrew Branch)
   map-snezhny-bars.png        — статичная карта магазина (© Яндекс Карты)
   fonts/                      — woff2-файлы Literata и Source Sans 3 (OFL, см. LICENSE.md)

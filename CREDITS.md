@@ -21,6 +21,13 @@
 на карточку магазина в Яндекс Картах. Подпись «© Яндекс Карты» выводится
 поверх изображения.
 
+## Иконка сайта
+
+- Файлы: `assets/logo-mark.svg`, `assets/favicon-snezhny-bars.svg`,
+  `assets/favicon-32.png`, `assets/apple-touch-icon.png`, `assets/avatar-512.png`
+- Автор: собственная графика проекта, создана специально для «Снежного Барса».
+- Сторонние иконки не используются.
+
 ## Шрифты
 
 Literata и Source Sans 3 распространяются по SIL Open Font License 1.1.
