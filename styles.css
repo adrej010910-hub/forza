@@ -860,6 +860,70 @@ ul {
   color: var(--muted);
 }
 
+/* ---------- Миссия ---------- */
+
+.mission {
+  position: relative;
+  padding: 74px 0 70px;
+  background-color: var(--accent-light);
+  background-image:
+    radial-gradient(ellipse 55% 120% at 96% 50%, rgba(255, 255, 255, 0.42), transparent 64%),
+    repeating-radial-gradient(ellipse at 100% 100%, transparent 0 44px, rgba(23, 59, 44, 0.05) 44px 45px);
+  color: var(--forest);
+  overflow: hidden;
+}
+
+.mission-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(110px, 250px);
+  gap: 34px;
+  align-items: center;
+}
+
+.mission .eyebrow {
+  margin-bottom: 18px;
+  color: var(--forest);
+}
+
+.mission-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.mission-statement {
+  max-width: 27ch;
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: var(--forest);
+  text-wrap: balance;
+}
+
+.mission-brand {
+  margin-top: 22px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: rgba(23, 59, 44, 0.76);
+}
+
+.mission-brand b {
+  font-weight: 800;
+  color: var(--forest);
+}
+
+.mission-ten {
+  justify-self: end;
+  font-size: clamp(150px, 20vw, 250px);
+  font-weight: 800;
+  line-height: 0.72;
+  letter-spacing: -0.07em;
+  color: rgba(247, 244, 234, 0.55);
+  user-select: none;
+}
+
 /* ---------- Каталог ---------- */
 
 .catalog-layout {
@@ -2294,6 +2358,24 @@ dialog {
     padding: 66px 0 60px;
   }
 
+  .mission {
+    padding: 58px 0 56px;
+  }
+
+  .mission-inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .mission-ten {
+    position: absolute;
+    right: -14px;
+    bottom: -42px;
+    font-size: 200px;
+    line-height: 0.7;
+    opacity: 0.5;
+  }
+
   .section {
     padding: 68px 0;
   }
@@ -2477,6 +2559,23 @@ dialog {
 
   .manifesto {
     padding: 54px 0 50px;
+  }
+
+  .mission {
+    padding: 48px 0 46px;
+  }
+
+  .mission-statement {
+    max-width: none;
+    font-size: 26px;
+  }
+
+  .mission-brand {
+    font-size: 14px;
+  }
+
+  .mission-ten {
+    display: none;
   }
 
   .manifesto-inner {
