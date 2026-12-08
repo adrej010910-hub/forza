@@ -901,19 +901,6 @@ ul {
   text-wrap: balance;
 }
 
-.mission-brand {
-  margin-top: 22px;
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: rgba(23, 59, 44, 0.76);
-}
-
-.mission-brand b {
-  font-weight: 800;
-  color: var(--forest);
-}
-
 .mission-ten {
   justify-self: end;
   font-size: clamp(150px, 20vw, 250px);
@@ -2568,10 +2555,6 @@ dialog {
   .mission-statement {
     max-width: none;
     font-size: 26px;
-  }
-
-  .mission-brand {
-    font-size: 14px;
   }
 
   .mission-ten {
