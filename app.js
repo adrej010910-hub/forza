@@ -285,6 +285,38 @@
     burger.setAttribute("aria-label", "Открыть меню");
   };
 
+  /* ---------------- Мягкое появление блоков ---------------- */
+
+  const initReveal = () => {
+    const elements = $$("[data-reveal]");
+    if (!elements.length || !("IntersectionObserver" in window)) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+
+    document.documentElement.classList.add("js-reveal");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+    );
+
+    elements.forEach((element) => {
+      const rect = element.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.94) {
+        element.classList.add("is-revealed");
+        return;
+      }
+      observer.observe(element);
+    });
+  };
+
   const initMenu = () => {
     if (!burger || !mobileNav) return;
     burger.addEventListener("click", () => {
@@ -314,6 +346,7 @@
     updateStatus();
     window.setInterval(updateStatus, 60000);
     initMenu();
+    initReveal();
     updateBadge();
 
     const openListBtn = $("#openList");
@@ -400,7 +433,7 @@
   const AGE_NOTES = {
     baby: "Для котят и щенков выбирайте средства с пометкой о возрасте и весе.",
     adult: "Проверьте вес питомца — дозировка и размер часто зависят от него.",
-    senior: "Пожилым питомцам препараты лучше подбирать вместе с ветеринаром.",
+    senior: "Пожилым питомцам особенно важны комфорт и бережные нагрузки, а лекарства лучше выбирать вместе с ветеринаром.",
   };
 
   const normalize = (value) => String(value).toLocaleLowerCase("ru").replace(/ё/g, "е");
@@ -557,7 +590,7 @@
 
     const renderPickerResult = () => {
       if (!pickerForm || !pickerResult) return;
-      const pet = $("#pickPet").value;
+      const pet = pickerForm.querySelector('input[name="pickPet"]:checked')?.value || "cats";
       const goal = $("#pickGoal").value;
       const age = $("#pickAge").value;
       const ids = RECOMMEND[pet]?.[goal] || [];
@@ -782,7 +815,7 @@
     $("#productCount").textContent = `${category.sub.length} ${plural(category.sub.length, ["позиция", "позиции", "позиций"])}`;
     $("#sidePets").textContent = category.pets.map((pet) => PET_NAMES[pet]).join(", ");
     $("#sideCount").textContent = String(category.sub.length);
-    $("#sideStatus").textContent = category.confirmed ? "Направление из описания магазина" : "Раздел пополняется";
+    $("#sideStatus").textContent = category.confirmed ? "Уточните наличие в магазине" : "Раздел пополняется";
 
     const renderCategoryButtons = () => {
       const favBtn = $("#categoryFav");

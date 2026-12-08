@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Снежный Барс</title>
+  <desc id="desc">Знак снежного барса в тёплой природной палитре.</desc>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#1F3A2E"/>
+  <path d="M31 45 26 24l22 10c7-4 26-4 33 0l21-10-5 22c5 8 7 16 5 27-4 20-19 33-36 33S32 93 28 74c-2-11 0-19 3-29Z" fill="#F5EDDF"/>
+  <path d="M35 42 31 30l13 7m49 5 4-12-13 7" fill="none" stroke="#C18A43" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#C18A43">
+    <circle cx="45" cy="48" r="3.2"/>
+    <circle cx="55" cy="40" r="2.2"/>
+    <circle cx="73" cy="40" r="2.2"/>
+    <circle cx="83" cy="48" r="3.2"/>
+    <circle cx="38" cy="63" r="2.4"/>
+    <circle cx="90" cy="63" r="2.4"/>
+  </g>
+  <path d="M42 61q7-6 14 0m16 0q7-6 14 0" fill="none" stroke="#1F3A2E" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M59 72q5-5 10 0l-5 5Z" fill="#B4552D"/>
+  <path d="M64 77v6m0 0q-7 8-13 1m13-1q7 8 13 1" fill="none" stroke="#1F3A2E" stroke-width="2.6" stroke-linecap="round"/>
+</svg>
