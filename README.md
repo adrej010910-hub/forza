@@ -46,12 +46,14 @@ assets/
   logo-mark.svg               — знак магазина для шапки и подвала
   ornament-sprig.svg          — растительный декор первого экрана
   favicon-snezhny-bars.svg    — иконка сайта
-  hero-pets.jpg               — фото первого экрана
+  hero-dog-cat.jpg            — фото первого экрана (CC0, Andrew Branch)
+  map-snezhny-bars.png        — статичная карта магазина (© Яндекс Карты)
   fonts/                      — woff2-файлы Literata и Source Sans 3 (OFL, см. LICENSE.md)
   logo-snezhny-bars.svg       — прежний полный логотип (не используется на страницах)
   logo-snezhny-bars-dark.svg  — прежний логотип для тёмного фона
-  snezhny-bars-hero.jpg       — исходный рекламный баннер (не используется на странице)
 ```
+
+Источники фото и карты, лицензии — в `CREDITS.md`.
 
 ## Запуск локально
 
