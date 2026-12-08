@@ -1,15 +1,14 @@
 # Шрифты
 
-В проекте используются два шрифта, распространяемых по лицензии
+В проекте используется шрифт Manrope, распространяемый по лицензии
 SIL Open Font License 1.1:
 
-- **Literata** — Copyright 2017 The Literata Project Authors
-  (https://github.com/googlefonts/literata)
-- **Source Sans 3** — Copyright 2010–2021 Adobe (http://www.adobe.com/),
-  with Reserved Font Name «Source».
+- **Manrope** — Copyright 2018 The Manrope Project Authors
+  (https://github.com/sharanda/manrope)
 
-Файлы `*.woff2` в этой папке взяты из репозиториев Google Fonts и
-переименованы для локального подключения. Ниже — полный текст лицензии.
+Файлы `manrope-cyrillic.woff2` и `manrope-latin.woff2` в этой папке взяты
+из Google Fonts и переименованы для локального подключения. Ниже — полный
+текст лицензии.
 
 ---
 

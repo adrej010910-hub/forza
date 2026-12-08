@@ -30,5 +30,5 @@
 
 ## Шрифты
 
-Literata и Source Sans 3 распространяются по SIL Open Font License 1.1.
-Полный текст лицензии и копирайты — в `assets/fonts/LICENSE.md`.
+Manrope распространяется по SIL Open Font License 1.1.
+Полный текст лицензии и копирайт — в `assets/fonts/LICENSE.md`.
