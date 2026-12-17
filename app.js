@@ -478,25 +478,33 @@
     const pickerForm = $("#pickerForm");
     const pickerResult = $("#pickerResult");
 
-    const cardHTML = (category) => {
-      const href = categoryUrl(category.id);
-      if (category.children?.length) {
-        return `<div class="category-row category-row-parent">
-          <a class="category-row-main" href="${esc(href)}">
-            <span class="category-row-title">${esc(category.title)}</span>
-            <span class="category-row-desc">${esc(category.description)}</span>
-            <span class="category-row-arrow" aria-hidden="true">→</span>
-          </a>
-          <div class="category-children">
-            ${category.children.map((child) => `<a href="category.html?cat=${encodeURIComponent(child.id)}">${esc(child.title)} <span aria-hidden="true">→</span></a>`).join("")}
-          </div>
-        </div>`;
-      }
-      return `<a class="category-row" href="${esc(href)}">
-        <span class="category-row-title">${esc(category.title)}</span>
-        <span class="category-row-desc">${esc(category.description)}</span>
-        <span class="category-row-arrow" aria-hidden="true">→</span>
-      </a>`;
+    let activeMegaCategory = "food";
+    const megaGroups = {
+      "vet-medicine":[{title:"Лекарственные препараты",items:["Препараты для кошек","Препараты для собак","Препараты для других животных"]},{title:"Отпуск препаратов",items:["По рецепту","Без рецепта","Цена и наличие уточняются"]}],
+      food:[{title:"Повседневные корма",items:["Наш Рацион","Sirius","Сухие корма","Влажные корма"]},{title:"Питание",items:["Для кошек","Для собак","Для разных возрастов"]}],
+      "mono-diets":[{title:"Монобелковые диеты",items:["Линейка MonoDiet","Рационы FORZA10"]}],
+      "therapeutic-diets":[{title:"Ветеринарные диеты",items:["Renal","Urinary","Hepatic","Другие диеты"]}],
+      treats:[{title:"Лакомства",items:["Для кошек","Для собак","Функциональные лакомства"]}],
+      "parasite-care":[{title:"Гигиена и уход",items:["Шампуни и косметика","Уход за ушами и глазами","Уход за лапами и когтями","Расчёски и щётки"]}],
+      toys:[{title:"Игрушки",items:["Для кошек","Для собак","Интерактивные игрушки"]}],
+      walking:[{title:"Прогулка",items:["Поводки","Ошейники","Шлейки"]}],
+      litter:[{title:"Туалеты и наполнители",items:["Лотки","Комкующиеся наполнители","Впитывающие наполнители","Совки и коврики"]}],
+      scratchers:[{title:"Когтеточки и комплексы",items:["Когтеточки","Игровые комплексы","Домики и полки"]}],
+      bowls:[{title:"Миски",items:["Для корма","Для воды","Поилки и фонтанчики"]}],
+      beds:[{title:"Лежанки и домики",items:["Лежанки","Домики","Пледы и подстилки"]}],
+      carriers:[{title:"Переноски",items:["Переноски","Сумки","Клетки для перевозки"]}],
+      clothes:[{title:"Одежда и аксессуары",items:["Одежда для собак","Одежда для кошек","Защитная одежда"]}],
+      "other-pets":[{title:"Другие питомцы",items:["Для птиц","Для грызунов","Для рыб","Для рептилий"]}]
+    };
+    const brandNames=["FORZA10","Наш Рацион","Sirius","Monge","Royal Canin"];
+    const renderMega=()=>{
+      const menu=$("#megaCategoryList"),panel=$("#megaPanel"); if(!menu||!panel)return;
+      const visible=categories.filter(x=>x.visible!==false);
+      menu.innerHTML=visible.map(x=>`<button type="button" class="mega-category ${x.id===activeMegaCategory?"is-active":""}" data-mega-category="${esc(x.id)}" aria-pressed="${x.id===activeMegaCategory}"><span>${esc(x.title)}</span><b>›</b></button>`).join("");
+      const active=byId.get(activeMegaCategory)||visible[0],groups=megaGroups[active.id]||[{title:active.title,items:active.sub||[]}],target=active.href||categoryUrl(active.id);
+      panel.innerHTML=`<div class="mega-panel-heading"><div><p class="eyebrow">Раздел каталога</p><h3>${esc(active.title)}</h3><p>${esc(active.description)}</p></div><a class="mega-all-link" href="${esc(target)}">Открыть раздел →</a></div>
+      <div class="mega-columns">${groups.map(g=>`<div class="mega-group"><h4>${esc(g.title)}</h4><ul>${g.items.map(v=>`<li><a href="${esc(target)}">${esc(v)}</a></li>`).join("")}</ul></div>`).join("")}
+      <div class="mega-brands"><h4>Популярные бренды</h4>${brandNames.map((v,n)=>`<a class="mega-brand mega-brand-${n}" href="${v==="FORZA10"?"forza.html":esc(target)}">${esc(v)}</a>`).join("")}</div></div>`;
     };
 
     const syncFilters = () => {
@@ -523,34 +531,7 @@
       }
     };
 
-    const renderCatalog = () => {
-      const items = getFiltered();
-      if (!grid) return;
-
-      if (items.length) {
-        grid.innerHTML = items.map(cardHTML).join("");
-      } else {
-        grid.innerHTML = `<div class="catalog-empty">
-          <b>Ничего не нашлось</b>
-          <p>Попробуйте изменить запрос, выбрать другого питомца или сбросить фильтры.</p>
-          <button class="button button-outline" type="button" data-reset-all>Сбросить фильтры</button>
-        </div>`;
-      }
-
-      const filtered =
-        state.favoritesOnly ||
-        state.pet !== "all" ||
-        state.query.trim() !== "" ||
-        Boolean(state.only && state.only.length);
-      if (countEl) countEl.textContent = String(items.length);
-      if (countLabel) {
-        countLabel.textContent = filtered
-          ? `из ${categories.length}`
-          : plural(categories.length, ["раздел", "раздела", "разделов"]);
-      }
-
-      syncFilters();
-    };
+    const renderCatalog = () => { renderMega(); syncFilters(); };
 
     const resetAllFilters = (rerender = true) => {
       state.pet = "all";
@@ -625,22 +606,11 @@
 
     afterFavoritesChange = renderCatalog;
 
-    if (grid) {
-      grid.addEventListener("click", (event) => {
-        const opener = event.target.closest("[data-open]");
-        if (opener) {
-          window.location.href = categoryUrl(opener.dataset.open);
-          return;
-        }
-        const fav = event.target.closest("[data-fav]");
-        if (fav) {
-          event.preventDefault();
-          toggleFavorite(fav.dataset.fav);
-          return;
-        }
-        if (event.target.closest("[data-reset-all]")) resetAllFilters();
-      });
-    }
+    const megaRoot=$(".mega-catalog");
+    if(megaRoot)megaRoot.addEventListener("click",(event)=>{
+      const item=event.target.closest("[data-mega-category]");
+      if(item){activeMegaCategory=item.dataset.megaCategory;renderMega();}
+    });
 
     $$('input[name="pet"]').forEach((input) => {
       input.addEventListener("change", () => {
