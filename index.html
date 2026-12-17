@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Зоомагазин «Снежный Барс» в Феодосии: лекарственные препараты ветеринарного применения, повседневные корма, монодиеты и диетические рационы.">
-  <meta name="theme-color" content="#EFF7F7">
+  <meta name="description" content="Зоомагазин «Снежный Барс» в Феодосии: средства от экто- и эндопаразитов, лекарственные препараты и специализированные корма для кошек и собак.">
+  <meta name="theme-color" content="#173B2C">
   <title>Снежный Барс — зоомагазин в Феодосии</title>
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Снежный Барс">
   <meta property="og:title" content="Снежный Барс — зоомагазин в Феодосии">
-  <meta property="og:description" content="Лекарственные препараты ветеринарного применения и корма для питомцев. Феодосия, ул. Чкалова, 115.">
+  <meta property="og:description" content="Средства от паразитов, лекарственные препараты и специализированные корма для питомцев. Феодосия, ул. Чкалова, 115.">
   <meta property="og:image" content="assets/hero-dog-cat.jpg">
   <meta property="og:image:alt" content="Кошка и собака касаются носами">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,15 +22,15 @@
   <link rel="preload" as="image" href="assets/hero-dog-cat.jpg">
   <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css?v=2026-clinic-1">
-  <link rel="stylesheet" href="styles.css?v=2026-clinic-1">
+  <link rel="stylesheet" href="fonts.css?v=2026-green-3">
+  <link rel="stylesheet" href="styles.css?v=2026-green-3">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "PetStore",
     "name": "Снежный Барс",
-    "description": "Зоомагазин в Феодосии: лекарственные препараты ветеринарного применения, повседневные корма, монодиеты и диетические рационы.",
+    "description": "Зоомагазин в Феодосии: средства от экто- и эндопаразитов, лекарственные препараты и специализированные корма для домашних животных.",
     "image": "assets/hero-dog-cat.jpg",
     "logo": "assets/avatar-512.png",
     "address": {
@@ -56,10 +56,9 @@
       "@type": "OfferCatalog",
       "name": "Ассортимент зоомагазина",
       "itemListElement": [
-        { "@type": "OfferCatalog", "name": "Лекарственные препараты ветеринарного применения" },
-        { "@type": "OfferCatalog", "name": "Повседневные корма" },
-        { "@type": "OfferCatalog", "name": "Монодиеты" },
-        { "@type": "OfferCatalog", "name": "Диетические (лечебные) корма" }
+        { "@type": "OfferCatalog", "name": "Средства от паразитов" },
+        { "@type": "OfferCatalog", "name": "Лекарственные препараты" },
+        { "@type": "OfferCatalog", "name": "Специализированные корма" }
       ]
     }
   }
@@ -73,6 +72,10 @@
       <div class="container topbar-inner">
         <span class="topbar-address">Феодосия, ул. Чкалова, 115</span>
         <span class="topbar-hours">Ежедневно, 09:00–19:00</span>
+        <span class="open-status" data-open-status>
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-status-text>Открыто до 19:00</span>
+        </span>
       </div>
     </div>
 
@@ -87,7 +90,6 @@
 
       <nav class="header-nav" aria-label="Главная навигация">
         <a href="#catalog">Каталог</a>
-        <a href="forza-presentation.html">Forza</a>
         <a href="#podbor">Подбор</a>
         <a href="#about">О магазине</a>
         <a href="#faq">Вопросы</a>
@@ -110,7 +112,6 @@
     <div class="mobile-menu" id="mobileNav" hidden>
       <nav class="container" aria-label="Мобильная навигация">
         <a href="#catalog">Каталог</a>
-        <a href="forza-presentation.html">Forza</a>
         <a href="#podbor">Подбор по питомцу</a>
         <a href="#about">О магазине</a>
         <a href="#faq">Вопросы и ответы</a>
@@ -119,6 +120,18 @@
       </nav>
     </div>
 
+    <nav class="category-bar" aria-label="Популярные разделы каталога">
+      <div class="container category-bar-inner">
+        <span class="category-bar-label">Часто ищут</span>
+        <a href="category.html?cat=parasites">Средства от паразитов</a>
+        <a href="category.html?cat=vet-medicine">Лекарственные препараты</a>
+        <a href="category.html?cat=special-food">Специализированные корма</a>
+        <a href="category.html?cat=parasite-care">Гигиена и уход</a>
+        <a href="category.html?cat=toys">Игрушки</a>
+        <a href="category.html?cat=walking">Прогулка</a>
+        <a class="category-all" href="#catalog">Все разделы</a>
+      </div>
+    </nav>
   </header>
 
   <main id="main">
@@ -127,30 +140,91 @@
         <div class="hero-copy" data-reveal>
           <p class="eyebrow"><span>Зоомагазин в Феодосии</span><span class="eyebrow-rule" aria-hidden="true"></span></p>
           <h1>Забота о питомце начинается с <em>разговора</em></h1>
-          <p class="hero-lead">Лекарственные препараты ветеринарного применения, повседневные корма, монодиеты и диетические (лечебные) корма</p>
+          <p class="hero-lead">Средства от паразитов, лекарства и специализированные корма. Без маркетингового шума: подскажем по делу и поможем выбрать то, что действительно нужно.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#podbor">Подобрать по питомцу</a>
+            <a class="button button-primary" href="#catalog">Смотреть каталог</a>
+            <a class="button button-outline" href="#podbor">Подобрать по питомцу</a>
           </div>
+          <p class="hero-meta"><span class="hero-meta-label">Ежедневно</span> 09:00–19:00 <span class="hero-meta-sep" aria-hidden="true">·</span> ул. Чкалова, 115</p>
         </div>
 
         <div class="hero-visual" data-reveal>
           <div class="hero-frame">
             <img src="assets/hero-dog-cat.jpg" width="1500" height="1120" alt="Чёрная кошка и рыжая собака касаются носами" fetchpriority="high">
           </div>
-
+          <div class="hero-note">
+            <span class="hero-note-kicker">Если сомневаетесь</span>
+            <p>Спросите продавца. Здесь подскажут по опыту, а не по инструкции.</p>
+          </div>
         </div>
       </div>
     </section>
 
+    <section class="manifesto" aria-label="Наш подход">
+      <div class="container manifesto-inner" data-reveal>
+        <p class="eyebrow eyebrow-light">Наш подход</p>
+        <blockquote>«Хороший зоомагазин начинается не с полок, а с вопроса: кто у вас дома?»</blockquote>
+        <p class="manifesto-sign">Так мы и работаем — без давления и лишних покупок.</p>
+      </div>
+    </section>
 
     <section class="section catalog-section" id="catalog">
-      <div class="container catalog-index-layout">
-        <div class="catalog-index-intro">
-          <p class="eyebrow">Каталог магазина</p>
-          <h2>Все разделы</h2>
-          <p>Выберите нужное направление.</p>
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Каталог</p>
+            <h2>Пятнадцать разделов. Ничего лишнего.</h2>
+            <p>Средства от паразитов, лекарства, корма и повседневный уход. Выберите питомца или найдите нужное через поиск.</p>
+          </div>
+          <p class="catalog-total"><b id="catalogCount">15</b> <span id="catalogCountLabel">разделов</span></p>
         </div>
-        <ol class="category-list" id="catalogGrid" aria-label="Разделы каталога"></ol>
+
+        <div class="catalog-layout">
+          <aside class="filters" aria-label="Фильтры каталога">
+            <div class="filter-group">
+              <h3>Питомец</h3>
+              <label class="filter-radio"><input type="radio" name="pet" value="all" checked><span>Все</span><i data-pet-count="all">15</i></label>
+              <label class="filter-radio"><input type="radio" name="pet" value="cats"><span>Кошки</span><i data-pet-count="cats">13</i></label>
+              <label class="filter-radio"><input type="radio" name="pet" value="dogs"><span>Собаки</span><i data-pet-count="dogs">12</i></label>
+              <label class="filter-radio"><input type="radio" name="pet" value="other"><span>Другие питомцы</span><i data-pet-count="other">10</i></label>
+            </div>
+
+            <div class="filter-group">
+              <h3>Подборка</h3>
+              <label class="filter-check"><input type="checkbox" id="favFilter"><span>Только избранное</span></label>
+            </div>
+
+            <button class="filter-reset" id="resetFilters" type="button">Сбросить фильтры</button>
+          </aside>
+
+          <div class="catalog-main">
+            <div class="catalog-tools">
+              <label class="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+                <input id="catalogSearch" type="search" placeholder="Найти раздел или задачу" autocomplete="off" aria-label="Поиск по каталогу">
+                <button class="search-clear" id="searchClear" type="button" aria-label="Очистить поиск" hidden>×</button>
+              </label>
+
+              <label class="sort">
+                <span>Сортировка</span>
+                <select id="catalogSort" aria-label="Сортировка каталога">
+                  <option value="popular">По порядку</option>
+                  <option value="alpha">По названию</option>
+                  <option value="subs">Больше подразделов</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="active-filter" id="activeFilter" hidden>
+              <span id="activeFilterText"></span>
+              <button type="button" data-reset-filter>Сбросить</button>
+            </div>
+
+            <div class="category-grid" id="catalogGrid" aria-live="polite"></div>
+            <noscript><p class="catalog-note">Для работы каталога включите JavaScript.</p></noscript>
+            <p class="catalog-note">Наличие, цены и конкретные наименования уточняйте в магазине. Сайт знакомит с направлениями ассортимента.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -197,8 +271,9 @@
               <label class="field">
                 <span>Что нужно?</span>
                 <select id="pickGoal" name="goal">
-                  <option value="health">Лекарственные препараты</option>
-                  <option value="food">Корма</option>
+                  <option value="parasites">Защита от паразитов</option>
+                  <option value="health">Лекарства и здоровье</option>
+                  <option value="food">Питание</option>
                   <option value="care">Гигиена и уход</option>
                   <option value="play">Игры и досуг</option>
                   <option value="walk">Прогулка</option>
@@ -223,24 +298,34 @@
       </div>
     </section>
 
+    <section class="mission" id="mission" aria-label="Наша миссия">
+      <div class="container mission-inner" data-reveal>
+        <div class="mission-copy">
+          <p class="eyebrow">Наша миссия</p>
+          <p class="mission-statement">Улучшаем качество жизни домашних животных с повышенной пищевой чувствительностью — и тех, кто о них заботится.</p>
+        </div>
+        <span class="mission-ten" aria-hidden="true">10</span>
+      </div>
+    </section>
 
     <section class="section" id="about">
       <div class="container about-grid">
         <div class="about-copy" data-reveal>
           <p class="eyebrow">О магазине</p>
-          <h2>Всё необходимое для питомцев</h2>
-          <p>В «Снежном Барсе» собраны лекарственные препараты ветеринарного применения, повседневные корма, монодиеты и диетические рационы.</p>
-          <p>Если нужно уточнить ассортимент или подобрать товар, обратитесь к продавцу в магазине.</p>
-
+          <h2>Небольшой магазин. Внимательный подход.</h2>
+          <p>«Снежный Барс» — зоомагазин на улице Чкалова. Мы специализируемся на трёх вещах: защита от паразитов, лекарственные препараты и специализированные корма.</p>
+          <p>Наши продавцы сами держат кошек и собак, поэтому подскажут не по инструкции, а по опыту: что подойдёт по весу, возрасту и характеру питомца.</p>
+          <p>Если сомневаетесь — приходите с вопросами. Это нормально. Лучше спросить и выбрать спокойно, чем угадывать.</p>
           <a class="text-link" href="https://yandex.ru/maps/org/snezhny_bars/185125111023/?ll=35.379555%2C45.048395&z=19.47" target="_blank" rel="noopener noreferrer">Карточка магазина в Яндекс Картах ↗</a>
         </div>
 
         <aside class="fact-box" data-reveal>
           <p class="fact-box-label">Коротко</p>
           <dl class="fact-list">
-            <div><dt>Препараты</dt><dd>Ветеринарного применения</dd></div>
-            <div><dt>Корма</dt><dd>Повседневные, монодиеты и диетические</dd></div>
-            <div><dt>Подбор</dt><dd>Уточняйте ассортимент и наличие у продавца</dd></div>
+            <div><dt>Адрес</dt><dd>Феодосия, ул. Чкалова, 115</dd></div>
+            <div><dt>Часы работы</dt><dd>Ежедневно, 09:00–19:00</dd></div>
+            <div><dt>Что продаём</dt><dd>Средства от паразитов, лекарства, специализированные корма</dd></div>
+            <div><dt>Совет</dt><dd>Спросите продавца — поможем выбрать без спешки</dd></div>
           </dl>
         </aside>
       </div>
@@ -252,29 +337,29 @@
           <p class="eyebrow">Вопросы</p>
           <h2>Коротко о важном</h2>
           <p>Не нашли ответ? Заходите в магазин — разберёмся на месте.</p>
-          <a class="button button-outline" href="#contacts">Построить маршрут</a>
+          <a class="button button-outline" href="#contacts">Адрес и часы</a>
         </div>
 
         <div class="faq-list" data-reveal>
           <details class="faq-item">
             <summary>Как узнать, есть ли товар?</summary>
-            <div class="faq-body"><p>Актуальное наличие уточняйте в магазине. Ассортимент на сайте — обзорный: он показывает направления, но не обещает конкретные упаковки.</p></div>
+            <div class="faq-body"><p>Актуальное наличие уточняйте в магазине на Чкалова, 115. Ассортимент на сайте — обзорный: он показывает направления, но не обещает конкретные упаковки.</p></div>
           </details>
           <details class="faq-item">
             <summary>Можно ли заказать онлайн?</summary>
             <div class="faq-body"><p>Нет, мы работаем только в магазине. Зато список покупок можно собрать здесь и показать продавцу — так ничего не забудете.</p></div>
           </details>
           <details class="faq-item">
-            <summary>Как узнать условия отпуска препарата?</summary>
-            <div class="faq-body"><p>В каталоге препаратов для каждой позиции будут указаны условия отпуска — по рецепту или без рецепта. Уточняйте информацию по конкретному препарату в магазине.</p></div>
+            <summary>Поможете выбрать средство от паразитов?</summary>
+            <div class="faq-body"><p>Да. Скажите вид, возраст и вес питомца — подскажем подходящий вариант. Если есть симптомы заболевания, сначала обратитесь к ветеринару: это важно.</p></div>
           </details>
           <details class="faq-item">
-            <summary>Есть ли товары для других питомцев?</summary>
-            <div class="faq-body"><p>В каталоге предусмотрен раздел для птиц, грызунов, рыб и рептилий. Наличие конкретных товаров уточняйте в магазине.</p></div>
+            <summary>Есть ли товары для птиц и грызунов?</summary>
+            <div class="faq-body"><p>Раздел для других питомцев пока планируемый, ассортимент может меняться. Лучше уточнить на месте — вдруг уже привезли.</p></div>
           </details>
           <details class="faq-item">
-            <summary>Как построить маршрут до магазина?</summary>
-            <div class="faq-body"><p>Откройте карточку магазина в Яндекс Картах по кнопке ниже и постройте маршрут.</p></div>
+            <summary>Когда вы работаете и как добраться?</summary>
+            <div class="faq-body"><p>Мы работаем ежедневно с 09:00 до 19:00. Адрес: Республика Крым, Феодосия, улица Чкалова, 115. Маршрут можно построить в Яндекс Картах.</p></div>
           </details>
         </div>
       </div>
@@ -285,7 +370,13 @@
         <div class="contacts-copy" data-reveal>
           <p class="eyebrow">Контакты</p>
           <h2>Заходите в гости</h2>
-          <p>Откройте карточку магазина в Яндекс Картах, чтобы построить маршрут.</p>
+          <p>Мы на улице Чкалова, 115. Работаем каждый день с 09:00 до 19:00. Если сомневаетесь в выборе — приходите с вопросами: здесь не торопят.</p>
+
+          <dl class="contact-list">
+            <div><dt>Адрес</dt><dd>Республика Крым, Феодосия, ул. Чкалова, 115</dd></div>
+            <div><dt>Часы работы</dt><dd>Ежедневно, 09:00–19:00</dd></div>
+            <div><dt>Сейчас</dt><dd><span class="open-status" data-open-status><span class="status-dot" aria-hidden="true"></span><span data-status-text>Открыто до 19:00</span></span></dd></div>
+          </dl>
 
           <div class="contacts-actions">
             <a class="button button-primary" href="https://yandex.ru/maps/org/snezhny_bars/185125111023/?ll=35.379555%2C45.048395&z=19.47" target="_blank" rel="noopener noreferrer">Построить маршрут ↗</a>
@@ -294,12 +385,12 @@
         </div>
 
         <a class="map-box" href="https://yandex.ru/maps/org/snezhny_bars/185125111023/?ll=35.379555%2C45.048395&z=19.47" target="_blank" rel="noopener noreferrer" aria-label="Открыть расположение магазина в Яндекс Картах">
-          <img class="map-photo" src="assets/map-snezhny-bars.png" width="650" height="450" alt="Карта расположения магазина в Феодосии" loading="lazy">
+          <img class="map-photo" src="assets/map-snezhny-bars.png" width="650" height="450" alt="Карта: магазин на улице Чкалова, 115 в Феодосии" loading="lazy">
           <span class="map-credit">© Яндекс Карты</span>
           <span class="map-content">
             <span class="map-kicker">На карте</span>
             <span class="map-box-title">Снежный Барс</span>
-            <span class="map-box-text">Яндекс Карты</span>
+            <span class="map-box-text">Феодосия, ул. Чкалова, 115</span>
             <span class="map-box-link">Открыть в Яндекс Картах ↗</span>
           </span>
         </a>
@@ -314,18 +405,18 @@
           <img src="assets/logo-mark.svg?v=2026-icon-1" width="48" height="48" alt="">
           <span><b>Снежный <em>Барс</em></b><small>зоомагазин · Феодосия</small></span>
         </a>
-        <p>Лекарственные препараты ветеринарного применения и корма для домашних животных.</p>
+        <p>Помогаем выбирать по делу. Средства от паразитов, лекарства и специализированные корма для питомцев.</p>
       </div>
       <div class="footer-col">
         <h4>Каталог</h4>
         <a href="#catalog">Все разделы</a>
-        <a href="category.html?cat=medicines">Лекарственные препараты ветеринарного применения</a>
-        <a href="category.html?cat=daily">Повседневные корма</a>
-        <a href="forza-presentation.html#monoprotein">Монодиеты Forza</a>
-        <a href="forza-presentation.html#veterinary">Диетические корма Forza</a>
+        <a href="category.html?cat=parasites">Средства от паразитов</a>
+        <a href="category.html?cat=vet-medicine">Лекарственные препараты</a>
+        <a href="category.html?cat=special-food">Специализированные корма</a>
       </div>
       <div class="footer-col">
         <h4>Магазин</h4>
+        <a href="#mission">Наша миссия</a>
         <a href="#about">О магазине</a>
         <a href="#podbor">Подбор по питомцу</a>
         <a href="#faq">Вопросы и ответы</a>
@@ -357,7 +448,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="catalog-data.js?v=2026-clinic-1" defer></script>
-  <script src="app.js?v=2026-clinic-1" defer></script>
+  <script src="catalog-data.js?v=2026-green-3" defer></script>
+  <script src="app.js?v=2026-green-3" defer></script>
 </body>
 </html>

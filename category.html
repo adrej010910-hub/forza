@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Каталог зоомагазина «Снежный Барс» в Феодосии: ветеринарные препараты и корма для питомцев.">
-  <meta name="theme-color" content="#EFF7F7">
+  <meta name="description" content="Раздел каталога зоомагазина «Снежный Барс» в Феодосии: средства от паразитов, лекарственные препараты и специализированные корма для питомцев.">
+  <meta name="theme-color" content="#173B2C">
   <title>Раздел каталога — Снежный Барс</title>
 
   <meta property="og:type" content="website">
@@ -18,13 +18,24 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css?v=2026-clinic-1">
-  <link rel="stylesheet" href="styles.css?v=2026-clinic-1">
+  <link rel="stylesheet" href="fonts.css?v=2026-green-3">
+  <link rel="stylesheet" href="styles.css?v=2026-green-3">
 </head>
 <body data-page="category">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
 
   <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span class="topbar-address">Феодосия, ул. Чкалова, 115</span>
+        <span class="topbar-hours">Ежедневно, 09:00–19:00</span>
+        <span class="open-status" data-open-status>
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-status-text>Открыто до 19:00</span>
+        </span>
+      </div>
+    </div>
+
     <div class="container header-row">
       <a class="logo" href="index.html" aria-label="Снежный Барс — на главную">
         <img class="logo-mark" src="assets/logo-mark.svg?v=2026-icon-1" width="54" height="54" alt="">
@@ -36,7 +47,6 @@
 
       <nav class="header-nav" aria-label="Главная навигация">
         <a href="index.html#catalog">Каталог</a>
-        <a href="forza-presentation.html">Forza</a>
         <a href="index.html#podbor">Подбор</a>
         <a href="index.html#about">О магазине</a>
         <a href="index.html#faq">Вопросы</a>
@@ -67,6 +77,18 @@
       </nav>
     </div>
 
+    <nav class="category-bar" aria-label="Популярные разделы каталога">
+      <div class="container category-bar-inner">
+        <span class="category-bar-label">Часто ищут</span>
+        <a href="category.html?cat=parasites">Средства от паразитов</a>
+        <a href="category.html?cat=vet-medicine">Лекарственные препараты</a>
+        <a href="category.html?cat=special-food">Специализированные корма</a>
+        <a href="category.html?cat=parasite-care">Гигиена и уход</a>
+        <a href="category.html?cat=toys">Игрушки</a>
+        <a href="category.html?cat=walking">Прогулка</a>
+        <a class="category-all" href="index.html#catalog">Все разделы</a>
+      </div>
+    </nav>
   </header>
 
   <main id="main">
@@ -86,7 +108,6 @@
             <p class="category-pets" id="categoryPets"></p>
             <h1 id="categoryTitle">Раздел каталога</h1>
             <p class="category-desc" id="categoryDescription"></p>
-            <a class="button button-primary category-presentation-link" id="categoryPresentation" href="forza-presentation.html" hidden>Открыть презентацию Forza ↗</a>
           </div>
         </div>
       </section>
@@ -95,14 +116,14 @@
         <div class="container category-layout">
           <div class="category-main">
             <div class="category-head">
-              <h2>Подразделы и товары</h2>
+              <h2>Товары раздела</h2>
               <span class="catalog-total" id="productCount"></span>
             </div>
 
             <div class="product-grid" id="productGrid" aria-live="polite"></div>
 
             <noscript><p class="catalog-note">Для отображения товаров включите JavaScript.</p></noscript>
-            <p class="catalog-note">Наименования, актуальные цены и наличие уточняйте в магазине. Сайт знакомит с направлениями ассортимента.</p>
+            <p class="catalog-note">Конкретные наименования, цены и наличие уточняйте в магазине. Сайт знакомит с направлениями ассортимента.</p>
           </div>
 
           <aside class="category-side" aria-label="Информация о разделе">
@@ -146,15 +167,14 @@
           <img src="assets/logo-mark.svg?v=2026-icon-1" width="48" height="48" alt="">
           <span><b>Снежный <em>Барс</em></b><small>зоомагазин · Феодосия</small></span>
         </a>
-        <p>Зоомагазин в Феодосии. Лекарственные препараты ветеринарного применения и корма для питомцев.</p>
+        <p>Зоомагазин в Феодосии. Средства от паразитов, лекарственные препараты и специализированные корма для питомцев.</p>
       </div>
       <div class="footer-col">
         <h4>Каталог</h4>
         <a href="index.html#catalog">Все разделы</a>
-        <a href="category.html?cat=medicines">Лекарственные препараты ветеринарного применения</a>
-        <a href="category.html?cat=daily">Повседневные корма</a>
-        <a href="forza-presentation.html#monoprotein">Монодиеты Forza</a>
-        <a href="forza-presentation.html#veterinary">Диетические корма Forza</a>
+        <a href="category.html?cat=parasites">Средства от паразитов</a>
+        <a href="category.html?cat=vet-medicine">Лекарственные препараты</a>
+        <a href="category.html?cat=special-food">Специализированные корма</a>
       </div>
       <div class="footer-col">
         <h4>Магазин</h4>
@@ -189,7 +209,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="catalog-data.js?v=2026-clinic-1" defer></script>
-  <script src="app.js?v=2026-clinic-1" defer></script>
+  <script src="catalog-data.js?v=2026-green-3" defer></script>
+  <script src="app.js?v=2026-green-3" defer></script>
 </body>
 </html>
