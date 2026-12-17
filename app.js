@@ -61,7 +61,7 @@
   const svg = (paths) =>
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 
-  const categoryUrl = (id) => `category.html?cat=${encodeURIComponent(id)}`;
+  const categoryUrl = (id) => { const category = categories.find((item) => item.id === id); return category?.directHref || `category.html?cat=${encodeURIComponent(id)}`; };
 
   const byId = new Map(categories.map((category) => [category.id, category]));
   const order = new Map(categories.map((category, index) => [category.id, index]));
@@ -402,31 +402,18 @@
 
   const RECOMMEND = {
     cats: {
-      parasites: ["parasites", "vet-medicine"],
-      health: ["vet-medicine", "special-food"],
-      food: ["special-food", "food"],
-      care: ["parasite-care", "scratchers"],
-      play: ["toys", "scratchers"],
-      walk: ["carriers", "beds"],
-      toilet: ["litter", "parasite-care"],
+      health: ["medicines", "dietetic"], food: ["daily", "monoprotein"],
+      care: ["care", "scratchers"], play: ["toys", "scratchers"],
+      walk: ["carriers", "beds"], toilet: ["litter", "care"],
     },
     dogs: {
-      parasites: ["parasites", "vet-medicine"],
-      health: ["vet-medicine", "special-food"],
-      food: ["special-food", "food"],
-      care: ["parasite-care", "walking"],
-      play: ["toys", "walking"],
-      walk: ["walking", "clothes", "carriers"],
-      toilet: ["parasite-care", "litter"],
+      health: ["medicines", "dietetic"], food: ["daily", "monoprotein"],
+      care: ["care", "walking"], play: ["toys", "walking"],
+      walk: ["walking", "clothes", "carriers"], toilet: ["care", "litter"],
     },
     other: {
-      parasites: ["vet-medicine", "parasite-care"],
-      health: ["vet-medicine"],
-      food: ["special-food", "food"],
-      care: ["parasite-care", "bowls"],
-      play: ["toys", "other-pets"],
-      walk: ["carriers", "beds"],
-      toilet: ["litter", "other-pets"],
+      health: ["medicines"], food: ["daily"], care: ["care", "bowls"],
+      play: ["toys", "other"], walk: ["carriers", "beds"], toilet: ["litter", "other"],
     },
   };
 
@@ -490,27 +477,19 @@
     const pickerForm = $("#pickerForm");
     const pickerResult = $("#pickerResult");
 
-    const cardHTML = (category) => {
-      const favorite = isFav(category.id);
-      const shown = category.sub.slice(0, 3);
-      return `<article class="category-card">
-        <a class="card-overlay" href="${categoryUrl(category.id)}" aria-label="Открыть раздел «${esc(category.title)}»"></a>
-        <div class="card-head">
-          <span class="card-icon" aria-hidden="true">${svg(ICONS[category.id] || ICONS.food)}</span>
-          <button class="fav-btn${favorite ? " is-on" : ""}" type="button" data-fav="${category.id}" aria-pressed="${favorite}" aria-label="${favorite ? "Убрать из избранного" : "Добавить в избранное"}: ${esc(category.title)}">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20Z"/></svg>
-          </button>
+    const cardHTML = (category, index) => {
+      const href = category.directHref || categoryUrl(category.id);
+      const nested = category.nested
+        ? `<ul class="category-sublist">${category.sub.map((sub) => `<li><a href="category.html?cat=${encodeURIComponent(category.id)}&sub=${encodeURIComponent(sub)}">${esc(sub)}</a></li>`).join("")}</ul>`
+        : "";
+      return `<li class="category-list-item">
+        <span class="category-list-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+        <div class="category-list-copy">
+          <a class="category-list-link" href="${href}">${esc(category.title)}<span aria-hidden="true">↗</span></a>
+          ${category.id === "medicines" ? `<p class="category-list-note">Будущий список: наименование, цена и отпуск по рецепту / без рецепта</p>` : ""}
+          ${nested}
         </div>
-        <h3>${highlight(category.title)}</h3>
-        <p class="card-desc">${highlight(category.description)}</p>
-        <ul class="card-subs">
-          ${shown.map((sub) => `<li>${esc(sub)}</li>`).join("")}
-        </ul>
-        <div class="card-foot">
-          <span>${category.sub.length} ${plural(category.sub.length, ["подраздел", "подраздела", "подразделов"])}</span>
-          <span class="card-action">Товары раздела →</span>
-        </div>
-      </article>`;
+      </li>`;
     };
 
     const syncFilters = () => {
@@ -545,9 +524,8 @@
         grid.innerHTML = items.map(cardHTML).join("");
       } else {
         grid.innerHTML = `<div class="catalog-empty">
-          <b>Ничего не нашлось</b>
-          <p>Попробуйте изменить запрос, выбрать другого питомца или сбросить фильтры.</p>
-          <button class="button button-outline" type="button" data-reset-all>Сбросить фильтры</button>
+          <b>Разделы каталога временно не найдены</b>
+          <p>Вернитесь к каталогу или уточните ассортимент в магазине.</p>
         </div>`;
       }
 
@@ -732,58 +710,15 @@
   /* ================= СТРАНИЦА РАЗДЕЛА ================= */
 
   const SUB_NOTES = {
-    "Средства от эктопаразитов": "Капли, спреи и ошейники против блох и клещей.",
-    "Средства от эндопаразитов": "Глистогонные средства для кошек и собак.",
-    "Капли и ошейники": "Формы обработки для защиты на прогулке.",
-    "Обработка по весу": "Подбор дозировки с учётом веса животного.",
-    "Ветеринарные препараты": "Лекарства, которые назначает ветеринарный врач.",
-    "Витамины и добавки": "Поддержка питания и восстановления питомца.",
-    "Средства для лечения": "Препараты для курса лечения по назначению.",
-    "Лечебные рационы": "Корма для питания при особенностях здоровья.",
-    "Специализированные рационы": "Питание с учётом возраста и образа жизни.",
-    "Питание при особенностях": "Рационы для чувствительных питомцев.",
-    "Сухие корма": "Основной рацион на каждый день.",
-    "Влажные корма": "Порционные корма и паштеты.",
-    "Корма для котят и щенков": "Рационы для растущих питомцев.",
-    "Корма для взрослых животных": "Повседневное питание взрослых кошек и собак.",
-    "Лакомства для кошек": "Поощрение и дополнение к рациону.",
-    "Лакомства для собак": "Для дрессировки и в качестве поощрения.",
-    "Функциональные лакомства": "Лакомства с дополнительной пользой.",
-    "Шампуни и косметика": "Средства для шерсти и кожи.",
-    "Уход за ушами и глазами": "Гигиена ушей и глаз питомца.",
-    "Уход за лапами и когтями": "Защита и уход за лапами.",
-    "Расчёски и щётки": "Инструменты для ухода за шерстью.",
-    "Игрушки для кошек": "Мячики, дразнилки и мышки.",
-    "Игрушки для собак": "Игры для дома и прогулок.",
-    "Интерактивные игрушки": "Занятия для активных питомцев.",
-    Поводки: "Поводки разной длины для прогулок.",
-    Ошейники: "Ошейники для ежедневного ношения.",
-    Шлейки: "Мягкие шлейки для комфортной прогулки.",
-    Адресники: "Адресники с контактами владельца.",
-    Лотки: "Открытые и закрытые лотки.",
-    "Комкующиеся наполнители": "Наполнители, которые удобно убирать.",
-    "Впитывающие наполнители": "Впитывающие наполнители для лотка.",
-    "Совки и коврики": "Аксессуары для уборки и чистоты.",
-    Когтеточки: "Помогают сохранить мебель и когти в порядке.",
-    "Игровые комплексы": "Места для игр и отдыха кошки.",
-    "Домики и полки": "Уютные места на разной высоте.",
-    Миски: "Миски для воды и корма.",
-    Поилки: "Поилки для постоянного доступа к воде.",
-    Фонтанчики: "Поилки с циркуляцией воды.",
-    Автокормушки: "Кормление по расписанию.",
-    Лежанки: "Мягкие места для сна и отдыха.",
-    Домики: "Закрытые места, где питомцу спокойно.",
-    "Пледы и подстилки": "Тёплые подстилки для сна.",
-    Переноски: "Для поездок и визитов к ветеринару.",
-    Сумки: "Сумки-переноски для небольших питомцев.",
-    "Клетки для перевозки": "Клетки для транспортировки.",
-    "Одежда для собак": "Комбинезоны и попоны по размеру.",
-    "Одежда для кошек": "Одежда для короткошёрстных питомцев.",
-    "Защитная одежда": "Защита после обработок и процедур.",
-    "Для птиц": "Корма, клетки и аксессуары.",
-    "Для грызунов": "Товары для хомяков, кроликов и морских свинок.",
-    "Для аквариумных рыб": "Корма и оборудование для аквариума.",
-    "Для рептилий": "Товары для террариумов.",
+    "Препараты для кошек": "Для каждой позиции будут указаны цена и условия отпуска: по рецепту или без рецепта.",
+    "Препараты для собак": "Для каждой позиции будут указаны цена и условия отпуска: по рецепту или без рецепта.",
+    "Препараты для других животных": "Для каждой позиции будут указаны цена и условия отпуска: по рецепту или без рецепта.",
+    "Наш Рацион": "Бренд повседневного питания. Цены и наличие уточняйте в магазине.",
+    "Sirius": "Бренд повседневного питания. Цены и наличие уточняйте в магазине.",
+    "Другие бренды": "Раздел можно пополнять новыми брендами и линейками.",
+    "Forza Monoprotein": "Монобелковая линейка Forza — подробности в презентации.",
+    "Forza Veterinary Diets": "Ветеринарные диеты Forza — подробности в презентации.",
+    "Другие бренды: Monge, Royal Canin": "Структура раздела предусматривает добавление других брендов.",
   };
 
   const initCategory = () => {
@@ -803,18 +738,23 @@
     }
 
     document.body.dataset.category = category.id;
-    document.title = `${category.title} — Снежный Барс`;
+    const requestedSub = new URLSearchParams(window.location.search).get("sub");
+    const selectedSub = category.nested && requestedSub && category.sub.includes(requestedSub) ? requestedSub : "";
+    document.title = `${selectedSub ? `${selectedSub} — ` : ""}${category.title} — Снежный Барс`;
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", `${category.title}: ${category.description} Зоомагазин «Снежный Барс», Феодосия, ул. Чкалова, 115.`);
+    if (meta) meta.setAttribute("content", `${selectedSub || category.title}: ${category.description} Зоомагазин «Снежный Барс», Феодосия.`);
 
-    $("#breadcrumbCurrent").textContent = category.title;
-    $("#categoryTitle").textContent = category.title;
-    $("#categoryDescription").textContent = category.description;
+    $("#breadcrumbCurrent").textContent = selectedSub ? `${category.title} / ${selectedSub}` : category.title;
+    $("#categoryTitle").textContent = selectedSub || category.title;
+    $("#categoryDescription").textContent = selectedSub ? `Список товаров подраздела «${selectedSub}». Актуальные позиции и цены уточняйте в магазине.` : category.description;
+    const presentationLink = $("#categoryPresentation");
+    if (presentationLink && category.directHref) { presentationLink.href = category.directHref; presentationLink.hidden = false; }
     $("#categoryIcon").innerHTML = svg(ICONS[category.id] || ICONS.food);
     $("#categoryPets").textContent = category.pets.map((pet) => PET_NAMES[pet]).join(" · ");
-    $("#productCount").textContent = `${category.sub.length} ${plural(category.sub.length, ["позиция", "позиции", "позиций"])}`;
+    const visibleSubs = selectedSub ? [selectedSub] : category.sub;
+    $("#productCount").textContent = `${visibleSubs.length} ${plural(visibleSubs.length, ["подраздел", "подраздела", "подразделов"])}`;
     $("#sidePets").textContent = category.pets.map((pet) => PET_NAMES[pet]).join(", ");
-    $("#sideCount").textContent = String(category.sub.length);
+    $("#sideCount").textContent = String(visibleSubs.length);
     $("#sideStatus").textContent = category.confirmed ? "Уточните наличие в магазине" : "Раздел пополняется";
 
     const renderCategoryButtons = () => {
@@ -825,7 +765,7 @@
 
     const renderProducts = () => {
       if (!gridEl) return;
-      gridEl.innerHTML = category.sub.map((sub, index) => {
+      gridEl.innerHTML = visibleSubs.map((sub, index) => {
         const added = isInList(category.id, sub);
         return `<article class="product-card">
           <div class="product-top">
@@ -833,7 +773,8 @@
             <span class="product-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
           </div>
           <h3>${esc(sub)}</h3>
-          <p>${esc(SUB_NOTES[sub] || "Наличие и цену уточняйте в магазине.")}</p>
+          <p>${esc(SUB_NOTES[sub] || "Наименования, актуальные цены и наличие уточняйте в магазине.")}</p>
+          ${category.productFields ? `<p class="product-meta"><b>Поля списка:</b> ${category.productFields.map(esc).join(" · ")}</p>` : ""}
           <button class="product-add${added ? " is-added" : ""}" type="button" data-add-sub="${esc(sub)}" aria-pressed="${added}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="${added ? "m5 12 5 5L19 7" : "M12 5v14M5 12h14"}"/></svg>
             <span>${added ? "В списке" : "Добавить в список"}</span>
@@ -882,7 +823,7 @@
     if (addAllBtn) {
       addAllBtn.addEventListener("click", () => {
         let changed = false;
-        category.sub.forEach((sub) => {
+        visibleSubs.forEach((sub) => {
           if (!isInList(category.id, sub)) {
             state.list.push({ cat: category.id, sub });
             changed = true;
