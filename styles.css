@@ -3299,3 +3299,10 @@ h1,h2,h3,h4{color:#174b70}.eyebrow{color:#1687b9}
 .mega-brands{display:flex;flex-direction:column;gap:12px}.mega-brand{display:block;padding:8px 5px;border:1px solid #edf2f5;border-radius:5px;background:#fff;color:#42677d;text-align:center;font-size:12px;font-weight:900}.mega-brand-0{color:#147eaa;font-size:17px}.mega-brand-1{color:#a46b32}.mega-brand-2{color:#4d6477;font-size:16px}.mega-brand-3{color:#477c4e;font-size:15px}.mega-brand-4{color:#b13c55}
 @media(max-width:1050px){.mega-catalog{grid-template-columns:200px minmax(0,1fr);gap:20px}.mega-columns{grid-template-columns:repeat(2,minmax(0,1fr))}.mega-brands{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.mega-brands h4{width:100%}.mega-brand{min-width:100px;flex:1}}
 @media(max-width:720px){.mega-catalog{grid-template-columns:1fr;gap:16px}.mega-sidebar{border-right:0;border-bottom:1px solid #e1edf4;padding-bottom:14px}.mega-category-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0}.mega-category{padding:10px;font-size:12px}.mega-promos{grid-template-columns:1fr;gap:8px;margin-bottom:22px}.mega-promo{min-height:52px}.mega-panel-heading{align-items:start;flex-direction:column}.mega-panel-heading h3{font-size:23px}.mega-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.mega-brands{grid-column:1/-1}}
+
+/* Фирменные материалы магазина «Снежный Барс» */
+.logo-mark{width:58px;height:58px;object-fit:contain;border-radius:13px;background:#fff;box-shadow:0 3px 14px rgba(29,55,72,.09)}
+.hero-visual{width:100%;min-width:0}
+.hero-frame{aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#a98268;box-shadow:0 18px 48px rgba(83,57,41,.16)}
+.hero-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+@media(max-width:760px){.hero-frame{border-radius:16px}.logo-mark{width:48px;height:48px}}
