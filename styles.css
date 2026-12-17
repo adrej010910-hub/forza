@@ -3206,3 +3206,57 @@ dialog {
     font-size: 25px;
   }
 }
+
+
+/* Светлая медицинская эстетика и вертикальный список разделов */
+:root {
+  --paper:#f7fbff; --paper-soft:#edf5fb; --paper-deep:#e6f0f7;
+  --card:#fff; --ink:#172b3b; --ink-soft:#3e586b; --muted:#647d8e;
+  --line:#d9e7f0; --line-soft:#eaf1f6; --forest:#174b70; --forest-2:#fff;
+  --forest-hover:#0e638f; --forest-soft:#e3f2fa; --accent:#1687b9;
+  --accent-dark:#096b99; --accent-soft:#e0f3fb; --accent-light:#bce7f7;
+  --cream:#f6fbff; --ok:#248b62;
+}
+body{background:#f7fbff;color:#172b3b}
+.site-header{background:#fff;box-shadow:0 8px 30px rgba(32,86,120,.07)}
+.topbar{background:#eaf5fb;color:#42657a;border-bottom:1px solid #dcebf3}
+.topbar-address{color:#24536e}.topbar-hours{color:#42657a}
+.logo,.logo:hover{color:#174b70}.logo-mark{background:#e8f6fc}
+.logo-name{color:#174b70}.logo-name em{color:#1687b9}.logo-sub{color:#648398}
+.header-nav a{color:#385b70}.header-nav a:hover{color:#0876a9}
+.list-button{background:#eef7fc;border-color:#d7e8f2;color:#174b70}
+.list-button:hover{background:#1687b9;border-color:#1687b9;color:#fff}
+.menu-button{border-color:#cfe1eb;color:#174b70}
+.mobile-menu{background:#fff;border-color:#e0ebf2}
+.mobile-menu a{color:#174b70;border-color:#eaf1f6}
+.hero{background:linear-gradient(125deg,#f7fcff 0%,#e9f6fc 55%,#f2faff 100%);color:#172b3b}
+.hero-copy h1,.hero-copy h1 em{color:#174b70}.hero-lead{color:#47687d}
+.hero .button-outline{border-color:#1687b9;color:#12658e}
+.hero .button-outline:hover{background:#1687b9;color:#fff}
+.hero-frame{box-shadow:16px 16px 0 #cceaf6}
+.hero-note{background:#fff}.hero-note-kicker{color:#1687b9}
+.hero::after,#about::after,.category-hero::after{background-image:none}
+.section-soft{background:#f0f7fb}.mission{background:linear-gradient(120deg,#d9f1fb,#eaf7fc)}
+.mission-ten{color:rgba(22,135,185,.12)}
+h1,h2,h3,h4{color:#174b70}.eyebrow{color:#1687b9}
+.button-primary{background:#1687b9;border-color:#1687b9}
+.button-primary:hover{background:#096b99;border-color:#096b99}
+.button-outline{border-color:#1687b9;color:#12658e}
+.button-outline:hover{background:#1687b9;border-color:#1687b9;color:#fff}
+.filters{background:#fff;border:1px solid #e1edf4;box-shadow:0 12px 36px rgba(25,82,117,.06)}
+.catalog-layout{grid-template-columns:minmax(170px,.65fr) minmax(0,1.5fr);gap:64px}
+.category-menu{position:static;background:transparent;border:0;box-shadow:none;padding:10px 0}
+.category-menu h3{font-size:15px;color:#174b70;letter-spacing:0;text-transform:none}
+.category-menu p{color:#647d8e;font-size:14px}
+.category-list{display:flex;flex-direction:column;gap:0}
+.category-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:19px 4px;border-bottom:1px solid #dce9f1;color:#174b70}
+.category-row:hover{color:#0876a9;padding-left:12px;background:linear-gradient(90deg,rgba(224,243,251,.65),transparent)}
+.category-row-title{font-size:17px;font-weight:750;line-height:1.35}
+.category-row-desc{grid-column:1;color:#6a8292;font-size:13px;line-height:1.5}
+.category-row-arrow{grid-column:2;grid-row:1/span 2;color:#1687b9;font-size:22px}
+.category-card,.product-card{background:#fff;border:1px solid #e0edf4;box-shadow:0 12px 30px rgba(25,82,117,.05)}
+.site-footer{background:#eaf4fa;color:#45677b}
+.site-footer h4,.footer-logo,.footer-logo b{color:#174b70}
+.site-footer a{color:#41677d}.footer-bottom{border-color:#d6e5ee}
+@media(max-width:900px){.catalog-layout{grid-template-columns:1fr;gap:12px}.category-menu{padding:0}.category-row{padding:17px 0}}
+@media(prefers-reduced-motion:no-preference){.category-row{transition:padding .2s ease,background .2s ease,color .2s ease}}
