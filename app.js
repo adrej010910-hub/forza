@@ -820,6 +820,8 @@
           </div>
           <h3>${esc(sub)}</h3>
           <p>${esc(SUB_NOTES[sub] || "Наличие и цену уточняйте в магазине.")}</p>
+          ${category.id === "vet-medicine" ? '<div class="product-meta"><span>Цена: уточняется</span><span>Отпуск: по рецепту / без рецепта — указывается для каждой позиции</span></div>' : ""}
+          ${category.id === "food" ? '<div class="product-meta"><span>Бренд: уточняется</span><span>Цена: уточняется</span></div>' : ""}
           <button class="product-add${added ? " is-added" : ""}" type="button" data-add-sub="${esc(sub)}" aria-pressed="${added}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="${added ? "m5 12 5 5L19 7" : "M12 5v14M5 12h14"}"/></svg>
             <span>${added ? "В списке" : "Добавить в список"}</span>
