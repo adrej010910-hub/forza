@@ -3274,3 +3274,8 @@ h1,h2,h3,h4{color:#174b70}.eyebrow{color:#1687b9}
 .category-children a:hover{background:transparent;color:#096b99;text-decoration:underline}
 .product-meta{display:grid;gap:5px;margin:12px 0;padding:11px 12px;border-radius:12px;background:#f0f7fb;color:#4b6b80;font-size:12px;line-height:1.45}
 @media(max-width:600px){.category-row-main{padding:16px 0}.category-children{padding-left:16px}.category-children a{font-size:13px}}
+
+.category-hero{background:linear-gradient(125deg,#f7fcff 0%,#e9f6fc 58%,#f2faff 100%);color:#174b70}
+.category-hero h1{color:#174b70}
+.category-pets{color:#1687b9}
+.category-desc{color:#557184}
