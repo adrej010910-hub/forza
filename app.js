@@ -606,11 +606,6 @@
 
     afterFavoritesChange = renderCatalog;
 
-    const megaRoot=$(".mega-catalog");
-    if(megaRoot)megaRoot.addEventListener("click",(event)=>{
-      const item=event.target.closest("[data-mega-category]");
-      if(item){activeMegaCategory=item.dataset.megaCategory;renderMega();}
-    });
 
     $$('input[name="pet"]').forEach((input) => {
       input.addEventListener("change", () => {
