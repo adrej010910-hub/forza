@@ -3260,3 +3260,17 @@ h1,h2,h3,h4{color:#174b70}.eyebrow{color:#1687b9}
 .site-footer a{color:#41677d}.footer-bottom{border-color:#d6e5ee}
 @media(max-width:900px){.catalog-layout{grid-template-columns:1fr;gap:12px}.category-menu{padding:0}.category-row{padding:17px 0}}
 @media(prefers-reduced-motion:no-preference){.category-row{transition:padding .2s ease,background .2s ease,color .2s ease}}
+
+/* Вложенные разделы каталога и поля будущих карточек */
+.category-row-parent{display:block;padding:0;border-bottom:1px solid #dce9f1}
+.category-row-parent:hover{padding-left:0;background:transparent}
+.category-row-main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:19px 4px;color:#174b70}
+.category-row-main:hover{padding-left:12px;background:linear-gradient(90deg,rgba(224,243,251,.65),transparent)}
+.category-row-main .category-row-title{grid-column:1}
+.category-row-main .category-row-desc{grid-column:1}
+.category-row-main .category-row-arrow{grid-column:2;grid-row:1/span 2}
+.category-children{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0 4px 17px 18px}
+.category-children a{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid #d7e8f2;border-radius:999px;background:#f4faff;color:#245a78;font-size:13px;font-weight:700}
+.category-children a:hover{background:#e2f4fb;border-color:#a9d8ea;color:#096b99}
+.product-meta{display:grid;gap:5px;margin:12px 0;padding:11px 12px;border-radius:12px;background:#f0f7fb;color:#4b6b80;font-size:12px;line-height:1.45}
+@media(max-width:600px){.category-row-main{padding:16px 0}.category-children{padding-left:0}.category-children a{font-size:12px}}
