@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Зоомагазин «Снежный Барс» в Феодосии: лекарственные препараты ветеринарного применения, повседневные корма, монодиеты и диетические рационы.">
-  <meta name="theme-color" content="#F6F4EE">
+  <meta name="theme-color" content="#EFF7F7">
   <title>Снежный Барс — зоомагазин в Феодосии</title>
 
   <meta property="og:type" content="website">
@@ -22,8 +22,8 @@
   <link rel="preload" as="image" href="assets/hero-dog-cat.jpg">
   <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css?v=2026-storefront-2">
-  <link rel="stylesheet" href="styles.css?v=2026-storefront-2">
+  <link rel="stylesheet" href="fonts.css?v=2026-clinic-1">
+  <link rel="stylesheet" href="styles.css?v=2026-clinic-1">
 
   <script type="application/ld+json">
   {
@@ -68,88 +68,89 @@
 <body data-page="home">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
 
-  <header class="shop-header" id="top">
-    <div class="shop-ribbon">
-      <div class="container shop-ribbon-inner">
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.2"/></svg>Феодосия, ул. Чкалова, 115</span>
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>Ежедневно, 09:00–19:00</span>
-        <a href="https://yandex.ru/maps/org/snezhny_bars/185125111023/?ll=35.379555%2C45.048395&z=19.47" target="_blank" rel="noopener noreferrer">На карте <span aria-hidden="true">↗</span></a>
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span class="topbar-address">Феодосия, ул. Чкалова, 115</span>
+        <span class="topbar-hours">Ежедневно, 09:00–19:00</span>
       </div>
     </div>
-    <div class="container shop-header-main">
-      <a class="shop-brand" href="#top" aria-label="Снежный Барс — на главную">
-        <span class="shop-brand-symbol"><img src="assets/logo-mark.svg" width="45" height="45" alt=""></span>
-        <span class="shop-brand-name">Снежный <b>Барс</b><small>зоомагазин · Феодосия</small></span>
+
+    <div class="container header-row">
+      <a class="logo" href="#top" aria-label="Снежный Барс — на главную">
+        <img class="logo-mark" src="assets/logo-mark.svg?v=2026-icon-1" width="54" height="54" alt="">
+        <span class="logo-text">
+          <span class="logo-name">Снежный <em>Барс</em></span>
+          <span class="logo-sub">зоомагазин · Феодосия</span>
+        </span>
       </a>
-      <nav class="shop-nav" aria-label="Основная навигация">
+
+      <nav class="header-nav" aria-label="Главная навигация">
         <a href="#catalog">Каталог</a>
         <a href="forza-presentation.html">Forza</a>
-        <a href="#podbor">Подбор питомцу</a>
+        <a href="#podbor">Подбор</a>
         <a href="#about">О магазине</a>
-        <a href="#contacts">Как нас найти</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
       </nav>
-      <div class="shop-header-actions">
-        <button class="shop-list-button" id="openList" type="button" aria-haspopup="dialog" aria-controls="listDialog">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Мой список</span><span class="badge" id="listBadge" hidden>0</span>
+
+      <div class="header-tools">
+        <button class="list-button" id="openList" type="button" aria-haspopup="dialog" aria-controls="listDialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="list-button-text">Список</span>
+          <span class="badge" id="listBadge" hidden>0</span>
         </button>
-        <button class="shop-menu-toggle" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span></button>
+
+        <button class="menu-button" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
-    <div class="shop-mobile-menu" id="mobileNav" hidden>
+
+    <div class="mobile-menu" id="mobileNav" hidden>
       <nav class="container" aria-label="Мобильная навигация">
-        <a href="#catalog">Каталог</a><a href="forza-presentation.html">Линейки Forza</a><a href="#podbor">Подбор питомцу</a><a href="#about">О магазине</a><a href="#contacts">Как нас найти</a>
-        <a class="shop-mobile-route" href="https://yandex.ru/maps/org/snezhny_bars/185125111023/?ll=35.379555%2C45.048395&z=19.47" target="_blank" rel="noopener noreferrer">Построить маршрут ↗</a>
+        <a href="#catalog">Каталог</a>
+        <a href="forza-presentation.html">Forza</a>
+        <a href="#podbor">Подбор по питомцу</a>
+        <a href="#about">О магазине</a>
+        <a href="#faq">Вопросы и ответы</a>
+        <a href="#contacts">Контакты</a>
+        <a class="mobile-menu-route" href="https://yandex.ru/maps/org/snezhny_bars/185125111023/?ll=35.379555%2C45.048395&z=19.47" target="_blank" rel="noopener noreferrer">Построить маршрут ↗</a>
       </nav>
     </div>
+
   </header>
+
   <main id="main">
-    <section class="store-hero" aria-labelledby="heroTitle">
-      <div class="container store-hero-grid">
-        <div class="store-hero-copy">
-          <p class="store-kicker"><span class="kicker-paw">✳</span> Забота рядом, в Феодосии</p>
-          <h1 id="heroTitle">Забота о питомце начинается с <em>разговора</em></h1>
-          <p class="store-hero-lead">Лекарственные препараты ветеринарного применения, повседневные корма, монодиеты и диетические (лечебные) корма</p>
-          <a class="store-hero-cta" href="#podbor">Подобрать по питомцу <span aria-hidden="true">↗</span></a>
-          <div class="store-hero-foot"><span class="hero-foot-dot"></span> Поможем сориентироваться в ассортименте</div>
-        </div>
-        <div class="store-hero-art">
-          <div class="hero-orbit hero-orbit-one"></div><div class="hero-orbit hero-orbit-two"></div>
-          <div class="hero-image-wrap"><img src="assets/hero-dog-cat.jpg" width="1500" height="1120" alt="Кошка и собака знакомятся нос к носу" fetchpriority="high"></div>
-          <div class="hero-sticker"><span>для хвостиков</span><b>♥</b></div>
-          <div class="hero-side-note"><b>Спросить — нормально</b><span>Подскажем в магазине</span></div>
-        </div>
-      </div>
-      <div class="hero-bottom-wave" aria-hidden="true"></div>
-    </section>
-
-    <section class="pet-shortcuts" aria-label="Выберите питомца">
-      <div class="container pet-shortcuts-inner">
-        <div class="pet-shortcuts-title"><span>Начните с питомца</span><small>Быстрый вход в каталог</small></div>
-        <button class="pet-shortcut" type="button" data-pet-filter="cats" aria-pressed="false"><span class="pet-shortcut-icon pet-cat-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m11 21-1-12 10 6c3-1 5-1 8 0l10-6-1 12c2 4 2 9 0 13-2 5-6 7-13 7s-11-2-13-7c-2-4-2-9 0-13Z"/><path d="M17 25q3-2 6 0m3 0q3-2 6 0m-8 5v3m-4 0q4 4 8 0"/></svg></span><span><b>Кошкам</b><small>корм, уход, уют</small></span><span class="shortcut-arrow">↗</span></button>
-        <button class="pet-shortcut" type="button" data-pet-filter="dogs" aria-pressed="false"><span class="pet-shortcut-icon pet-dog-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 14c-7-5-11 2-8 11 2 5 5 7 9 7m22-18c7-5 11 2 8 11-2 5-5 7-9 7M13 18c0-5 4-8 9-8h4c5 0 9 3 9 8v12c0 8-5 12-11 12s-11-4-11-12V18Z"/><circle cx="19" cy="23" r="1"/><circle cx="29" cy="23" r="1"/><path d="M21 29h6l-3 3-3-3Z"/></svg></span><span><b>Собакам</b><small>рацион, прогулки</small></span><span class="shortcut-arrow">↗</span></button>
-        <button class="pet-shortcut" type="button" data-pet-filter="other" aria-pressed="false"><span class="pet-shortcut-icon pet-other-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 33c5-10 19-14 29-5l5 5-5 5H15c-5 0-8-2-8-5Z"/><path d="M34 29c2-5 5-8 9-9M15 35h1m11 3v4m8-4v4"/><circle cx="32" cy="29" r="1"/></svg></span><span><b>Другим питомцам</b><small>птицы, грызуны, рыбы</small></span><span class="shortcut-arrow">↗</span></button>
-        <a class="pet-shortcut-all" href="#catalog" data-pet-reset>Все разделы <span aria-hidden="true">→</span></a>
-      </div>
-    </section>
-
-    <section class="store-catalog" id="catalog">
-      <div class="container store-catalog-layout">
-        <aside class="catalog-aside">
-          <p class="store-kicker"><span class="kicker-paw">✳</span> Ассортимент</p>
-          <h2>Все разделы</h2>
-          <p class="catalog-aside-intro">Найдите нужное направление — от привычного корма до специализированного ухода.</p>
-          <div class="catalog-aside-promo">
-            <span class="aside-promo-eyebrow">Знакомьтесь с Forza</span>
-            <b>Рационы для разных потребностей</b>
-            <span class="aside-promo-lines">Maintenance · Monoprotein · Veterinary</span>
-            <a href="forza-presentation.html">Перейти к линейкам <span aria-hidden="true">↗</span></a>
+    <section class="hero" id="top">
+      <div class="container hero-row">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow"><span>Зоомагазин в Феодосии</span><span class="eyebrow-rule" aria-hidden="true"></span></p>
+          <h1>Забота о питомце начинается с <em>разговора</em></h1>
+          <p class="hero-lead">Лекарственные препараты ветеринарного применения, повседневные корма, монодиеты и диетические (лечебные) корма</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#podbor">Подобрать по питомцу</a>
           </div>
-          <div class="catalog-aside-note"><span aria-hidden="true">i</span><p>Ассортимент и наличие конкретных товаров уточняйте в магазине.</p></div>
-        </aside>
-        <div class="catalog-directory">
-          <div class="catalog-directory-top"><span>Что ищете?</span><span class="directory-count"><b id="catalogCount">15</b><span id="catalogCountLabel">направлений</span></span></div>
-          <ol class="category-list" id="catalogGrid" aria-label="Разделы каталога"></ol>
         </div>
+
+        <div class="hero-visual" data-reveal>
+          <div class="hero-frame">
+            <img src="assets/hero-dog-cat.jpg" width="1500" height="1120" alt="Чёрная кошка и рыжая собака касаются носами" fetchpriority="high">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section catalog-section" id="catalog">
+      <div class="container catalog-index-layout">
+        <div class="catalog-index-intro">
+          <p class="eyebrow">Каталог магазина</p>
+          <h2>Все разделы</h2>
+          <p>Выберите нужное направление.</p>
+        </div>
+        <ol class="category-list" id="catalogGrid" aria-label="Разделы каталога"></ol>
       </div>
     </section>
 
@@ -356,7 +357,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="catalog-data.js?v=2026-storefront-2" defer></script>
-  <script src="app.js?v=2026-storefront-2" defer></script>
+  <script src="catalog-data.js?v=2026-clinic-1" defer></script>
+  <script src="app.js?v=2026-clinic-1" defer></script>
 </body>
 </html>
