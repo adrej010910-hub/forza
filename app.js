@@ -61,7 +61,7 @@
   const svg = (paths) =>
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 
-  const categoryUrl = (id) => `category.html?cat=${encodeURIComponent(id)}`;
+  const categoryUrl = (id) => categories.find((item) => item.id === id)?.href || `category.html?cat=${encodeURIComponent(id)}`;
 
   const byId = new Map(categories.map((category) => [category.id, category]));
   const order = new Map(categories.map((category, index) => [category.id, index]));
@@ -402,31 +402,19 @@
 
   const RECOMMEND = {
     cats: {
-      parasites: ["parasites", "vet-medicine"],
-      health: ["vet-medicine", "special-food"],
-      food: ["special-food", "food"],
-      care: ["parasite-care", "scratchers"],
-      play: ["toys", "scratchers"],
-      walk: ["carriers", "beds"],
-      toilet: ["litter", "parasite-care"],
+      parasites: ["vet-medicine"], health: ["vet-medicine", "therapeutic-diets"],
+      food: ["food", "mono-diets"], care: ["parasite-care", "scratchers"],
+      play: ["toys", "scratchers"], walk: ["walking", "carriers"], toilet: ["litter", "parasite-care"],
     },
     dogs: {
-      parasites: ["parasites", "vet-medicine"],
-      health: ["vet-medicine", "special-food"],
-      food: ["special-food", "food"],
-      care: ["parasite-care", "walking"],
-      play: ["toys", "walking"],
-      walk: ["walking", "clothes", "carriers"],
-      toilet: ["parasite-care", "litter"],
+      parasites: ["vet-medicine"], health: ["vet-medicine", "therapeutic-diets"],
+      food: ["food", "mono-diets"], care: ["parasite-care", "walking"],
+      play: ["toys", "walking"], walk: ["walking", "clothes", "carriers"], toilet: ["parasite-care", "litter"],
     },
     other: {
-      parasites: ["vet-medicine", "parasite-care"],
-      health: ["vet-medicine"],
-      food: ["special-food", "food"],
-      care: ["parasite-care", "bowls"],
-      play: ["toys", "other-pets"],
-      walk: ["carriers", "beds"],
-      toilet: ["litter", "other-pets"],
+      parasites: ["vet-medicine"], health: ["vet-medicine"], food: ["food"],
+      care: ["parasite-care", "bowls"], play: ["toys", "other-pets"],
+      walk: ["carriers", "beds"], toilet: ["litter", "other-pets"],
     },
   };
 
@@ -491,26 +479,12 @@
     const pickerResult = $("#pickerResult");
 
     const cardHTML = (category) => {
-      const favorite = isFav(category.id);
-      const shown = category.sub.slice(0, 3);
-      return `<article class="category-card">
-        <a class="card-overlay" href="${categoryUrl(category.id)}" aria-label="Открыть раздел «${esc(category.title)}»"></a>
-        <div class="card-head">
-          <span class="card-icon" aria-hidden="true">${svg(ICONS[category.id] || ICONS.food)}</span>
-          <button class="fav-btn${favorite ? " is-on" : ""}" type="button" data-fav="${category.id}" aria-pressed="${favorite}" aria-label="${favorite ? "Убрать из избранного" : "Добавить в избранное"}: ${esc(category.title)}">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20Z"/></svg>
-          </button>
-        </div>
-        <h3>${highlight(category.title)}</h3>
-        <p class="card-desc">${highlight(category.description)}</p>
-        <ul class="card-subs">
-          ${shown.map((sub) => `<li>${esc(sub)}</li>`).join("")}
-        </ul>
-        <div class="card-foot">
-          <span>${category.sub.length} ${plural(category.sub.length, ["подраздел", "подраздела", "подразделов"])}</span>
-          <span class="card-action">Товары раздела →</span>
-        </div>
-      </article>`;
+      const href = categoryUrl(category.id);
+      return `<a class="category-row" href="${esc(href)}">
+        <span class="category-row-title">${esc(category.title)}</span>
+        <span class="category-row-desc">${esc(category.description)}</span>
+        <span class="category-row-arrow" aria-hidden="true">→</span>
+      </a>`;
     };
 
     const syncFilters = () => {
@@ -732,16 +706,16 @@
   /* ================= СТРАНИЦА РАЗДЕЛА ================= */
 
   const SUB_NOTES = {
-    "Средства от эктопаразитов": "Капли, спреи и ошейники против блох и клещей.",
-    "Средства от эндопаразитов": "Глистогонные средства для кошек и собак.",
-    "Капли и ошейники": "Формы обработки для защиты на прогулке.",
-    "Обработка по весу": "Подбор дозировки с учётом веса животного.",
-    "Ветеринарные препараты": "Лекарства, которые назначает ветеринарный врач.",
+    
+    
+    
+    
+    "Препараты для кошек": "Ветеринарные лекарственные препараты для кошек.",\n    "Препараты для собак": "Ветеринарные лекарственные препараты для собак.",\n    "Препараты для других животных": "Ветеринарные лекарственные препараты для других животных.",
     "Витамины и добавки": "Поддержка питания и восстановления питомца.",
     "Средства для лечения": "Препараты для курса лечения по назначению.",
-    "Лечебные рационы": "Корма для питания при особенностях здоровья.",
-    "Специализированные рационы": "Питание с учётом возраста и образа жизни.",
-    "Питание при особенностях": "Рационы для чувствительных питомцев.",
+    "Renal": "Ветеринарная диета Forza.",\n    "Urinary": "Ветеринарная диета Forza.",\n    "Hepatic": "Ветеринарная диета Forza.",\n    "Монобелковые рационы Forza": "Монобелковые диеты Forza.",
+    
+    
     "Сухие корма": "Основной рацион на каждый день.",
     "Влажные корма": "Порционные корма и паштеты.",
     "Корма для котят и щенков": "Рационы для растущих питомцев.",
