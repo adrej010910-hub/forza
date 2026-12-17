@@ -617,6 +617,31 @@
 
     afterFavoritesChange = renderCatalog;
 
+    $$('[data-pet-filter]').forEach((button) => {
+      button.addEventListener("click", () => {
+        state.pet = button.dataset.petFilter;
+        state.only = null;
+        state.favoritesOnly = false;
+        renderCatalog();
+        $$("[data-pet-filter]").forEach((item) => {
+          const active = item === button;
+          item.classList.toggle("is-active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        $("#catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+    $("[data-pet-reset]")?.addEventListener("click", () => {
+      state.pet = "all";
+      state.only = null;
+      state.favoritesOnly = false;
+      renderCatalog();
+      $$("[data-pet-filter]").forEach((item) => {
+        item.classList.remove("is-active");
+        item.setAttribute("aria-pressed", "false");
+      });
+    });
+
     if (grid) {
       grid.addEventListener("click", (event) => {
         const opener = event.target.closest("[data-open]");
