@@ -13,9 +13,9 @@
   --muted: #657367;
   --line: #dfe3d5;
   --line-soft: #ecefe4;
-  --forest: #173b2c;
-  --forest-2: #1c4835;
-  --forest-hover: #245840;
+  --forest: #315d46;
+  --forest-2: #3b7052;
+  --forest-hover: #477d5e;
   --forest-soft: #dce9cf;
   --accent: #5a8f31;
   --accent-dark: #487525;
@@ -54,7 +54,7 @@ body {
   font-size: 17px;
   line-height: 1.62;
   color: var(--ink);
-  background-color: var(--paper);
+  background-color: #f7f8f2;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -670,9 +670,9 @@ ul {
 .hero {
   position: relative;
   padding: 80px 0 128px;
-  background-color: #2e6849;
+  background-color: #477d5e;
   background-image:
-    radial-gradient(ellipse 80% 62% at 86% 4%, rgba(153, 197, 112, 0.32), transparent 62%),
+    radial-gradient(ellipse 80% 62% at 86% 4%, rgba(190, 220, 158, 0.42), transparent 62%),
     repeating-radial-gradient(ellipse at 92% 6%, transparent 0 42px, rgba(255, 255, 255, 0.05) 42px 43px),
     repeating-radial-gradient(ellipse at 3% 96%, transparent 0 54px, rgba(255, 255, 255, 0.04) 54px 55px);
   color: #eaf2e5;
@@ -1616,9 +1616,9 @@ ul {
 #about {
   position: relative;
   padding: 88px 0 132px;
-  background-color: #2a5e43;
+  background-color: #3f7255;
   background-image:
-    radial-gradient(ellipse 70% 60% at 90% 4%, rgba(153, 197, 112, 0.28), transparent 62%),
+    radial-gradient(ellipse 70% 60% at 90% 4%, rgba(190, 220, 158, 0.38), transparent 62%),
     repeating-radial-gradient(ellipse at 96% 10%, transparent 0 46px, rgba(255, 255, 255, 0.045) 46px 47px),
     repeating-radial-gradient(ellipse at 0% 100%, transparent 0 58px, rgba(255, 255, 255, 0.035) 58px 59px);
   color: #dbe8d5;
@@ -1990,7 +1990,7 @@ ul {
   padding: 76px 0 28px;
   background-color: #2a5e43;
   background-image:
-    radial-gradient(ellipse 60% 80% at 92% 0%, rgba(153, 197, 112, 0.24), transparent 60%),
+    radial-gradient(ellipse 60% 80% at 92% 0%, rgba(190, 220, 158, 0.34), transparent 60%),
     repeating-radial-gradient(ellipse at 100% 6%, transparent 0 44px, rgba(255, 255, 255, 0.035) 44px 45px);
   color: #b9cbb2;
 }
