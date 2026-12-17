@@ -435,7 +435,7 @@
   };
 
   const getFiltered = () => {
-    let items = categories.slice();
+    let items = categories.filter((category) => category.visible !== false);
 
     if (state.only && state.only.length) items = items.filter((category) => state.only.includes(category.id));
     if (state.pet !== "all") items = items.filter((category) => category.pets.includes(state.pet));
@@ -480,6 +480,18 @@
 
     const cardHTML = (category) => {
       const href = categoryUrl(category.id);
+      if (category.children?.length) {
+        return `<div class="category-row category-row-parent">
+          <a class="category-row-main" href="${esc(href)}">
+            <span class="category-row-title">${esc(category.title)}</span>
+            <span class="category-row-desc">${esc(category.description)}</span>
+            <span class="category-row-arrow" aria-hidden="true">→</span>
+          </a>
+          <div class="category-children">
+            ${category.children.map((child) => `<a href="category.html?cat=${encodeURIComponent(child.id)}">${esc(child.title)} <span aria-hidden="true">→</span></a>`).join("")}
+          </div>
+        </div>`;
+      }
       return `<a class="category-row" href="${esc(href)}">
         <span class="category-row-title">${esc(category.title)}</span>
         <span class="category-row-desc">${esc(category.description)}</span>
@@ -822,7 +834,7 @@
       const related = categories
         .filter((item) => item.id !== category.id && item.pets.some((pet) => category.pets.includes(pet)))
         .slice(0, 4);
-      const extra = categories.filter((item) => item.id !== category.id && !related.includes(item));
+      const extra = categories.filter((item) => item.visible !== false && item.id !== category.id && !related.includes(item));
       related.push(...extra.slice(0, 4 - related.length));
       list.innerHTML = related.map((item) => `<li>
         <a href="${categoryUrl(item.id)}">
