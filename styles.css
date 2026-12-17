@@ -670,9 +670,9 @@ ul {
 .hero {
   position: relative;
   padding: 80px 0 128px;
-  background-color: var(--forest-2);
+  background-color: #2e6849;
   background-image:
-    radial-gradient(ellipse 80% 62% at 86% 4%, rgba(124, 176, 76, 0.26), transparent 62%),
+    radial-gradient(ellipse 80% 62% at 86% 4%, rgba(153, 197, 112, 0.32), transparent 62%),
     repeating-radial-gradient(ellipse at 92% 6%, transparent 0 42px, rgba(255, 255, 255, 0.05) 42px 43px),
     repeating-radial-gradient(ellipse at 3% 96%, transparent 0 54px, rgba(255, 255, 255, 0.04) 54px 55px);
   color: #eaf2e5;
@@ -1616,9 +1616,9 @@ ul {
 #about {
   position: relative;
   padding: 88px 0 132px;
-  background-color: var(--forest);
+  background-color: #2a5e43;
   background-image:
-    radial-gradient(ellipse 70% 60% at 90% 4%, rgba(124, 176, 76, 0.22), transparent 62%),
+    radial-gradient(ellipse 70% 60% at 90% 4%, rgba(153, 197, 112, 0.28), transparent 62%),
     repeating-radial-gradient(ellipse at 96% 10%, transparent 0 46px, rgba(255, 255, 255, 0.045) 46px 47px),
     repeating-radial-gradient(ellipse at 0% 100%, transparent 0 58px, rgba(255, 255, 255, 0.035) 58px 59px);
   color: #dbe8d5;
@@ -1988,9 +1988,9 @@ ul {
 .site-footer {
   position: relative;
   padding: 76px 0 28px;
-  background-color: var(--forest);
+  background-color: #2a5e43;
   background-image:
-    radial-gradient(ellipse 60% 80% at 92% 0%, rgba(124, 176, 76, 0.18), transparent 60%),
+    radial-gradient(ellipse 60% 80% at 92% 0%, rgba(153, 197, 112, 0.24), transparent 60%),
     repeating-radial-gradient(ellipse at 100% 6%, transparent 0 44px, rgba(255, 255, 255, 0.035) 44px 45px);
   color: #b9cbb2;
 }
@@ -2830,9 +2830,9 @@ dialog {
   position: relative;
   margin-top: 20px;
   padding: 50px 0 92px;
-  background-color: var(--forest-2);
+  background-color: #2e6849;
   background-image:
-    radial-gradient(ellipse 70% 70% at 88% 0%, rgba(124, 176, 76, 0.24), transparent 62%),
+    radial-gradient(ellipse 70% 70% at 88% 0%, rgba(153, 197, 112, 0.30), transparent 62%),
     repeating-radial-gradient(ellipse at 94% 8%, transparent 0 42px, rgba(255, 255, 255, 0.05) 42px 43px),
     repeating-radial-gradient(ellipse at 0% 100%, transparent 0 54px, rgba(255, 255, 255, 0.035) 54px 55px);
   color: #dbe8d5;
